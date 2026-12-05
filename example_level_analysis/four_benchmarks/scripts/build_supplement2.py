@@ -56,12 +56,19 @@ def swap_answer(ds, pred):
     return e(pred.strip())
 
 
+def rows_cell(r):
+    """Inserted vs missing (head, evidence token) rows of the evidence swap, and heads where it ran out of rows."""
+    ins, miss, ex = r["inserted_rows"], r["missing_evidence_slots"], r["heads_all_evictable_rows_replaced"]
+    return f"{ins:,} / {miss:,} ({ex})"
+
+
 def swap_table(bdir, ds, label, sw):
     """One row per failing method: the evidence-swap answer and label, and how many of the 5 random swaps are correct."""
     labels = json.loads((bdir / "swap" / "swap_labels.json").read_text())["labels"]
     show = ds != "multi_news"
     s = ['<table class="ans"><tr><th style="width:10%">Method</th>' + (f'<th>Answer after the evidence swap</th>' if show else '') +
-         '<th style="width:13%">Evidence swap</th><th style="width:16%">Random swaps correct</th></tr>']
+         '<th style="width:13%">Evidence swap</th><th style="width:16%">Random swaps correct</th>'
+         '<th style="width:19%">Evidence rows inserted / missing (heads with every evictable row replaced)</th></tr>']
     for m in M[1:]:
         if m not in sw:
             continue
@@ -70,7 +77,8 @@ def swap_table(bdir, ds, label, sw):
         ev = lab["evidence"]
         k = sum(lab[f"random_{i}"] == "correct" for i in range(1, 6))
         s.append(f'<tr><td>{NAMES[m]}</td>' + (f'<td>{swap_answer(ds, sw[m]["evidence"]["prediction"])}</td>' if show else '') +
-                 f'<td class="{"ok" if ev == "correct" else "bad"}">{ev.capitalize()}</td><td>{k} of 5</td></tr>')
+                 f'<td class="{"ok" if ev == "correct" else "bad"}">{ev.capitalize()}</td><td>{k} of 5</td>'
+                 f'<td>{rows_cell(sw[m]["evidence"])}</td></tr>')
     s.append("</table>")
     return "\n".join(s)
 
