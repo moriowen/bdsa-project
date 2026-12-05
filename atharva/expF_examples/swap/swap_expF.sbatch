@@ -2,6 +2,7 @@
 # Experiment F evidence swap at 16 MiB. From ~/bdsa-expF:
 #   sbatch --export=ALL,SETS="multinews:expF_multinews_20261202:multi_news" -t 1:30:00 expF/swap/swap_expF.sbatch
 # SETS = space-separated <name>:<run id>:<config suffix>; cases expF/swap/cases_<name>.json; config expF/config_<suffix>.json (the run's own config)
+# Optional: RUNNER=margin_runner.py (default swap_runner.py); EXTRA="--random-seeds 15 --first-seed 6"; OUT=<out subfolder> (default <name>)
 #SBATCH -J expF-swap
 #SBATCH -p ice-gpu,coc-gpu
 #SBATCH -N1 -c 4
@@ -25,9 +26,9 @@ for S in $SETS; do NAME="${S%%:*}"; REST="${S#*:}"; RUN="${REST%%:*}"; CFG="$ROO
   for M in snapkv pyramidkv adakv headkv; do
     python3 -c "import json,sys;sys.exit(0 if any(c['method']=='$M' for c in json.load(open('$CASES'))['cases']) else 1)" || continue
     echo "== $NAME $M $(date -u +%FT%TZ)"
-    "$BDSA_VENV/bin/python" "$ROOT/expF/swap/swap_runner.py" --method "$M" --model-path "$MODEL" \
-      --config "$CFG" --run-dir "$BDSA_WS/runs/$RUN" \
-      --cases "$CASES" --out "$ROOT/expF/swap/out/$NAME/$M.jsonl" || echo "SWAP FAILED $NAME $M"
+    "$BDSA_VENV/bin/python" "$ROOT/expF/swap/${RUNNER:-swap_runner.py}" --method "$M" --model-path "$MODEL" \
+      --config "$CFG" --run-dir "$BDSA_WS/runs/$RUN" ${EXTRA:-} \
+      --cases "$CASES" --out "$ROOT/expF/swap/out/${OUT:-$NAME}/$M.jsonl" || echo "SWAP FAILED $NAME $M"
   done
 done
 echo "done $(date -u +%FT%TZ)"

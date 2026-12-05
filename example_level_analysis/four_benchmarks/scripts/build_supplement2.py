@@ -138,7 +138,7 @@ def benchmark_html(bench, debug):
     ds = cfg["dataset"]
     cands = {x["id"]: x for x in json.loads((bdir / "scored_candidates.json").read_text())["inputs"]}
     met = json.loads((bdir / "traces/retention_metrics.json").read_text())["examples"]
-    B = T.BENCH[ds]
+    B = dict(T.BENCH[ds], num=3 + T.ORDER.index(bench))  # numbering follows ORDER
     s = [f'<h2>{B["num"]}. {B["title"]}</h2>', B["intro"]]
     for ex in cfg["examples"]:
         if debug:

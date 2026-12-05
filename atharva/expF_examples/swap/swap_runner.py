@@ -10,6 +10,14 @@ Cache size, layout and compute path are unchanged. Only the docstring and the fi
 same_as_stored (was same_as_stored) differ from the Experiment C runner.
 
   swap_runner.py --method snapkv --model-path M --config CFG --run-dir RUN --cases cases.json --out OUT.jsonl
+                 [--random-seeds 5] [--first-seed 1]
+
+Follow-up options (defaults reproduce the runs in the report):
+  --random-seeds N --first-seed S   random conditions random_S .. random_{S+N-1}; identity and evidence are
+                                    always included, and conditions already in OUT are skipped, so more
+                                    controls can be appended to an existing output file.
+  case "layers": [lo, hi]           optional field of a case: swap only in layers lo..hi (inclusive), for
+                                    single-layer-group cases made by make_variant_cases.py.
 """
 from __future__ import annotations
 
@@ -22,7 +30,7 @@ for p in (WS, WS / "experiment_a", WS / "vendor/KVCache-Factory"):
 
 RANDOM_SEEDS = 5
 PROTECTED = 4
-STATE = {"mode": "identity", "evidence": set(), "seed": 0, "layer": 0, "log": []}
+STATE = {"mode": "identity", "evidence": set(), "seed": 0, "layer": 0, "log": [], "layers": None}
 
 
 def kept_positions(rows, full, history):
@@ -71,7 +79,7 @@ def install(method):
     def update_kv(self, key_states, query_states, value_states, *args, **kwargs):
         k_c, v_c = original(self, key_states, query_states, value_states, *args, **kwargs)
         layer = STATE["layer"]; STATE["layer"] += 1
-        if STATE["mode"] == "identity":
+        if STATE["mode"] == "identity" or (STATE["layers"] and not STATE["layers"][0] <= layer <= STATE["layers"][1]):
             return k_c, v_c
         window, heads = self.window_size, key_states.shape[1]
         if adaptive:
@@ -91,6 +99,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     for k in ("--method", "--model-path", "--config", "--run-dir", "--cases", "--out"):
         ap.add_argument(k, required=True)
+    ap.add_argument("--random-seeds", type=int, default=RANDOM_SEEDS)
+    ap.add_argument("--first-seed", type=int, default=1)
     a = ap.parse_args(argv)
     import torch, run_pilot as pilot, run_worker as W
     config = json.loads(Path(a.config).read_text())
@@ -104,7 +114,7 @@ def main(argv=None):
     done = set()
     if out.exists():
         done = {(r["case_id"], r["condition"]) for r in map(json.loads, out.read_text().splitlines()) if r.get("status") == "ok"}
-    conditions = [("identity", 0), ("evidence", 0)] + [(f"random_{k}", k) for k in range(1, RANDOM_SEEDS + 1)]
+    conditions = [("identity", 0), ("evidence", 0)] + [(f"random_{k}", k) for k in range(a.first_seed, a.first_seed + a.random_seeds)]
     gpu = torch.cuda.get_device_name(0)
     with out.open("a") as f:
         for case in cases:
@@ -113,7 +123,7 @@ def main(argv=None):
                 if (case["case_id"], name) in done:
                     continue
                 mode = "identity" if name == "identity" else ("evidence" if name == "evidence" else "random")
-                STATE.update(mode=mode, evidence=set(case["target_positions"]), seed=seed, layer=0, log=[])
+                STATE.update(mode=mode, evidence=set(case["target_positions"]), seed=seed, layer=0, log=[], layers=case.get("layers"))
                 cfg = W.row_config(config, row)
                 gen = copy.deepcopy(base_gen); gen.max_new_tokens = row["max_new_tokens"]
                 W.reset_state(model, torch)

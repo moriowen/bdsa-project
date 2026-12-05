@@ -6,7 +6,7 @@ retention_metrics.json, swap outputs). Tables are generated, not typed.
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ORDER = ("hotpotqa", "qasper", "multinews", "lcc")
+ORDER = ("qasper", "multinews", "lcc", "hotpotqa")  # section number = 3 + position
 MN_CUT = 330
 ANSWER_HEAD = {"hotpotqa": "Answer (verbatim)", "qasper": "Answer (verbatim)",
                "multi_news": "Summary (first lines, verbatim)", "lcc": "Predicted next line (verbatim, as scored)"}
@@ -17,14 +17,14 @@ COVER = f"""
 <div class="cover">
 <div class="kicker">CS 6220 Big Data Systems · Final project · Supplement 2</div>
 <h1>The other four LongBench benchmarks, example by example</h1>
-<div class="sub">HotpotQA, Qasper, MultiNews and LCC under SnapKV, PyramidKV, Ada-SnapKV and HeadKV-R2 at the same 16 MiB cache, with a literature survey</div>
+<div class="sub">Qasper, MultiNews, LCC and HotpotQA under SnapKV, PyramidKV, Ada-SnapKV and HeadKV-R2 at the same 16 MiB cache, with a literature survey</div>
 <table style="margin-top:8pt"><tr><td><b>Author</b></td><td>Atharva Mohite (Group 7)</td></tr>
 <tr><td><b>Main report</b></td><td><a href="{REPO}/example_level_analysis/final_report/G7.FinalReport.pdf">G7.FinalReport</a> (MultiFieldQA, nine examples)</td></tr>
 <tr><td><b>Data and code</b></td><td><a href="{REPO}/example_level_analysis/four_benchmarks">example_level_analysis/four_benchmarks/</a>, <a href="{REPO}/atharva/expF_examples">atharva/expF_examples/</a></td></tr></table>
 </div>
 <div class="box"><b>What this document adds.</b> The main report analyses nine MultiFieldQA questions. Here I repeat the same analysis on the four other benchmarks of the project. The model, the 16 MiB budget, the code, the selection rule (3 easy, 3 medium, 3 hard), the five-row answer table and the evidence-swap test are the same. Only the questions change. Section 1 is the literature survey: what the authors of the four methods tested, and what I did differently. Section 7 combines all five benchmarks and explains why the four caches behave differently.</div>
 <ol class="toc">
-<li>Literature survey</li><li>Setup: runs, correctness rules, selection, tests</li><li>HotpotQA</li><li>Qasper</li><li>MultiNews</li><li>LCC (code completion)</li><li>Conclusions across all five benchmarks</li></ol>
+<li>Literature survey</li><li>Setup: runs, correctness rules, selection, tests</li><li>Qasper</li><li>MultiNews</li><li>LCC (code completion)</li><li>HotpotQA</li><li>Conclusions across all five benchmarks</li></ol>
 """
 
 LITERATURE = (HERE / "lit_section.html").read_text()
@@ -43,7 +43,7 @@ SETUP = """
 <tr><th style="width:15%">Benchmark</th><th style="width:16%">Task</th><th>An answer is correct when</th></tr>
 <tr><td>HotpotQA, Qasper</td><td>Question answering</td><td>Same rule as MultiFieldQA in the main report: it states every element the reference requires (a paraphrase is fine), names the same entity or value, and adds no claim that contradicts the reference or the document. For Qasper yes/no and "unanswerable" questions, the label must match.</td></tr>
 <tr><td>MultiNews</td><td>Summary of several news articles</td><td>For each candidate I wrote 3 to 5 checkpoint facts from the reference summary (main event, people, place or date, key number). A summary is correct if it states the main event, contradicts no checkpoint and repeats no paragraph or heading. Side details that are not in the reference are not checked, but I report invented ones.</td></tr>
-<tr><td>LCC</td><td>Next line of code</td><td>The scored line is the same as the reference line, or does the same thing in that context (same call, same variables, same control flow). A formatting change is allowed only when it does not change the code in that language: indentation must match in Python, and in C# or Java only whitespace that the compiler ignores may differ. The "exactly right" counts in §6 compare the line with whitespace removed.</td></tr>
+<tr><td>LCC</td><td>Next line of code</td><td>The scored line is the same as the reference line, or does the same thing in that context (same call, same variables, same control flow). A formatting change is allowed only when it does not change the code in that language: indentation must match in Python, and in C# or Java only whitespace that the compiler ignores may differ. The "exactly right" counts in §5 compare the line with whitespace removed.</td></tr>
 </table>
 <p class="small">The official score (F1, ROUGE-L, edit similarity) is shown in every table. It is not the label: it can reward a wrong answer and punish a right one, as the examples show.</p>
 <h3>2.3 Selection and tests</h3>
@@ -59,16 +59,16 @@ SETUP = """
 EXAMPLES = {"hotpotqa": {}, "qasper": {}, "multi_news": {}, "lcc": {}}
 BENCH = {}
 
-BENCH["hotpotqa"] = dict(num=3, short="HotpotQA", title="HotpotQA (multi-hop questions over Wikipedia passages)", concl_num=4, intro="""
+BENCH["hotpotqa"] = dict(num=6, short="HotpotQA", title="HotpotQA (multi-hop questions over Wikipedia passages)", concl_num=4, intro="""
 <p>HotpotQA questions need two facts from two passages. LongBench pads each question with many related Wikipedia passages. Only 29 of the 200 inputs fit in 8,192 tokens, and I ran all of them.</p>
 <div class="box warn"><b>Result of the screen: no medium or hard example exists.</b> FullKV is correct on 19 of the 29 questions. On all 19, all four compressed methods are also correct. On the other 10, the compressed methods are wrong too, mostly with the same answer as FullKV. Only 5 of the 29 inputs show any difference between the five answers, and none of these differences changes a label. So at 16 MiB, compression never breaks a HotpotQA question in this sample. I show three easy examples and explain why.</div>
-<h3>3.1-3.3 Three easy examples</h3>
+<h3>6.1-6.3 Three easy examples</h3>
 """, conclusion="""
 <ul>
 <li><b>Compression did not change one label in the 29 eligible questions</b> (19 that FullKV answers correctly and 10 that all five answer wrongly). Mean F1 on the 29 is 55.94 for FullKV, SnapKV, PyramidKV and Ada-SnapKV, and 54.79 for HeadKV-R2. These are 29 of 200 inputs, the ones that fit in 8,192 tokens, so this does not show that the methods are equal on HotpotQA. Experiment A agrees on its 10 HotpotQA inputs: all methods scored exactly as FullKV (F1 55.7).</li>
 <li><b>The answers are repeated in the prompt.</b> LongBench builds the HotpotQA context from many passages on the same topics. In E1 "Albert Park" appears 39 times; in E2 "Twelfth Night" appears 21 times. <b>Hypothesis:</b> a method can lose most copies and still keep one. I did not remove the copies to test this.</li>
 <li><b>The model may know some bridge facts.</b> In E2 the passage about the actress is dropped by most heads, and the answer is still right. Knowledge from pretraining (Viola is in Twelfth Night by William Shakespeare) is a possible reason; I did not ask the question without the passages.</li>
-<li><b>The answers are short names.</b> A name either survives or not; there is no long list to corrupt and no number to invent. This is unlike Qasper and MultiNews below.</li>
+<li><b>The answers are short names.</b> A name either survives or not; there is no long list to corrupt and no number to invent. This is unlike Qasper and MultiNews (§3 and §4).</li>
 <li><b>What this does not show.</b> HotpotQA questions that are longer than 8,192 tokens, or a smaller budget, could behave differently. In the project's budget sweep (Supplement 1, Experiment B) HotpotQA lost points only at 4 MiB.</li>
 </ul>
 """)
@@ -91,7 +91,7 @@ EXAMPLES["hotpotqa"]["E3"] = dict(focus=["named after William Wallace"],
              "The question words (lake, Australia, named after, Scottish knight) match the sentence closely, and its scores are high (median rank 254). The last prompt tokens are only \"Answer:\" and chat markers, so the question words act through the earlier context, not by literal overlap. All four allocations keep it."])
 
 # --------------------------------------------------------------------------- MultiNews
-BENCH["multi_news"] = dict(num=5, short="MultiNews", title="MultiNews (summary of several news articles)", concl_num=10, intro="""
+BENCH["multi_news"] = dict(num=4, short="MultiNews", title="MultiNews (summary of several news articles)", concl_num=10, intro="""
 <p>Each MultiNews input has several news articles about one event. The model writes a summary of up to 512 tokens, and the official score is ROUGE-L against a human summary. There is no question, so the methods select tokens only with the attention of the last prompt tokens, which are the instruction "Now, write a one-page summary of all the news. Summary:"</p>
 <p>I screened all 50 inputs in two passes. The first pass used a looser rule (main event plus "core facts"); I replaced it with the checkpoint rule of §2.2 before the final selection, because it left too much to judgement. The 13 shortlisted inputs were relabelled with the checkpoint rule from their full summaries; the other 37 were screened only by ROUGE-L, repetition counts and their opening paragraphs. A summary is long, so the tables show only its first lines; the bullets quote the parts that decide the label. Full summaries are in <code>scored_candidates.json</code>.</p>
 """, conclusion="""
@@ -170,7 +170,7 @@ EXAMPLES["multi_news"]["H3"] = dict(focus=["laid down", "path of her BMW", "died
     swap="The swap fixes all four. In every evidence run he lies down in front of the friend's car, no one says she stopped, and he dies about 45 minutes later in hospital. No random run states the 45 minutes. The random swaps still fix 9 of 20 runs: none for Ada-SnapKV, 2 for SnapKV, 3 for HeadKV-R2 and 4 for PyramidKV. So the late death comes back only with the evidence, while the other errors change from run to run.")
 
 # --------------------------------------------------------------------------- placeholders, filled after the Qasper and LCC runs
-BENCH["qasper"] = dict(num=4, short="Qasper", title="Qasper (questions on NLP research papers)", concl_num=10, intro="""
+BENCH["qasper"] = dict(num=3, short="Qasper", title="Qasper (questions on NLP research papers)", concl_num=10, intro="""
 <p>Each Qasper input is one NLP research paper and one question about it. The official score is token F1. Answers are short: a name, a number, or a list of names. I screened the first 100 inputs of the frozen order, in two runs of 50 with the same settings (<code>expF_qasper_20261202</code>, <code>expF_qasper2_20261203</code>). The first 50 gave only one clear medium example, so I ran 50 more.</p>
 <p>Two candidates were replaced before the analysis. In one (order 63), SnapKV and Ada-SnapKV call the ensemble "a greedy algorithm". The paper averages the predictions, but it also calls its model selection a "greedy ensemble", so the label is not clear. In the other (order 46, answer "BERT"), no sentence in the paper states the answer, so I could not measure evidence retention.</p>
 """, conclusion="""
@@ -179,7 +179,7 @@ BENCH["qasper"] = dict(num=4, short="Qasper", title="Qasper (questions on NLP re
 <li><b>HeadKV-R2 has the most heads with at least one key-word token in all nine examples</b>, as on MultiFieldQA and MultiNews. It is correct in 8 of 9. SnapKV, PyramidKV and Ada-SnapKV are correct in 4, 3 and 5 of 9.</li>
 <li><b>Almost every Qasper failure is an evidence rescue.</b> Putting the evidence back fixes all 16 failing (method, example) pairs. The 80 random swaps fix only 5 runs, in three pairs (PyramidKV M1 and M2, Ada-SnapKV H1). Qasper is the benchmark where the swap test gives the clearest result.</li>
 <li><b>The head count is a weak measure of retention.</b> It matches the label in H1 (HeadKV-R2 keeps "Fisher Phase 1 corpus" in 40 heads, the others in 8-13). It does not in H2, where all four keep the evidence in 67-75 heads and the swap still fixes the three failures, or in M3, where SnapKV is correct with 15 heads and Ada-SnapKV fails with 22. A head is counted if it keeps one token of the key words. The swap put back 2,685-7,410 missing (head, evidence token) slots per case, and that is what fixes the answers.</li>
-<li><b>Qasper is harder than HotpotQA for the compressed methods.</b> The answer is usually stated once or twice in a paper of 3,000-7,000 tokens, not repeated across many passages, and the model cannot know it from pretraining. On all 50 inputs of the first run, F1 falls from 42.4 (FullKV) to 33.8 (SnapKV, Ada-SnapKV) and 37.3 (PyramidKV); HeadKV-R2 scores 43.7.</li>
+<li><b>Qasper is harder than HotpotQA (§6) for the compressed methods.</b> The answer is usually stated once or twice in a paper of 3,000-7,000 tokens, not repeated across many passages, and the model cannot know it from pretraining. On all 50 inputs of the first run, F1 falls from 42.4 (FullKV) to 33.8 (SnapKV, Ada-SnapKV) and 37.3 (PyramidKV); HeadKV-R2 scores 43.7.</li>
 </ul>
 """)
 
@@ -234,7 +234,7 @@ EXAMPLES["qasper"]["H3"] = dict(
              "WebQuestions occurs once in the paper, at 6%, as an example of a multi-relation task. WebQSP is built from WebQuestions, so the substitute is a close neighbour.",
              "HeadKV-R2 keeps \"WebQSP\" in 27 heads, the other three in 4-11. The evidence sentence occurs late (68%) in the longest input of this set (6,822 tokens), and no method keeps it in enough heads to win against the better-known name."],
     swap="All four, HeadKV-R2 included, write \"SimpleQuestions and WebQSP\" after the swap. No random swap does. All four are evidence rescues, and HeadKV-R2's 27 heads were not enough without the swap.")
-BENCH["lcc"] = dict(num=6, short="LCC", title="LCC (next line of code)", concl_num=10, intro="""
+BENCH["lcc"] = dict(num=5, short="LCC", title="LCC (next line of code)", concl_num=10, intro="""
 <p>Each LCC input is the start of a source file (Java, C# or Python), cut in the middle. The model writes the next lines, and the official score is the edit similarity of the first non-comment line. There is no question; the last prompt tokens are the code just before the gap. The inputs are short (1,261-3,766 tokens in this section), so each head keeps a larger share of the prompt than in the other benchmarks.</p>
 <p>I screened the first 100 inputs of the frozen order, in two runs of 50 (<code>expF_lcc_20261202</code>, <code>expF_lcc2_20261203</code>). The first 50 gave only one hard example. Every 1-of-4 candidate in the 100 inputs was won by HeadKV-R2, so H2 and H3 cannot be won by different methods. The table shows the first line as scored; "Key code kept" counts the heads that keep at least one token of the key code.</p>
 """, conclusion="""
