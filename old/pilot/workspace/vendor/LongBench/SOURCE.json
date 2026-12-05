@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/THUDM/LongBench",
+  "revision": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "download_url": "https://codeload.github.com/THUDM/LongBench/tar.gz/2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "archive_sha256": "a61ac301f3d02920289219fa5e2db5cc957309a418277f0b809ca6f251d7d303",
+  "files": {
+    "LongBench/config/dataset2prompt.json": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+    "LongBench/config/dataset2maxlen.json": "72966b3c0933e214591637fb085798c5e687ebff4ddaab5d99bbc31120532022",
+    "LongBench/metrics.py": "e22e2a2662e0f7e683137fa3541f64edb6a801e9138d16d2f3459a6ab9941323",
+    "LongBench/eval.py": "1a3acfc25d9b053e9bb75c479f7e385d0cb9989f0f7115346b7d632655967721",
+    "LongBench/pred.py": "fdbb0ab2bb68c822fc35126ac050ec60110396bd14fb6d27bed1969f6361835c"
+  },
+  "prompt": "Read the following text and answer briefly.\n\n{context}\n\nNow, answer the following question based on the above text, only give me the answer and do not output any other words.\n\nQuestion: {input}\nAnswer:",
+  "max_new_tokens": 64,
+  "notes": [
+    "Snapshot from immutable official GitHub commit; no .git history.",
+    "Official v1 code lives under LongBench/.",
+    "Official eval uses max reference answer QA F1 per sample; average times 100, rounded to two decimals.",
+    "multifieldqa_en has no first-line-only trimming.",
+    "Official pred.py supports older model loaders, not Meta-Llama-3-8B-Instruct directly; use shared custom runner.",
+    "Official pred.py middle-truncates overlong input; this pilot excludes instead and is not exact official benchmark reproduction."
+  ]
+}

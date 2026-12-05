@@ -1,0 +1,58 @@
+EXPERIMENT A — NEW RESULTS ONLY
+
+Run ID: expA_128_20261125_v1
+Protocol: experiment_a/config.json and experiment_a/PLAN_JA.md
+Code integrity: experiment_a/source_manifest.json
+
+Scope
+50 newly selected inputs from five LongBench v1 tasks, each with five examples
+from each half of the eligible input-length distribution. All five KV methods
+receive identical untruncated input token IDs. No previous experimental answers,
+scores, timing records, or traces are imported. Existing verified implementation,
+model weights, tokenizer, fixed HeadKV importance table, and software environment
+are reused. No additional intervention or controlled restoration experiment runs.
+
+Repetition decision (fixed before the main timing rounds)
+Three excluded probe timings are taken for each method on the longest selected
+input of each task (25 conditions). If the 90th percentile of their sample
+coefficient of variation is at most 0.05, R=5; otherwise R=10. One R applies to all
+250 conditions. The decision, raw probes and prospective rule are saved. This is
+an operational choice, not a professor-specified count or precision guarantee.
+Warmups: three selected lengths before each worker, excluded from all results.
+
+Execution
+1. Supply the pinned data.zip, extracted task files and existing model snapshot.
+   ice/prepare_public_data.py verifies the public archive and task-file hashes.
+2. Use the inference environment pinned by ice/runtime_lock.json. Install the
+   CPU scoring dependencies in an independent environment with ice/setup_scoring.sh.
+3. Review every file hash in experiment_a/source_manifest.json. Submit once using
+   python3 ice/submit_experiment_a.py on ICE. The wrapper preserves intent and
+   receipt; an uncertain submission must be reconciled, never blindly repeated.
+4. The single Slurm allocation verifies frozen sources and inputs, then performs
+   250 reference generations, excluded timing probes, 250 trace generations, and
+   250*R timed generations, followed by the automatic collection audit.
+5. Inspect runs/<run-id>/batch_status.json alongside sacct/squeue for that job ID.
+6. Collect the entire run directory, Slurm stdout/stderr and ice/deployments.
+   Verify artifact_hashes.json before using the results.
+
+Analysis (CPU only, with the pinned scoring dependencies)
+python3 experiment_a/analyze.py --config experiment_a/config.json --run-dir runs/expA_128_20261125_v1
+
+Outputs
+The run contains frozen inputs and character maps, source snapshots, model/runtime
+receipts, individual generation records, actual retained-position traces, timing
+order/warmup/probe logs, per-task quality/time/memory tables, and a human-review
+template. Reference GPU memory is measured with tracing off. Timings exclude
+model loading, tokenization, input transfer, scoring and trace I/O. Prefill includes
+compression. 16 MiB refers to K/V immediately after prefill; decode may grow it.
+
+Interpretation
+Repeated timing samples are not independent quality questions. Task-specific
+scores must not be pooled as a common accuracy. FullKV is a comparator, not ground
+truth. Human correctness review and any causal explanation remain pending until
+separately documented. Retained evidence is not proof that it was used.
+
+Changing code or scientific settings after successful answers requires a separate
+run ID and manifest. Never mix answers across code/config identities. A failed
+record is retained; recovery must first establish the same conditions and exact
+checkpoint scope.

@@ -1,0 +1,297 @@
+{
+  "protocol_version": "calibration-3-ice-1",
+  "decision_date": "2026-11-01",
+  "status": "user_authorized_full_trace_rerun_pending_execution",
+  "inference_executed": false,
+  "team_agreement": "user_authorized_method_replacement_and_central_execution; reviewer_assignments_not_recorded",
+  "scope": "Pinned Factory comparison: adopted measured-budget protocol. calibration",
+  "sources": {
+    "factory_repository": "https://github.com/Zefan-Cai/KVCache-Factory",
+    "factory_commit": "94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0",
+    "longbench_repository": "https://github.com/THUDM/LongBench",
+    "longbench_commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+    "dataset_repository": "zai-org/LongBench",
+    "dataset_original_repository": "THUDM/LongBench",
+    "dataset_revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+    "dataset_subset": "multifieldqa_en",
+    "dataset_sha256": "0aac182fd317dcf6d74f8e1e0f3e61029407435346c2e0b3ff9fb45ae49c5c3f",
+    "source_question_count_verified": 150,
+    "additional_factory_files": [
+      {
+        "path": "pyramidkv/llama_model.py",
+        "sha256": "b893f0aa8d6d878127739c162bf52792ee06b201d7019593bc0889186e076243"
+      },
+      {
+        "path": "pyramidkv/pyramidkv_utils.py",
+        "sha256": "a8a1e8139a8c24a03df87ba0b8362296a613a7b7a38dd4a026087d7ac2b37ce4"
+      },
+      {
+        "path": "pyramidkv/monkeypatch.py",
+        "sha256": "f892f3a8d71fed8f0c0128fdc28fd39e9bde679c2ca7d99d58ebd08df9064861"
+      },
+      {
+        "path": "csrc/build.py",
+        "sha256": "705eed0e28b36a39afb5fbe580b82d241a066df71a2fadce5aeab662adff4b40"
+      },
+      {
+        "path": "csrc/csrc/cuda_api.cu",
+        "sha256": "e56f8083566dae190c8acde31b7c7efb6a0f27f5a58a51b216da0dcad9a3e4c5"
+      },
+      {
+        "path": "csrc/csrc/static_switch.h",
+        "sha256": "4581e79620cc6b05cb8b6d642fc4cf29294e520526ed1ba0b0f259641b4cbc93"
+      },
+      {
+        "path": "csrc/include/cuda_api.h",
+        "sha256": "18a7c7881c29a46d4ade8f6a25098222e15519f69238745e17de3bc537b62a3a"
+      }
+    ]
+  },
+  "model": {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+    "tokenizer_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+    "use_fast_tokenizer": true,
+    "trust_remote_code": false,
+    "dtype": "bfloat16",
+    "model_quantization": null,
+    "kv_quantization": null,
+    "attn_implementation": "flash_attention_2",
+    "output_attentions": false,
+    "use_cache": true,
+    "eval_mode": true,
+    "inference_mode": true,
+    "cpu_or_disk_offload": false,
+    "multi_gpu_sharding": false
+  },
+  "inputs": {
+    "prompt": "official pinned LongBench multifieldqa_en prompt; substitute only context and input",
+    "chat": "one user message, no system message; official pinned tokenizer chat template",
+    "apply_chat_template": {
+      "tokenize": true,
+      "add_generation_prompt": true
+    },
+    "add_special_tokens_after_chat_template": false,
+    "max_input_plus_output_tokens": 8192,
+    "reserved_output_tokens": 64,
+    "max_final_input_tokens": 8128,
+    "overlong_policy": "exclude identically for every method; record all excluded IDs and counts; never truncate",
+    "selection_sort": [
+      "final_input_token_count ascending",
+      "_id ascending"
+    ],
+    "selection_ranks": "round-half-up(j*(N-1)/9), j=0..9; includes shortest and longest eligible inputs",
+    "selection_count": 10,
+    "selection_uses_answers": false,
+    "selection_uses_dataset_length_field": false,
+    "ids_status": "frozen_by_official_tokenizer_preparation_no_inference",
+    "eligible_question_count": 92,
+    "excluded_question_count": 58,
+    "pilot_input_token_counts": [
+      1345,
+      2118,
+      2815,
+      3186,
+      4166,
+      5003,
+      6212,
+      6968,
+      7489,
+      8079
+    ],
+    "preparation_manifest_file": "preparation/preparation_manifest.json",
+    "pilot_ids_file": "preparation/pilot_ids.json",
+    "pilot_input_tokens_file": "preparation/pilot_inputs.jsonl",
+    "all_input_metadata_file": "preparation/input_manifest.jsonl",
+    "input_token_hash": "sha256 of UTF-8 compact JSON integer list, no trailing newline",
+    "run_order": "ascending final input length, then ID",
+    "main_input_tokens_file": "preparation_main/main_inputs.jsonl",
+    "main_preparation_manifest_file": "preparation_main/main_preparation_manifest.json",
+    "main_ids_file": "preparation/eligible_ids.json"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "max_new_tokens": 64,
+    "min_new_tokens": 1,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "repetition_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "stop_policy": "unique valid IDs from pinned generation_config EOS, tokenizer EOS, <|eot_id|>, <|end_of_text|>; validate and freeze before inference",
+    "eos_token_id": [
+      128001,
+      128009
+    ],
+    "pad_token_id": 128009,
+    "pad_token": "tokenizer.eos_token",
+    "batch_size": 1,
+    "extra_stop_strings": [],
+    "decode_policy": "decode generated tokens only; skip_special_tokens=True; clean_up_tokenization_spaces=False; no first-line truncation",
+    "random_seed": 42,
+    "note": "min_new_tokens=1 matches Factory min_length=input_length+1; temperature/top_p are neutral and do_sample=False governs generation"
+  },
+  "compression_common": {
+    "capacity_interpretation": "method-specific settings target equal prefill K/V storage, including all layers/heads and window; FullKV excluded",
+    "kv_cache_granularity": "kv_head",
+    "gqa_score_agg": "mean",
+    "merge": null,
+    "reason": "Keep native KV-head storage with mean GQA score reduction. HeadKV query-head importance scores are reduced to model KV heads by the pinned Factory implementation. This named comparison is not an original-paper reproduction.",
+    "prefill_kv_target_bytes": 16777216,
+    "prefill_kv_relative_tolerance": 0.005
+  },
+  "methods": {
+    "FullKV": {
+      "compression_patch": false,
+      "capacity_limit": null,
+      "head_layout": "native model KV heads"
+    },
+    "snapkv": {
+      "window_size": 8,
+      "kernel_size": 7,
+      "pooling": "maxpool",
+      "max_capacity_prompt": 128
+    },
+    "pyramidkv": {
+      "window_size": 8,
+      "kernel_size": 7,
+      "pooling": "maxpool",
+      "beta": 20,
+      "num_hidden_layers": "read from pinned model config",
+      "max_capacity_prompt": 117
+    },
+    "adakv": {
+      "display_name": "Factory Ada-SnapKV",
+      "window_size": 8,
+      "kernel_size": 7,
+      "pooling": "maxpool",
+      "floor_ratio": 0.2,
+      "normalize": true,
+      "max_capacity_prompt": 128
+    },
+    "headkv": {
+      "display_name": "Factory HeadKV-R2",
+      "window_size": 8,
+      "kernel_size": 7,
+      "pooling": "maxpool",
+      "head_beta": 1.01,
+      "head_score_file": "ice/assets/llama3_retrieval_reasoning_heads.json",
+      "head_score_sha256": "4d23c9fb9026d9f08bf9d3399cb25bcf55dac42510b2a472dbe2fa92168bc924",
+      "head_score_source": "94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0:data/heads_score/Meta-Llama-3-8B-Instruct_retrieval_reasoning_heads.json",
+      "max_capacity_prompt": 120
+    }
+  },
+  "execution": {
+    "method_order": [
+      "FullKV",
+      "snapkv",
+      "pyramidkv",
+      "adakv",
+      "headkv"
+    ],
+    "process_isolation": "separate process per method",
+    "cache_reset": "fresh DynamicCache and reset per-layer sequence state for every question; no cross-question reuse",
+    "runner": "shared minimal wrapper required; stock run_longbench.py must not be used unchanged",
+    "runner_status": "retained_position_logging_implemented; GPU_validation_in_full_batch",
+    "initial_answers": 50,
+    "repeatability_check": "rerun pilot orders 1,5,10 once in fresh processes for each method; compare generated token IDs and flag mismatches",
+    "failure_policy": "record execution errors/OOM separately; keep selected IDs; do not replace difficult questions or silently change conditions per method",
+    "environment_change_policy": "version protocol change and rerun all five methods on the same pilot before freezing the main evaluation",
+    "device": "cuda",
+    "smoke_check": "Full authorized batch performs original calibration and repeatability gates before main; no separate job approval.",
+    "run_kind": "initial",
+    "main_evaluation_authorized": true,
+    "scope": "calibration",
+    "resume_policy": "reuse only verified successful records under identical provenance; preserve earlier attempts"
+  },
+  "initial_environment_target": {
+    "status": "validated_in_pilot_6747418; strict runtime_lock required",
+    "os": "Linux x86_64",
+    "python": "3.11.9",
+    "torch": "2.4.1",
+    "torch_cuda_wheel": "cu121",
+    "transformers": "4.44.2",
+    "tokenizers": "0.19.1",
+    "huggingface_hub": "0.24.7",
+    "numpy": "1.26.4",
+    "jinja2": "3.1.6",
+    "accelerate": "0.34.2",
+    "flash_attn": "2.6.3",
+    "gpu": "one NVIDIA A100 requested through Slurm gpu:a100:1",
+    "allocated_gpu_model": "NVIDIA A100 80GB PCIe",
+    "gpu_vram": 85125496832,
+    "driver": "615.71.09",
+    "complete_dependency_lock": "ice/runtime_lock.json",
+    "local_machine_observed": "macOS arm64, Apple M5; not the chosen CUDA experiment environment",
+    "reason": "Preserve the successfully tested ICE environment and native KV layout.",
+    "nvtx": "0.2.10",
+    "tiny_pkg": "0.0.0",
+    "cuda_compute_capability": [
+      8,
+      0
+    ],
+    "modules": [
+      "gcc/12.3.0",
+      "cuda/12.1.1",
+      "python/3.11.9"
+    ]
+  },
+  "evaluation": {
+    "metric": "official pinned LongBench qa_f1_score; maximum over accepted references per question",
+    "aggregate": "mean per-question F1 times 100, rounded to 2 decimals",
+    "human_labels": [
+      "correct",
+      "incorrect",
+      "unclear"
+    ],
+    "human_correct_rule": "answers the question; agrees with accepted reference or valid paraphrase; supported by supplied context",
+    "unclear_policy": "record explanation; retain numerical F1; do not force into binary success/failure case studies; later joint review",
+    "execution_error_policy": "record separately; do not score missing predictions as ordinary wrong answers or omit silently",
+    "arbitrary_f1_correctness_threshold": false,
+    "primary_failure_case": "FullKV human-correct and compressed method human-incorrect",
+    "cause_tags": [
+      "FullKV error",
+      "format/scoring artifact",
+      "compression-associated difference, cause unproven"
+    ],
+    "fewer_than_five_failures": "report observed count; do not tune pilot IDs/thresholds to manufacture failures; additional common conditions require a later documented decision"
+  },
+  "measurements_required_during_pilot": {
+    "times": [
+      "immediately after prefill",
+      "after final executed decode step"
+    ],
+    "kv": [
+      "all-layer K/V tensor shapes and dtypes",
+      "stored heads",
+      "retained sequence slots",
+      "logical numel * element_size bytes",
+      "unique allocated tensor-storage bytes"
+    ],
+    "generation": [
+      "generated token IDs/count",
+      "actual decode forward count",
+      "termination reason: EOS or length limit"
+    ],
+    "gpu_memory": "Peak allocated and reserved CUDA memory separately from logical/allocated retained KV bytes.",
+    "result_format": "JSONL with question ID, input hash/count, model/code revisions, method/parameters, raw answer/tokens, QA F1, status/error, stop reason, KV measurements",
+    "latency": "secondary; no cross-hardware performance claim"
+  },
+  "decide_after_measurement": [
+    "Human correctness review and failure-cause follow-up remain separate."
+  ],
+  "main_set_policy": "All 92 pre-frozen eligible IDs, including pilot10. Main outputs are regenerated under adopted settings and never assembled from the earlier nominal128 pilot.",
+  "authorization_record": "ice/execution_authorization.json",
+  "runtime_lock_file": "ice/runtime_lock.json",
+  "diagnostics": {
+    "retained_positions": true,
+    "schema_version": 1,
+    "instrumentation_revision": "retained-positions-v1",
+    "capture": "actual Factory selection indices and gather equality checks; no selection recomputation",
+    "input_mapping": "input_maps/manifest.json; frozen token IDs verified against original prompt",
+    "candidate_scores": true,
+    "allocation_intermediates": true,
+    "performance_note": "Latency and peak memory include diagnostic overhead; do not compare directly to uninstrumented runs."
+  }
+}

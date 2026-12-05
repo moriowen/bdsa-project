@@ -1,0 +1,307 @@
+{
+ "dataset": "multifieldqa_en",
+ "run": "main_16mib_trace_20261103",
+ "correctness_rule": {
+  "correct": "The answer states every element the reference requires (or a valid paraphrase / equivalent formatting), names the same entity or value, and adds no claim that contradicts the reference or the context.",
+  "partial": "The answer states some but not all required elements, or states the right element mixed with a wrong one.",
+  "incorrect": "The answer gives a different entity, value or relation than the reference, or omits the required element.",
+  "binary_for_difficulty": "Only 'correct' counts as a success. 'partial' and 'incorrect' both count as failures.",
+  "role_of_f1": "Official LongBench QA F1 is reported for every answer but is not used as the correctness threshold: a fully correct short answer can score low (for example 0.25 for 'V -, V 0, V +' in example M2) and a wrong entity can score high (0.80 for 'Sir Richard Rolle' in example H3)."
+ },
+ "examples": [
+  {
+   "label": "E1",
+   "evaluation_order": 29,
+   "id": "420ce59c7a0c084e938dd69dfacf59f61ac3ebbd237780c8",
+   "difficulty": "easy",
+   "evidence": [
+    "As of the 2020 census, the county population was 30,223."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "notes": "All five answers are '30,223'; exact match to the reference.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "30,223"
+    ]
+   ]
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 54,
+   "id": "45e06726b160cfb851e2179017f90e37f4f4dec62f346e33",
+   "difficulty": "easy",
+   "evidence": [
+    "Exposure to directsunlight may cause permanent yellow spot damage on the screen."
+   ],
+   "distractors": [
+    "Protect optical lenses during use and storage to prevent damage, such as scratches or exposure tostrong light or direct sunlight."
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "notes": "All five answers are 'Permanent yellow spot damage on the screen.', the reference's consequence clause. F1 is 0.60 only because the answer omits the question's restated condition.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "yellow spot damage"
+    ]
+   ]
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 82,
+   "id": "8fbf0a6531d9250e6bcda0c7ba456441f6d4073bf08de826",
+   "difficulty": "easy",
+   "evidence": [
+    "I think the decision that was made to base it on usage was out of fairness."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "notes": "All five answers are 'Out of fairness.'; the reference is 'Fairness.'. F1 0.50 is a wording artifact.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "fairness"
+    ]
+   ]
+  },
+  {
+   "label": "M1",
+   "evaluation_order": 63,
+   "id": "7a503a81877d3baca86f8d7179209e4899823433ab3326f3",
+   "difficulty": "medium",
+   "evidence": [
+    "This equation predicts a square root dependence of the center of mass velocity \non amplitude and size."
+   ],
+   "distractors": [
+    "the relation between the \nsquare root scaling Eq.~\\eqref{eq:sqrt} and the linear scaling \nEq.~\\eqref{eq:linear} for compressible flows."
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "incorrect",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "notes": "Reference: square-root scaling. PyramidKV states a linear relation ('proportional to the amplitude'), which contradicts the reference. FullKV states the square-root relation and adds the paper's small-amplitude linear regime; the added clause is supported by the context, so FullKV is correct.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "square root"
+    ],
+    [
+     "distractor",
+     0,
+     "linear scaling"
+    ]
+   ]
+  },
+  {
+   "label": "M2",
+   "evaluation_order": 56,
+   "id": "60c66572f28b071899547f0aa0b4a271969c3b153e96406b",
+   "difficulty": "medium",
+   "evidence": [
+    "Next we shall divide the parameter space V into three subsets V + , V 0 and V − by the Kullback-Leibler information distance."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "notes": "Order of the three subsets is irrelevant. SnapKV lists 'V -' twice and omits 'V +', so it names only two of the three subsets. The reference's 'determined by the Kullback-Leibler information distance' is explanatory, not one of the subsets asked for, so it is not required.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "V +"
+    ],
+    [
+     "evidence",
+     0,
+     "V −"
+    ]
+   ]
+  },
+  {
+   "label": "M3",
+   "evaluation_order": 30,
+   "id": "635ad5e3696e0d297f3ea8909d42975a5c1eb49a7f4a8466",
+   "difficulty": "medium",
+   "evidence": [
+    "For the task of dialect identification we experimented with several pretrained models like XLM-RoBERTa, BERT, ELECTRA, GPT-2 and RoBERTa.",
+    "For the task of Dialect Identification we have tried various language specific models like XLM-RoBERTa, BERT, ELECTRA, RoBERTa and GPT- 2."
+   ],
+   "distractors": [
+    "autoregressive models like GPT and GPT-2 have also shown their prowess."
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "notes": "Reference: five models. SnapKV repeats XLM-RoBERTa and omits GPT-2 (four of five). Ada-SnapKV names the four non-GPT models and then 'GPT-3, GPT-4, GPT-5', which do not appear in the context. PyramidKV and HeadKV list all five.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "GPT-2"
+    ],
+    [
+     "evidence",
+     1,
+     "GPT- 2"
+    ],
+    [
+     "evidence",
+     0,
+     "XLM-RoBERTa"
+    ]
+   ]
+  },
+  {
+   "label": "H1",
+   "evaluation_order": 50,
+   "id": "edbbdb9727c3a51310d24895d08c5a90673cb9d514770878",
+   "difficulty": "hard",
+   "evidence": [
+    "Bowman, K. and Sarkar, R. and Raut, S. and Leong, K. W., Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release, vol. 132 no. 3 (2008), pp. 252-259",
+    "Liao, I. C. and Chen, S. L. and Liu, J. B. and Leong, K. W., Sustained viral gene delivery through core-shell fibers, Journal of Controlled Release, vol. 139 no. 1 (2009), pp. 48-55"
+   ],
+   "distractors": [
+    "Cancer Gene Therapy, vol. 14 no. 8 (2007)"
+   ],
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Journal of Controlled Release"
+    ],
+    [
+     "evidence",
+     1,
+     "Journal of Controlled Release"
+    ],
+    [
+     "evidence",
+     0,
+     "Gene transfer to hemophilia A mice"
+    ]
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "notes": "The question asks for the title of one Journal of Controlled Release paper; either of the two reference titles is sufficient. FullKV gives one of them verbatim. SnapKV, PyramidKV and Ada-SnapKV answer 'Gene Therapy and Gene Regulation' and HeadKV answers 'Gene transfer to hemophilia B mice using a self-inactivating retroviral vector.'; neither title occurs anywhere in the 4,823-token context (checked by string search), so both are fabricated titles."
+  },
+  {
+   "label": "H2",
+   "evaluation_order": 40,
+   "id": "47b9dbb6d85243ffdaf6d95e842986b30d49d95913f21b6a",
+   "difficulty": "hard",
+   "evidence": [
+    "We employ a propagator in the latent space to capture the reduced-order dynamics of the system."
+   ],
+   "distractors": [
+    "For each dimension i of the latent variable z we are using the following continuous ODE in the complex plane"
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "notes": "The required element is 'in the latent space'. SnapKV, PyramidKV and Ada-SnapKV place the propagator 'in the complex plane', a phrase from a later sentence about the ODE; that changes the answer. HeadKV states 'in the latent space' and then adds the ODE clause, which is true of the paper, so it is correct.",
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "latent space"
+    ],
+    [
+     "distractor",
+     0,
+     "complex plane"
+    ]
+   ]
+  },
+  {
+   "label": "H3",
+   "evaluation_order": 70,
+   "id": "dee63735510f6958f4c5bf318421c9b9fac0bc8b3e341a4a",
+   "difficulty": "hard",
+   "evidence": [
+    "Rokebye, Ralph of Herts (? Yorks), gent. Broadgates Hall, matric. entry 28 Feb., 1589-90, aged 14. See pedigree in Foster's Yorkshire Collection.",
+    "Rokeby, William (brother of Sir Richard, treasurer of Ireland, son of John, of Thundercliffe Grange, Yorks)"
+   ],
+   "distractors": [
+    "Rolle, (Sir) Henry of Devon",
+    "Rolle, Richard s. Richard, of Cookeburye"
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "notes": "Reference 'Sir Richard'. FullKV and SnapKV answer 'Sir Richard Rokebye'. PyramidKV and Ada-SnapKV answer 'Sir Henry Rokebye' (a different person). HeadKV answers 'Sir Richard Rolle': the given name matches but the surname belongs to the Rolle family entries later in the same register, so it names a different person; we label it incorrect although its F1 is 0.80. Ambiguity: if the HeadKV answer were accepted, this example would have 2/4 successes and become medium. A second caveat: the context never states Ralph's brother directly; the reference relies on the adjacent entry for William Rokeby ('brother of Sir Richard'). We keep the benchmark reference unchanged.",
+   "key_terms": [
+    [
+     "evidence",
+     1,
+     "brother of Sir Richard"
+    ],
+    [
+     "distractor",
+     0,
+     "(Sir) Henry"
+    ],
+    [
+     "evidence",
+     0,
+     "Ralph"
+    ]
+   ]
+  }
+ ],
+ "alternates_documented_not_selected": [
+  {
+   "evaluation_order": 86,
+   "id": "33bfe67a3d40e71a5e5351ea5db4ea55df61a018d071074b",
+   "pattern": "0/4 with FullKV correct",
+   "reason": "Valid zero-success example (baseline references the firewall mid point; all compressed answers name the wrong object). Not selected because #50 has the same pattern plus an existing causal test (Experiment 4 evidence swap) for all four methods."
+  }
+ ]
+}

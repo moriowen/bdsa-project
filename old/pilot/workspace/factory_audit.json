@@ -1,0 +1,170 @@
+{
+  "audit_date": "2026-10-26",
+  "scope": "static source inspection only; no model loading, inference, dependency installation, or runtime validation",
+  "repository": "https://github.com/Zefan-Cai/KVCache-Factory",
+  "verified_full_commit": "94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0",
+  "clean_at_audit": true,
+  "selected_cache_layout": "kv_head",
+  "selected_gqa_score_agg": "mean",
+  "source_files": [
+    {
+      "path": "requirements.txt",
+      "sha256": "74f9f3ac2e624396b393176750d67c5154e4dbf03c3de9e3fd26406a2ef9ab77"
+    },
+    {
+      "path": "run_longbench.py",
+      "sha256": "21719bb40003268685112aa2c36c9ba105a8abdf1b54e037a4cccb491147ed9c"
+    },
+    {
+      "path": "pyramidkv/monkeypatch.py",
+      "sha256": "f892f3a8d71fed8f0c0128fdc28fd39e9bde679c2ca7d99d58ebd08df9064861"
+    },
+    {
+      "path": "pyramidkv/pyramidkv_utils.py",
+      "sha256": "a8a1e8139a8c24a03df87ba0b8362296a613a7b7a38dd4a026087d7ac2b37ce4"
+    },
+    {
+      "path": "pyramidkv/llama_model.py",
+      "sha256": "b893f0aa8d6d878127739c162bf52792ee06b201d7019593bc0889186e076243"
+    },
+    {
+      "path": "pyramidkv/mistral_model.py",
+      "sha256": "96dbccba29bb01a63f7d86589ba07ee6bcff42722b2ac38f1b456ebe4c4c5c6a"
+    },
+    {
+      "path": "pyramidkv/llama_model_think.py",
+      "sha256": "63c39f616fb5f02309317cb1e5d936e1f3bb6e725d80c5ae7c5d2d2fb8d8d097"
+    },
+    {
+      "path": "pyramidkv/eval_utils.py",
+      "sha256": "457a033b4863aeae50a7521dd4c02ff92c13f9cf5ee41fc76766ce01165a9525"
+    },
+    {
+      "path": "pyramidkv/generation_state.py",
+      "sha256": "7497da523a5dfc3bf12220eea93fc09fa967e4df403b525c081ff41be3c7f892"
+    },
+    {
+      "path": "pyramidkv/headinfer.py",
+      "sha256": "21d0c418b37eca5d8948032a63b16012db3a0d1e9ba36bf2abf69761ddab1dde"
+    },
+    {
+      "path": "docs/gqa_cache_layout.md",
+      "sha256": "5ef1f3613ef36ffa5ffbd3365c2c8607c6777c7fe16bbfec1287209748a7dfbc"
+    }
+  ],
+  "findings": [
+    {
+      "file": "requirements.txt",
+      "lines": [
+        2,
+        20,
+        22
+      ],
+      "finding": "transformers==4.44.2; flash-attn optional with SDPA/eager"
+    },
+    {
+      "file": "run_longbench.py",
+      "lines": [
+        84,
+        89,
+        237,
+        246,
+        525
+      ],
+      "finding": "Stock runner middle-truncates Llama3 raw prompts at 7500 and overrides data_file. A no-truncation wrapper consuming frozen input tokens is required."
+    },
+    {
+      "file": "run_longbench.py",
+      "lines": [
+        268,
+        312
+      ],
+      "finding": "At nominal 128: Streaming window124; H2O/Snap/Pyramid window8; kernel7,maxpool,mergeNone."
+    },
+    {
+      "file": "pyramidkv/monkeypatch.py",
+      "lines": [
+        21,
+        51,
+        94,
+        95
+      ],
+      "finding": "The four selected compression methods patch Llama SDPA; fullkv does not patch attention or generation preparation."
+    },
+    {
+      "file": "pyramidkv/pyramidkv_utils.py",
+      "lines": [
+        133,
+        149,
+        252,
+        269
+      ],
+      "finding": "kv_head keeps native GQA head count; mean score aggregation groups query heads before selection. This differs semantically from default query_head."
+    },
+    {
+      "file": "pyramidkv/pyramidkv_utils.py",
+      "lines": [
+        324,
+        330,
+        449,
+        470
+      ],
+      "finding": "Pyramid beta defaults to20. With cap128,window8,32layers,N>=242, retained positions including window are 242-7*layer_index: total4272, mean133.5. Static calculation, not measurement."
+    },
+    {
+      "file": "pyramidkv/pyramidkv_utils.py",
+      "lines": [
+        830,
+        848,
+        879,
+        890
+      ],
+      "finding": "H2O explicitly constructs full attention scores and FP32 softmax; kernel/pooling ignored. kv_head mean aggregation then top120 plus last8."
+    },
+    {
+      "file": "pyramidkv/pyramidkv_utils.py",
+      "lines": [
+        930,
+        943
+      ],
+      "finding": "Streaming retains first(cap-window) positions and last window positions."
+    },
+    {
+      "file": "pyramidkv/llama_model.py",
+      "lines": [
+        297,
+        309,
+        1406,
+        1418,
+        1768,
+        1780,
+        2129,
+        2141
+      ],
+      "finding": "All four save compressed KV at prefill but compute prefill attention using uncompressed K/V; decode appends cache entries without continuous eviction."
+    },
+    {
+      "file": "pyramidkv/llama_model.py",
+      "lines": [
+        19,
+        29,
+        2667,
+        2669
+      ],
+      "finding": "FlashAttention import guarded; sequence state reset at fresh independent cache."
+    },
+    {
+      "file": "pyramidkv/eval_utils.py",
+      "lines": [
+        17,
+        39
+      ],
+      "finding": "Stop IDs union includes model generation EOS, tokenizer EOS, eot_id and end_of_text."
+    }
+  ],
+  "pilot_config_review": {
+    "path": "pilot_config.json",
+    "sha256": "613dcbd73bee9ba0b3f483f69bf46c2b44fd071fdd6931d535087e8581c312e6",
+    "result": "No substantive static conflicts found in selected Factory parameters. Python3.11.15/torch2.4.1-cu121/transformers4.44.2 remains an uninstalled, runtime-unverified target. Pilot IDs pending exact official tokenizer."
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "schema_version": 2,
+  "method": "FullKV",
+  "run_kind": "initial",
+  "protocol": {
+    "config": {
+      "protocol_version": "calibration-3-ice-1",
+      "decision_date": "2026-11-01",
+      "status": "user_authorized_full_trace_rerun_pending_execution",
+      "inference_executed": false,
+      "team_agreement": "user_authorized_method_replacement_and_central_execution; reviewer_assignments_not_recorded",
+      "scope": "Pinned Factory comparison: adopted measured-budget protocol. calibration",
+      "sources": {
+        "factory_repository": "https://github.com/Zefan-Cai/KVCache-Factory",
+        "factory_commit": "94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0",
+        "longbench_repository": "https://github.com/THUDM/LongBench",
+        "longbench_commit": "2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+        "dataset_repository": "zai-org/LongBench",
+        "dataset_original_repository": "THUDM/LongBench",
+        "dataset_revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+        "dataset_subset": "multifieldqa_en",
+        "dataset_sha256": "0aac182fd317dcf6d74f8e1e0f3e61029407435346c2e0b3ff9fb45ae49c5c3f",
+        "source_question_count_verified": 150,
+        "additional_factory_files": [
+          {
+            "path": "pyramidkv/llama_model.py",
+            "sha256": "b893f0aa8d6d878127739c162bf52792ee06b201d7019593bc0889186e076243"
+          },
+          {
+            "path": "pyramidkv/pyramidkv_utils.py",
+            "sha256": "a8a1e8139a8c24a03df87ba0b8362296a613a7b7a38dd4a026087d7ac2b37ce4"
+          },
+          {
+            "path": "pyramidkv/monkeypatch.py",
+            "sha256": "f892f3a8d71fed8f0c0128fdc28fd39e9bde679c2ca7d99d58ebd08df9064861"
+          },
+          {
+            "path": "csrc/build.py",
+            "sha256": "705eed0e28b36a39afb5fbe580b82d241a066df71a2fadce5aeab662adff4b40"
+          },
+          {
+            "path": "csrc/csrc/cuda_api.cu",
+            "sha256": "e56f8083566dae190c8acde31b7c7efb6a0f27f5a58a51b216da0dcad9a3e4c5"
+          },
+          {
+            "path": "csrc/csrc/static_switch.h",
+            "sha256": "4581e79620cc6b05cb8b6d642fc4cf29294e520526ed1ba0b0f259641b4cbc93"
+          },
+          {
+            "path": "csrc/include/cuda_api.h",
+            "sha256": "18a7c7881c29a46d4ade8f6a25098222e15519f69238745e17de3bc537b62a3a"
+          }
+        ]
+      },
+      "model": {
+        "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+        "tokenizer_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+        "use_fast_tokenizer": true,
+        "trust_remote_code": false,
+        "dtype": "bfloat16",
+        "model_quantization": null,
+        "kv_quantization": null,
+        "attn_implementation": "flash_attention_2",
+        "output_attentions": false,
+        "use_cache": true,
+        "eval_mode": true,
+        "inference_mode": true,
+        "cpu_or_disk_offload": false,
+        "multi_gpu_sharding": false
+      },
+      "inputs": {
+        "prompt": "official pinned LongBench multifieldqa_en prompt; substitute only context and input",
+        "chat": "one user message, no system message; official pinned tokenizer chat template",
+        "apply_chat_template": {
+          "tokenize": true,
+          "add_generation_prompt": true
+        },
+        "add_special_tokens_after_chat_template": false,
+        "max_input_plus_output_tokens": 8192,
+        "reserved_output_tokens": 64,
+        "max_final_input_tokens": 8128,
+        "overlong_policy": "exclude identically for every method; record all excluded IDs and counts; never truncate",
+        "selection_sort": [
+          "final_input_token_count ascending",
+          "_id ascending"
+        ],
+        "selection_ranks": "round-half-up(j*(N-1)/9), j=0..9; includes shortest and longest eligible inputs",
+        "selection_count": 10,
+        "selection_uses_answers": false,
+        "selection_uses_dataset_length_field": false,
+        "ids_status": "frozen_by_official_tokenizer_preparation_no_inference",
+        "eligible_question_count": 92,
+        "excluded_question_count": 58,
+        "pilot_input_token_counts": [
+          1345,
+          2118,
+          2815,
+          3186,
+          4166,
+          5003,
+          6212,
+          6968,
+          7489,
+          8079
+        ],
+        "preparation_manifest_file": "preparation/preparation_manifest.json",
+        "pilot_ids_file": "preparation/pilot_ids.json",
+        "pilot_input_tokens_file": "preparation/pilot_inputs.jsonl",
+        "all_input_metadata_file": "preparation/input_manifest.jsonl",
+        "input_token_hash": "sha256 of UTF-8 compact JSON integer list, no trailing newline",
+        "run_order": "ascending final input length, then ID",
+        "main_input_tokens_file": "preparation_main/main_inputs.jsonl",
+        "main_preparation_manifest_file": "preparation_main/main_preparation_manifest.json",
+        "main_ids_file": "preparation/eligible_ids.json"
+      },
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "max_new_tokens": 64,
+        "min_new_tokens": 1,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "stop_policy": "unique valid IDs from pinned generation_config EOS, tokenizer EOS, <|eot_id|>, <|end_of_text|>; validate and freeze before inference",
+        "eos_token_id": [
+          128001,
+          128009
+        ],
+        "pad_token_id": 128009,
+        "pad_token": "tokenizer.eos_token",
+        "batch_size": 1,
+        "extra_stop_strings": [],
+        "decode_policy": "decode generated tokens only; skip_special_tokens=True; clean_up_tokenization_spaces=False; no first-line truncation",
+        "random_seed": 42,
+        "note": "min_new_tokens=1 matches Factory min_length=input_length+1; temperature/top_p are neutral and do_sample=False governs generation"
+      },
+      "compression_common": {
+        "capacity_interpretation": "method-specific settings target equal prefill K/V storage, including all layers/heads and window; FullKV excluded",
+        "kv_cache_granularity": "kv_head",
+        "gqa_score_agg": "mean",
+        "merge": null,
+        "reason": "Keep native KV-head storage with mean GQA score reduction. HeadKV query-head importance scores are reduced to model KV heads by the pinned Factory implementation. This named comparison is not an original-paper reproduction.",
+        "prefill_kv_target_bytes": 16777216,
+        "prefill_kv_relative_tolerance": 0.005
+      },
+      "methods": {
+        "FullKV": {
+          "compression_patch": false,
+          "capacity_limit": null,
+          "head_layout": "native model KV heads"
+        },
+        "snapkv": {
+          "window_size": 8,
+          "kernel_size": 7,
+          "pooling": "maxpool",
+          "max_capacity_prompt": 128
+        },
+        "pyramidkv": {
+          "window_size": 8,
+          "kernel_size": 7,
+          "pooling": "maxpool",
+          "beta": 20,
+          "num_hidden_layers": "read from pinned model config",
+          "max_capacity_prompt": 117
+        },
+        "adakv": {
+          "display_name": "Factory Ada-SnapKV",
+          "window_size": 8,
+          "kernel_size": 7,
+          "pooling": "maxpool",
+          "floor_ratio": 0.2,
+          "normalize": true,
+          "max_capacity_prompt": 128
+        },
+        "headkv": {
+          "display_name": "Factory HeadKV-R2",
+          "window_size": 8,
+          "kernel_size": 7,
+          "pooling": "maxpool",
+          "head_beta": 1.01,
+          "head_score_file": "ice/assets/llama3_retrieval_reasoning_heads.json",
+          "head_score_sha256": "4d23c9fb9026d9f08bf9d3399cb25bcf55dac42510b2a472dbe2fa92168bc924",
+          "head_score_source": "94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0:data/heads_score/Meta-Llama-3-8B-Instruct_retrieval_reasoning_heads.json",
+          "max_capacity_prompt": 120
+        }
+      },
+      "execution": {
+        "method_order": [
+          "FullKV",
+          "snapkv",
+          "pyramidkv",
+          "adakv",
+          "headkv"
+        ],
+        "process_isolation": "separate process per method",
+        "cache_reset": "fresh DynamicCache and reset per-layer sequence state for every question; no cross-question reuse",
+        "runner": "shared minimal wrapper required; stock run_longbench.py must not be used unchanged",
+        "runner_status": "retained_position_logging_implemented; GPU_validation_in_full_batch",
+        "initial_answers": 50,
+        "repeatability_check": "rerun pilot orders 1,5,10 once in fresh processes for each method; compare generated token IDs and flag mismatches",
+        "failure_policy": "record execution errors/OOM separately; keep selected IDs; do not replace difficult questions or silently change conditions per method",
+        "environment_change_policy": "version protocol change and rerun all five methods on the same pilot before freezing the main evaluation",
+        "device": "cuda",
+        "smoke_check": "Full authorized batch performs original calibration and repeatability gates before main; no separate job approval.",
+        "run_kind": "initial",
+        "main_evaluation_authorized": true,
+        "scope": "calibration",
+        "resume_policy": "reuse only verified successful records under identical provenance; preserve earlier attempts"
+      },
+      "initial_environment_target": {
+        "status": "validated_in_pilot_6747418; strict runtime_lock required",
+        "os": "Linux x86_64",
+        "python": "3.11.9",
+        "torch": "2.4.1",
+        "torch_cuda_wheel": "cu121",
+        "transformers": "4.44.2",
+        "tokenizers": "0.19.1",
+        "huggingface_hub": "0.24.7",
+        "numpy": "1.26.4",
+        "jinja2": "3.1.6",
+        "accelerate": "0.34.2",
+        "flash_attn": "2.6.3",
+        "gpu": "one NVIDIA A100 requested through Slurm gpu:a100:1",
+        "allocated_gpu_model": "NVIDIA A100 80GB PCIe",
+        "gpu_vram": 85125496832,
+        "driver": "615.71.09",
+        "complete_dependency_lock": "ice/runtime_lock.json",
+        "local_machine_observed": "macOS arm64, Apple M5; not the chosen CUDA experiment environment",
+        "reason": "Preserve the successfully tested ICE environment and native KV layout.",
+        "nvtx": "0.2.10",
+        "tiny_pkg": "0.0.0",
+        "cuda_compute_capability": [
+          8,
+          0
+        ],
+        "modules": [
+          "gcc/12.3.0",
+          "cuda/12.1.1",
+          "python/3.11.9"
+        ]
+      },
+      "evaluation": {
+        "metric": "official pinned LongBench qa_f1_score; maximum over accepted references per question",
+        "aggregate": "mean per-question F1 times 100, rounded to 2 decimals",
+        "human_labels": [
+          "correct",
+          "incorrect",
+          "unclear"
+        ],
+        "human_correct_rule": "answers the question; agrees with accepted reference or valid paraphrase; supported by supplied context",
+        "unclear_policy": "record explanation; retain numerical F1; do not force into binary success/failure case studies; later joint review",
+        "execution_error_policy": "record separately; do not score missing predictions as ordinary wrong answers or omit silently",
+        "arbitrary_f1_correctness_threshold": false,
+        "primary_failure_case": "FullKV human-correct and compressed method human-incorrect",
+        "cause_tags": [
+          "FullKV error",
+          "format/scoring artifact",
+          "compression-associated difference, cause unproven"
+        ],
+        "fewer_than_five_failures": "report observed count; do not tune pilot IDs/thresholds to manufacture failures; additional common conditions require a later documented decision"
+      },
+      "measurements_required_during_pilot": {
+        "times": [
+          "immediately after prefill",
+          "after final executed decode step"
+        ],
+        "kv": [
+          "all-layer K/V tensor shapes and dtypes",
+          "stored heads",
+          "retained sequence slots",
+          "logical numel * element_size bytes",
+          "unique allocated tensor-storage bytes"
+        ],
+        "generation": [
+          "generated token IDs/count",
+          "actual decode forward count",
+          "termination reason: EOS or length limit"
+        ],
+        "gpu_memory": "Peak allocated and reserved CUDA memory separately from logical/allocated retained KV bytes.",
+        "result_format": "JSONL with question ID, input hash/count, model/code revisions, method/parameters, raw answer/tokens, QA F1, status/error, stop reason, KV measurements",
+        "latency": "secondary; no cross-hardware performance claim"
+      },
+      "decide_after_measurement": [
+        "Human correctness review and failure-cause follow-up remain separate."
+      ],
+      "main_set_policy": "All 92 pre-frozen eligible IDs, including pilot10. Main outputs are regenerated under adopted settings and never assembled from the earlier nominal128 pilot.",
+      "authorization_record": "ice/execution_authorization.json",
+      "runtime_lock_file": "ice/runtime_lock.json",
+      "diagnostics": {
+        "retained_positions": true,
+        "schema_version": 1,
+        "instrumentation_revision": "retained-positions-v1",
+        "capture": "actual Factory selection indices and gather equality checks; no selection recomputation",
+        "input_mapping": "input_maps/manifest.json; frozen token IDs verified against original prompt",
+        "candidate_scores": true,
+        "allocation_intermediates": true,
+        "performance_note": "Latency and peak memory include diagnostic overhead; do not compare directly to uninstrumented runs."
+      }
+    },
+    "sha256": "ca7cb037e18081645540e4facacb4786bedcbc296fab3940c5859fa07c4752ad"
+  },
+  "runner_sha256": "7780b7bc68598a7b6f00a518bf02a7ac274d9ac521bde338a448a5de75e5c3ea",
+  "model_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+  "trace_code_sha256": "7759769edd70a341580ab994a9e6fd33a7cfec7fc648e23f5dec581349ced616",
+  "factory_commit": "94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0",
+  "requested_ids": [
+    "22034e095a602824678c4028e6f605919ce520270dc06089",
+    "0ecdb8439f1360140995c6f5f6cc99c38cebb9216d1395e4",
+    "2d48bbc2bd6052c5e67824752a9296cbbc26351616cd6d7e",
+    "c6d0de0391867185e00e945075301d33fc1c5c05d2a7d082",
+    "b619fa683cbbeb8db3d575fc2e261940701a530452b14eef",
+    "191c14b84f0c8cdad3297f2bee552fb089178995208d7185",
+    "4ad542cf320f1c01a4bce92a59628789784cf9722d7d476c",
+    "5914446861ce8a3d0d9204dfc9d41edd747de735c3c3fc36",
+    "8fbf0a6531d9250e6bcda0c7ba456441f6d4073bf08de826",
+    "ddfed65e5495d0257b22a9537993c3453d8590cc94b8e0d6"
+  ],
+  "preparation_manifest_sha256": "0bd3b876036f2bcc185498547ae19babf3b3c741599f5d46f834a793410992f0",
+  "main_preparation_manifest_sha256": null,
+  "status": "ok",
+  "started_at": "2026-11-04T02:08:45.516406+00:00",
+  "finished_at": "2026-11-04T02:09:29.577272+00:00",
+  "attempt_number": 1,
+  "slurm_job_id": "6788672",
+  "inference_started": true,
+  "completed_count": 10,
+  "error_count": 0,
+  "error": null,
+  "resumed_success_count": 0,
+  "runtime": {
+    "python": "3.11.9",
+    "platform": "Linux-5.14.0-687.64.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "torch": "2.4.1+cu121",
+      "transformers": "4.44.2",
+      "tokenizers": "0.19.1",
+      "huggingface_hub": "0.24.7",
+      "numpy": "1.26.4",
+      "jinja2": "3.1.6",
+      "accelerate": "0.34.2",
+      "flash-attn": "2.6.3",
+      "nvtx": "0.2.10",
+      "tiny_pkg": "0.0.0"
+    },
+    "cuda_build": "12.1",
+    "driver": "615.71.09",
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "gpu_total_memory_bytes": 85125496832,
+    "gpu_compute_capability": [
+      8,
+      0
+    ],
+    "selected_cuda_device": 0,
+    "visible_cuda_device_count": 1,
+    "cuda_visible_devices": "0",
+    "all_installed_packages": [
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.3",
+      "PyYAML==6.0.3",
+      "accelerate==0.34.2",
+      "certifi==2026.10.23",
+      "charset-normalizer==3.5.2",
+      "einops==0.8.0",
+      "filelock==4.2.4",
+      "flash-attn==2.6.3",
+      "fsspec==2026.9.0",
+      "huggingface-hub==0.24.7",
+      "idna==3.20",
+      "mpmath==1.3.0",
+      "networkx==3.6.1",
+      "ninja==1.11.1.3",
+      "numpy==1.26.4",
+      "nvidia-cublas-cu12==12.1.3.1",
+      "nvidia-cuda-cupti-cu12==12.1.105",
+      "nvidia-cuda-nvrtc-cu12==12.1.105",
+      "nvidia-cuda-runtime-cu12==12.1.105",
+      "nvidia-cudnn-cu12==9.1.0.70",
+      "nvidia-cufft-cu12==11.0.2.54",
+      "nvidia-curand-cu12==10.3.2.106",
+      "nvidia-cusolver-cu12==11.4.5.107",
+      "nvidia-cusparse-cu12==12.1.0.106",
+      "nvidia-nccl-cu12==2.20.5",
+      "nvidia-nvjitlink-cu12==12.9.86",
+      "nvidia-nvtx-cu12==12.1.105",
+      "nvtx==0.2.10",
+      "packaging==24.2",
+      "pip==24.3.1",
+      "psutil==6.1.1",
+      "regex==2026.9.29",
+      "requests==2.34.2",
+      "safetensors==0.8.0",
+      "setuptools==75.6.0",
+      "sympy==1.14.0",
+      "tiny_pkg==0.0.0",
+      "tokenizers==0.19.1",
+      "torch==2.4.1+cu121",
+      "tqdm==4.70.1",
+      "transformers==4.44.2",
+      "triton==3.0.0",
+      "typing_extensions==4.16.0",
+      "urllib3==2.8.0",
+      "wheel==0.45.1"
+    ]
+  },
+  "weights": {
+    "model_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+    "manifest_sha256": "36190214fb574bffba92049db6f7035745afce23ae88f5ce934b4692f54d0df3",
+    "files": {
+      "model.safetensors.index.json": {
+        "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+        "size": 23950
+      },
+      "model-00001-of-00004.safetensors": {
+        "sha256": "d8cf9c4d0dd972e1a2131bfe656235ee98221679711a3beef6d46dadf0f20b5c",
+        "size": 4976698672
+      },
+      "model-00002-of-00004.safetensors": {
+        "sha256": "8d4782b4a69ef03845159ce1a15e272aadaaf134dc138d68f616098e8531729c",
+        "size": 4999802720
+      },
+      "model-00003-of-00004.safetensors": {
+        "sha256": "3acdd690e65c24f42a24581b8467af98bd3ca357444580f8012aacd2bd607921",
+        "size": 4915916176
+      },
+      "model-00004-of-00004.safetensors": {
+        "sha256": "67e9ad31c8c32abf3a55ee7fc7217b3ecb35fd3c74d98a5bd233e0e4d6964f46",
+        "size": 1168138808
+      }
+    }
+  },
+  "actual_model_config": {
+    "vocab_size": 128256,
+    "max_position_embeddings": 8192,
+    "hidden_size": 4096,
+    "intermediate_size": 14336,
+    "num_hidden_layers": 32,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "hidden_act": "silu",
+    "initializer_range": 0.02,
+    "rms_norm_eps": 1e-05,
+    "pretraining_tp": 1,
+    "use_cache": true,
+    "rope_theta": 500000.0,
+    "rope_scaling": null,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "mlp_bias": false,
+    "return_dict": true,
+    "output_hidden_states": false,
+    "output_attentions": false,
+    "torchscript": false,
+    "torch_dtype": "bfloat16",
+    "use_bfloat16": false,
+    "tf_legacy_loss": false,
+    "pruned_heads": {},
+    "tie_word_embeddings": false,
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "is_decoder": false,
+    "cross_attention_hidden_size": null,
+    "add_cross_attention": false,
+    "tie_encoder_decoder": false,
+    "max_length": 20,
+    "min_length": 0,
+    "do_sample": false,
+    "early_stopping": false,
+    "num_beams": 1,
+    "num_beam_groups": 1,
+    "diversity_penalty": 0.0,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "typical_p": 1.0,
+    "repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "encoder_no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "num_return_sequences": 1,
+    "output_scores": false,
+    "return_dict_in_generate": false,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "finetuning_task": null,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "tokenizer_class": null,
+    "prefix": null,
+    "bos_token_id": 128000,
+    "pad_token_id": null,
+    "eos_token_id": 128009,
+    "sep_token_id": null,
+    "decoder_start_token_id": null,
+    "task_specific_params": null,
+    "problem_type": null,
+    "_name_or_path": "/storage/ice1/8/5/tkawashima3/bdsa-kv-pilot-v3/models/llama3-8b-instruct",
+    "transformers_version": "4.44.2",
+    "model_type": "llama"
+  },
+  "actual_generation_config": {
+    "max_length": 20,
+    "max_new_tokens": 64,
+    "min_length": 0,
+    "min_new_tokens": 1,
+    "early_stopping": false,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": false,
+    "num_beams": 1,
+    "num_beam_groups": 1,
+    "penalty_alpha": null,
+    "use_cache": true,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "min_p": null,
+    "typical_p": 1.0,
+    "epsilon_cutoff": 0.0,
+    "eta_cutoff": 0.0,
+    "diversity_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "encoder_repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "force_words_ids": null,
+    "renormalize_logits": false,
+    "constraints": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "forced_decoder_ids": null,
+    "sequence_bias": null,
+    "token_healing": false,
+    "guidance_scale": null,
+    "low_memory": null,
+    "watermarking_config": null,
+    "num_return_sequences": 1,
+    "output_attentions": false,
+    "output_hidden_states": false,
+    "output_scores": false,
+    "output_logits": null,
+    "return_dict_in_generate": true,
+    "pad_token_id": 128009,
+    "bos_token_id": 128000,
+    "eos_token_id": [
+      128001,
+      128009
+    ],
+    "encoder_no_repeat_ngram_size": 0,
+    "decoder_start_token_id": null,
+    "num_assistant_tokens": 5,
+    "num_assistant_tokens_schedule": "heuristic",
+    "dola_layers": null,
+    "cache_implementation": null,
+    "cache_config": null,
+    "return_legacy_cache": true,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "generation_kwargs": {},
+    "_from_model_config": false,
+    "transformers_version": "4.44.2"
+  },
+  "effective_method_parameters": {
+    "compression_patch": false,
+    "capacity_limit": null,
+    "head_layout": "native model KV heads",
+    "max_capacity_prompt": null,
+    "attn_implementation": "flash_attention_2",
+    "stored_head_count": 8
+  },
+  "attention_forward_functions": [
+    "transformers.models.llama.modeling_llama.forward"
+  ],
+  "result_sha256": "7e3f9690a607e7e60237a5221148659ba8805339a378b433e3f9dc0dca012bd3"
+}

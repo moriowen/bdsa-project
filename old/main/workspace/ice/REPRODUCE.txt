@@ -1,0 +1,22 @@
+ICE trace experiment: execution note
+
+Current experiment: main_16mib_trace_20261103.
+The new result set is pending execution and collection. Prior outputs have been withdrawn from the GitHub sharing package and are preserved locally.
+
+Use main/REPRODUCE.md in the repository for English setup/submission instructions, and docs/PROTOCOL.md for the scientific conditions. The active batch must record retained original token positions, text alignment, selection/allocation information, generated outputs, and trace hashes. Status is established by the new Slurm job, batch_status.json, and result/trace audits, not by this note.
+
+Run only inside an authorized ICE GPU allocation. Use the pinned model, frozen input-token payloads, runtime lock, and measured prefill K/V budget. Use an explicit A100-80GB&cuda13 scheduler constraint; the toolkit and PyTorch CUDA build remain CUDA12.1. Keep a fresh run ID, do not overwrite existing completed outputs, and do not duplicate an active job.
+
+The full batch consists of 10 questions x5 methods, 3 representative repeats x5 methods, and 92 main questions x5 methods. Preserve all new traces, answers, source/config snapshots, logs, and manifests for collection. Input/source/runtime/trace checks must fail closed.
+
+Human correctness review and causal interventions are separate from automated scoring. Position loss alone does not prove the cause of an error. Do not publish locally retained previous answers or their derived failure reviews as replacement results.
+
+Offline audit commands after collecting the complete new run:
+  python3 audit_experiment.py --run-dir runs/main_16mib_trace_20261103 --output /tmp/bdsa-trace-result-audit.json
+  python3 audit_trace_experiment.py --run-dir runs/main_16mib_trace_20261103 --phase all --output /tmp/bdsa-trace-position-audit.json
+Both must pass before the replacement answer set is accepted for team review.
+
+For an independent single-method run, follow main/REPRODUCE.md section 7.
+Create input maps with prepare_trace_inputs.py, then run exactly one method with
+run_pilot.py, the fixed main config and a fresh output directory. The full audit
+expects every method/phase; a partial run uses per-record trace validation.

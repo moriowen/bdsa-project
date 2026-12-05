@@ -1,0 +1,385 @@
+{
+ "dataset": "multi_news",
+ "run": "expF_multinews_20261202",
+ "correctness_rule": {
+  "checkpoints": "For each candidate, 3 to 5 checkpoint facts are taken from the reference summary (the main event, the people, the place or date and the key number it states).",
+  "correct": "The summary states the main event, contradicts no checkpoint, and has no degenerate repetition (the same paragraph or heading twice or more). Details that are not in the reference summary are not checked; invented side details are reported in the analysis.",
+  "incorrect": "The summary misses the main event, contradicts a checkpoint, or repeats a paragraph or heading.",
+  "binary_for_difficulty": "Only 'correct' counts as a success.",
+  "role_of_rouge": "Official LongBench ROUGE-L is reported but is not used as the threshold.",
+  "history": "A first, looser rule (main event plus 'core facts') was replaced by this checkpoint rule before the final selection, because it left too much to judgement. The 13 shortlisted inputs were relabelled with the checkpoint rule from their full summaries; the other 37 were screened only by ROUGE-L, repetition counts and their opening paragraphs."
+ },
+ "selection_pool": "all 50 MultiNews inputs of run expF_multinews_20261202 (16 MiB, Experiment A settings)",
+ "alternates": [
+  {
+   "evaluation_order": 94,
+   "id": "multi_news__e938aa4da9ec12d68b474d25c4054b1cae4b847e686490f8",
+   "pattern": "0/4 (leopard attack; three degenerate repetitions, HeadKV-R2 makes the father the game ranger)",
+   "reason": "H3 (#12) shows the same 0/4 pattern without repetition, which H2 already shows."
+  },
+  {
+   "evaluation_order": 107,
+   "id": "multi_news__e5a4b2ff98489f486be435f2362f21d5f6b94f4ed1a81add",
+   "pattern": "1/4, HeadKV-R2 wins (bank robberies placed in Calgary/Edmonton or dated Oct 12)",
+   "reason": "H1 already shows a 1/4 example won by HeadKV-R2."
+  }
+ ],
+ "examples": [
+  {
+   "label": "E1",
+   "evaluation_order": 86,
+   "id": "multi_news__b098061a149726a9be0bb34d5f72548ba9df5aab9608c344",
+   "difficulty": "easy",
+   "evidence": [
+    "announced Thursday that they had seized control of the country, ousting Mali's president",
+    "Rebel troops have appeared on Malian state TV to announce they have seized control of the country"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "seized control of the country"
+    ],
+    [
+     "evidence",
+     1,
+     "seized control of the country"
+    ]
+   ],
+   "checkpoints": [
+    "soldiers stormed the presidential palace and seized power",
+    "President Amadou Toumani Toure ousted",
+    "reason: failure to defeat the Tuareg rebellion in the north",
+    "a month before Toure was to leave office"
+   ],
+   "notes": "All four state every checkpoint (PyramidKV gives the reason as 'the country's crisis', a less exact paraphrase, not a contradiction). Side details are added by all four (for example SnapKV 'third time in a decade')."
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 125,
+   "id": "multi_news__1fb2491dae07f8c4874240e388bc27c7061b49911f56ba9a",
+   "difficulty": "easy",
+   "evidence": [
+    "are now available on Spectacles.com. Before, the glasses were sold through vending machines",
+    "Snap begins selling its video-recording sunglasses Spectacles openly online for $129.99 in the U.S. at Spectacles.com"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Spectacles.com"
+    ],
+    [
+     "evidence",
+     1,
+     "Spectacles.com"
+    ]
+   ],
+   "checkpoints": [
+    "Snap now sells Spectacles online",
+    "before: only vending machines or a pop-up store",
+    "price $129",
+    "resale up to $5,000"
+   ],
+   "notes": "All four state that Spectacles are now sold online after a limited release. SnapKV gives no price; PyramidKV says '$129.99' and adds an invented Best Buy/Walmart partnership (side detail); Ada-SnapKV and HeadKV-R2 say '$130' (the sources give both prices)."
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 117,
+   "id": "multi_news__7c4df519e75e117bb448122ca241a3375f4cdf97025e22fc",
+   "difficulty": "easy",
+   "evidence": [
+    "They were enforcing the Lacey Act, a century-old endangered species law",
+    "says the Lacey Act requires end users of endangered wood to certify the legality"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Lacey Act"
+    ],
+    [
+     "evidence",
+     1,
+     "Lacey Act"
+    ]
+   ],
+   "checkpoints": [
+    "federal agents raided Gibson Guitar in Tennessee",
+    "the allegation: illegally imported wood (Madagascar ebony)",
+    "Lacey Act",
+    "Gibson says the wood was legal"
+   ],
+   "notes": "All four state the raid and the wood allegation; the Lacey Act is named three times in the sources."
+  },
+  {
+   "label": "M1",
+   "evaluation_order": 98,
+   "id": "multi_news__2ae7b722087f0e267da96873dd245190f6cbb8d7e69b4cd8",
+   "difficulty": "medium",
+   "evidence": [
+    "will march together at the Winter Olympics opening ceremony under a unified flag",
+    "It was most recently used at the 2006 Winter Games in Turin, Italy",
+    "It was last used in 2006 at the Winter Olympics in Italy."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "unified flag"
+    ],
+    [
+     "evidence",
+     1,
+     "2006"
+    ],
+    [
+     "evidence",
+     2,
+     "2006"
+    ]
+   ],
+   "checkpoints": [
+    "North and South Korea at Pyeongchang under one unified flag",
+    "first such arrangement since 2006",
+    "a 550-member North Korean delegation",
+    "joint women's ice hockey team"
+   ],
+   "notes": "Ada-SnapKV calls it a 'joint bid', 'the first time since the 2002 Winter Olympics in Salt Lake City' (contradicts 2006), and says it is 'the first time that North Korea has sent a delegation to the Winter Olympics'. The other three state the unified flag; none contradicts a checkpoint."
+  },
+  {
+   "label": "M2",
+   "evaluation_order": 109,
+   "id": "multi_news__d9727b1ef9ca2536192188657eadc0fef64102793e28b5d8",
+   "difficulty": "medium",
+   "evidence": [
+    "making the final product more hit-and-miss than unblemished triumph",
+    "But here he shies from the challenge, shortchanging a story"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "hit-and-miss"
+    ],
+    [
+     "evidence",
+     1,
+     "shortchanging"
+    ]
+   ],
+   "checkpoints": [
+    "Peter Jackson's film of The Lovely Bones",
+    "critics: a fantastic vision of the afterlife",
+    "but the human side of the story suffers (mixed verdict)"
+   ],
+   "notes": "Ada-SnapKV says the film 'has been released to critical acclaim' and 'received positive reviews from critics', which reverses the verdict. SnapKV, PyramidKV and HeadKV-R2 say 'mixed reviews'."
+  },
+  {
+   "label": "M3",
+   "evaluation_order": 128,
+   "id": "multi_news__dbe413a621ee6cbe8b13b067f0e249f10e218e1180d04787",
+   "difficulty": "medium",
+   "evidence": [
+    "related to home renovations conducted without adequate lead paint protections as depicted",
+    "found evidence of noncompliance at renovations of 33 properties. Among",
+    "The EPA says that the rules were allegedly violated in 33 different homes"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "lead paint protections"
+    ],
+    [
+     "evidence",
+     1,
+     "33 properties"
+    ],
+    [
+     "evidence",
+     2,
+     "33 different homes"
+    ]
+   ],
+   "checkpoints": [
+    "Magnolia Homes (Chip and Joanna Gaines) pays a $40,000 EPA fine",
+    "for renovations without adequate lead paint protections",
+    "33 renovations"
+   ],
+   "notes": "SnapKV places the violations at 'a construction site in Waco, Texas, where the company was renovating a home' (one home; the sources say 33) and adds asbestos. Ada-SnapKV says the company 'failed to properly label and store hazardous materials on its production sets' and never mentions lead paint. PyramidKV ('several homes', lead-based paint) and HeadKV-R2 (lead-based paint) keep the checkpoints."
+  },
+  {
+   "label": "H1",
+   "evaluation_order": 80,
+   "id": "multi_news__4a14994bceab965b7070de143a561309499b57c1a1fcd1ab",
+   "difficulty": "hard",
+   "evidence": [
+    "They have learned to stop worrying and love the sequester.",
+    "they’d rather have the sequester than another deal like the one in December"
+   ],
+   "distractors": [
+    "redesignate the Dryden Flight Research Center as the Neil A. Armstrong Flight Research Center"
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "sequester"
+    ],
+    [
+     "evidence",
+     1,
+     "sequester"
+    ],
+    [
+     "distractor",
+     0,
+     "Dryden"
+    ]
+   ],
+   "checkpoints": [
+    "the sequester (automatic budget cuts)",
+    "Congress is not worried; House Republicans pursue deliberate idleness",
+    "the only House business: renaming a NASA center"
+   ],
+   "notes": "SnapKV, PyramidKV and Ada-SnapKV never mention the sequester. They summarize the NASA renaming (Passage 1) and then invent NASA stories (planetary defence, Mars rover, budget); PyramidKV repeats three headings, Ada-SnapKV repeats one heading and paragraph 8 times. HeadKV-R2 leads with the sequester and the renaming; it adds one invented paragraph on wealth inequality (not a checkpoint)."
+  },
+  {
+   "label": "H2",
+   "evaluation_order": 103,
+   "id": "multi_news__db96c336a8ea778dc61902307de617213381344f0b157a00",
+   "difficulty": "hard",
+   "evidence": [
+    "The South Carolina Sheriff's deputy captured on video forcefully removing a student from class has been fired",
+    "caught on camera violently flipping a South Carolina high school student at her desk has been fired"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "has been fired"
+    ],
+    [
+     "evidence",
+     1,
+     "has been fired"
+    ]
+   ],
+   "checkpoints": [
+    "deputy Ben Fields has been fired",
+    "after videos of him throwing a black female student across a classroom",
+    "sheriff: use of force unacceptable",
+    "a Justice Department investigation"
+   ],
+   "notes": "SnapKV says Fields 'has been placed on administrative leave' (contradicts the firing) and repeats three paragraphs up to 3 times. Ada-SnapKV repeats one paragraph twice. HeadKV-R2 repeats its whole summary under 'In related news' (four paragraphs repeated 2-3 times). PyramidKV is the only clean summary."
+  },
+  {
+   "label": "H3",
+   "evaluation_order": 92,
+   "id": "multi_news__1f0ed1dcfa414cfcf54092ede4021392d314cf4617efb3ca",
+   "difficulty": "hard",
+   "evidence": [
+    "A 34-year-old man laid down in front of a car driven by a friend, and was killed as the woman drove away",
+    "The man was trying to prevent the woman from leaving, walked into the path of her BMW",
+    "The victim suffered major trauma to his chest and died about 45 minutes later at a hospital"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "laid down"
+    ],
+    [
+     "evidence",
+     1,
+     "path of her BMW"
+    ],
+    [
+     "evidence",
+     2,
+     "died about 45 minutes later"
+    ]
+   ],
+   "checkpoints": [
+    "Merkley killed on his 34th birthday, run over by his friend",
+    "he lay down in front of her moving BMW",
+    "she did not stop and kept going",
+    "party at a hotel near San Diego",
+    "he died about 45 minutes later in hospital"
+   ],
+   "notes": "SnapKV: he was struck 'attempting to cross the street' at 'a private residence' by an unidentified driver who 'fled the scene'. PyramidKV: struck 'while walking away from a party at a friend's house'; the driver 'remained at the scene'. Ada-SnapKV keeps 'laid down on the road' and 'a BMW driven by a 25-year-old woman', but says the driver 'remained at the scene and cooperated with police'. HeadKV-R2 keeps 'laid down in front of a moving car driven by his friend', but says he 'was pronounced dead at the scene' and puts the hotel 'in Garden Grove' (his home town). All four contradict at least one checkpoint."
+  }
+ ]
+}

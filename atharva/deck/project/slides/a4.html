@@ -1,0 +1,41 @@
+<section id="a4">
+<div class="head">
+<p class="eyebrow">Atharva · 5 / 5 · Everything I ran</p>
+<h2>12 experiments, 4 reviews and analyses: 37,398 answers</h2>
+</div>
+<table class="inv">
+<tr><th style="width:5%">#</th><th style="width:30%">Experiment</th><th style="width:20%">Tasks · methods</th><th style="width:14%">Evaluation scale</th><th style="width:31%">Main result</th></tr>
+<tr><td>1</td><td>Failure labels, evidence check</td><td>MFQA · 4</td><td>173 reviewed</td><td>51 worse (AI label)</td></tr>
+<tr class="band"><td>2</td><td>Budget sweep, 50% → 1%</td><td>MFQA · 4 + Full</td><td>2,850</td><td>At 1%: −8 to −11; HeadKV −2</td></tr>
+<tr><td>3</td><td>Stress: facts, hops, look-alikes</td><td>Synthetic · 4 + Full</td><td>11,700</td><td>Many facts break 3 of 4</td></tr>
+<tr class="band"><td>4</td><td>Evidence swap vs 5 random</td><td>MFQA · 4</td><td>140</td><td>14/20 beat random</td></tr>
+<tr><td>5</td><td>Users per GPU (L40S)</td><td>Serving · 4 + Full</td><td>60 cells</td><td>6.9–32× more users</td></tr>
+<tr class="band"><td>6</td><td>StreamingLLM, H2O baselines</td><td>MFQA · 2 + Snap</td><td>1,104</td><td>StreamingLLM −12 to −23</td></tr>
+<tr><td>7</td><td>Four more LongBench tasks</td><td>4 tasks · 6</td><td>13,300</td><td>GovReport −5 to −13</td></tr>
+<tr class="band"><td>8</td><td>Question first, repeated at end</td><td>Synthetic · 4 + Full</td><td>3,900</td><td>Fixes 1–4 facts, not 16+</td></tr>
+<tr><td>9</td><td>Head-budget controls</td><td>MFQA · 2</td><td>1,104</td><td>Ada equal = SnapKV 551/552</td></tr>
+<tr class="band"><td>10</td><td>Follow-up asks a new fact</td><td>Synthetic · 4 + Full</td><td>2,750</td><td>SnapKV 96% → 24–34%</td></tr>
+<tr><td>N1</td><td>4 and 64 MiB on common set</td><td>5 tasks · 4</td><td>400</td><td>Pyramid = Snap at 4 MiB</td></tr>
+<tr class="band"><td>N2</td><td>CoverKV + ablation</td><td>5 tasks · 3 modes</td><td>150</td><td>CoverKV beats SnapKV 4 of 5</td></tr>
+<tr><td>R1</td><td>Phase 1 HeadKV failure review</td><td>Team run · HeadKV</td><td>5 cases</td><td>4 accepted; traces read</td></tr>
+<tr class="band"><td>A1</td><td>Difficulty labels from source data</td><td>4 tasks</td><td>40 inputs</td><td>Fixed before results</td></tr>
+<tr><td>A2</td><td>Case analysis: votes, kept evidence</td><td>Team traces · 5</td><td>2 cases</td><td>Club 2 kept least</td></tr>
+<tr class="band"><td>A3</td><td>Cost vs accuracy, length/difficulty</td><td>5 tasks · team data</td><td>250 analysed</td><td>Long lose most; not faster</td></tr>
+</table>
+<div class="foot"><p></p><p class="pg"></p></div>
+<aside>Added rows: R1 = old/review/phase1_headkv_review.md (2026-11-08, 5 HeadKV cases from the team run, AI-proposed labels approved by Atharva; 4 accepted as failure examples). A1 = atharva/analysis/difficulty_labels.py (HotpotQA type, Qasper answer type from the original datasets; MultiNews source count; MultiFieldQA answer length; LCC not labelled; 40 inputs). A2 = slide 3 (case 25 voters and kept evidence from the Experiment A trace; case 28). A3 = slide 2 table, computed from the team’s Experiment A data (250 answers, time = median of 5). 37,398 counts only answers I generated.
+
+Source line (was the footer): ★ Built on the team’s Exp 0 run and its 20 failure cases. rev. = reviewed, not generated. Counts as recorded; recount before the talk
+
+Professor: “I don’t even know what you did.” This slide answers that in 20 seconds. Do not read the rows.
+
+Say: This is everything I ran. Twelve experiments are finished; two of them, N1 and N2, are new runs on the team’s common 50 inputs. Each row has a backup slide; ask me about any of them.
+
+37,398 = 36,848 + N1 400 + N4 150. 36,848 = answers generated in Exp 2, 3, 4, 6, 7, 8 and 9, as recorded in old/docs/EXPERIMENT_SUMMARY.md (2,850 + 11,700 + 140 + 1,104 + 13,300 + 3,900 + 1,104 = 34,098), plus Exp 10 counted from its result files (50 instances × 5 methods × 11 turns = 2,750).
+
+Exp 10 (job 7141541/7141542, scored 2026-11-29 with old/experiments/exp10_followup/analyze_followup.py; atharva/exp10_results/): 8 facts in a 6,000-token haystack, 2.5% budget. Turn 1 asks one code; later turns ask codes the first question did not point to. Correct: FullKV 92–98%; SnapKV 24–34%; PyramidKV 28–32%; Ada 30–38%; HeadKV 48–58%. Asking the same code again: all 92–98%. Compressing with the new question instead: 90–96%. So the loss comes from compressing before the question is known. This is the motivation for the reuse path of CoverKV. Exp 1 generated nothing: it reviewed 173 existing answers. Exp 5 counts serving cells, not answers. Exp 0 is a teammate’s run and is not counted. “12 finished” = Exp 1 to 10 plus N1 (4/64 MiB) and N2 (CoverKV).
+
+Methods column: “4” = SnapKV, PyramidKV, Ada-SnapKV and HeadKV-R2; “+ Full” = with FullKV; Exp 6 = StreamingLLM and H2O against SnapKV; Exp 7 “6” = the four plus StreamingLLM and H2O; Exp 9 = Ada with equal heads and HeadKV with shuffled heads.
+
+Placeholders: 400 = 50 × 4 × 2 budgets. N2 = cases × (1 evidence + 5 random + 1 unchanged). 150 = 30 QA inputs × 5 methods (FullKV control + 4), question after prefill; the normal condition is Experiment A, not re-run. N4 = 50 inputs × settings.</aside>
+</section>

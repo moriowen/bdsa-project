@@ -1,0 +1,70 @@
+<section id="a5">
+<div class="head">
+<p class="eyebrow">Atharva · 4 / 5 · Our method</p>
+<h2>CoverKV: When to Delete and When to Demote</h2>
+</div>
+<div class="qbox"><p><b>CoverKV in one line:</b> keep the most-attended tokens at full precision. If they hold <b>90% or more</b> of the attention, delete the rest, as SnapKV does. If not, keep 60 at 16 bits and the <b>next 444 per head at 2 bits</b> instead of deleting them. Same 16 MiB-equivalent, metadata included.</p></div>
+<div class="pipe">
+<div class="stage"><p class="k">1 · SCORE</p><p class="v">Rank tokens by attention, as SnapKV does</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">2 · COVERAGE</p><p class="v">Do the top tokens hold <b>≥ 90%</b> of the attention?</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage on"><p class="k">3 · CHOOSE</p><p class="v">Yes: as SnapKV. No: 68 at 16 bits + next 444 at 2 bits</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">4 · FIT BUDGET</p><p class="v">≤ 65,536 B per head = 16 MiB-equivalent</p></div>
+</div>
+<div class="row" style="gap:24px">
+<div class="col" style="width:640px; flex-shrink:0; gap:10px">
+<div class="card"><p class="tag">WHY DEMOTE</p><p class="txt">The four keep 128 tokens per head and delete the rest. In the same bytes, demoting keeps <span class="hl">512 (4×)</span>, 444 of them rough. The rest is still deleted.</p></div>
+<div class="card"><p class="tag" style="transform:translate(-6px, 0)">WHY ON SNAPKV</p><p class="txt">All four use SnapKV’s vote and only move slots. CoverKV changes the tokens <span class="hl">without</span> a slot. On the simplest base, the gain comes from <span class="hl">that one change</span>.</p></div>
+<div class="card fix"><p class="tag">VERDICT</p><p class="txt"><span class="hl">Not best everywhere.</span> Halves SnapKV’s loss (22 inputs better, 6 worse). <span class="hl">Best of five on summaries and code</span>; code has the most spread-out attention (0.85). HeadKV wins document QA.</p></div>
+</div>
+<div class="col grow" style="gap:10px">
+<table>
+<tr><th style="width:21%">Task</th><th style="width:11%">FullKV</th><th style="width:13%">SnapKV</th><th style="width:27%">Best of four</th><th style="width:15%">CoverKV</th><th style="width:13%">vs best</th></tr>
+<tr><td>MultiFieldQA</td><td>40.1</td><td>32.1</td><td>40.5 HeadKV</td><td><b>34.8</b></td><td>−5.7</td></tr>
+<tr class="band"><td>HotpotQA</td><td>55.7</td><td>55.7</td><td>55.7 all tie</td><td><b>55.7</b></td><td>0.0</td></tr>
+<tr><td>Qasper</td><td>36.5</td><td>23.8</td><td>33.6 HeadKV</td><td><b>31.4</b></td><td>−2.2</td></tr>
+<tr class="band"><td>MultiNews</td><td>27.9</td><td>19.8</td><td>23.0 HeadKV</td><td><b>24.2</b></td><td style="color:#1F6F5C"><b>+1.3</b></td></tr>
+<tr><td>LCC (code)</td><td>55.6</td><td>41.1</td><td>45.2 PyramidKV</td><td><b>49.7</b></td><td style="color:#1F6F5C"><b>+4.5</b></td></tr>
+</table>
+<div class="row" style="gap:12px">
+<div class="card grow"><p class="tag">ABLATION</p><p class="txt">vs FullKV: SnapKV <b>−8.7</b> · demote <b>−4.6</b> · CoverKV <b>−4.0</b>. Demoting helps (23 vs 7, p = 0.005); the check’s +0.6 is <b>not significant</b>.</p></div>
+<div class="card grow"><p class="tag">COST</p><p class="txt"><b>16 MiB-equivalent</b> if packed at 2 bits (test stored BF16: not measured). +0.004 s = simulation, not a 2-bit kernel.</p></div>
+</div>
+<div class="card ours"><p class="tag">BUILDS ON</p><p class="txt">MiKV, ARKV, RDKV, QEvict already mix deleting with low-bit storage. <span class="hl">Ours: a per-layer coverage check that picks delete or demote.</span></p></div>
+</div>
+</div>
+<div class="foot"><p></p><p class="pg"></p></div>
+<aside>Review corrections (2026-11-29). Memory: per KV head the budget is 128 × 512 B = 65,536 B. In a demoted layer CoverKV stores 68 tokens at BF16 (8 window + 60 top), the next 444 ranked tokens at 2 bits (68 B each: K 32 B + V 32 B + 4 B per-token V scale/zero) and 512 B per head of per-channel K scale/zero: 65,520 B. So 512 positions per head survive instead of 128; the other ≈2,424 of 2,936 tokens are still deleted. Not every token is kept: a full 2-bit cache of 2,936 tokens would be 45.9 MiB. The 2-bit values are simulated (quantize, then dequantize to BF16), so 16 MiB is calculated packed size, not measured GPU memory; +0.004 s is simulation overhead.
+Paired per input (50): CoverKV vs SnapKV 22 better / 6 worse (sign test p = 0.004); always-demote vs SnapKV 23 / 7 (p = 0.005); CoverKV vs always-demote 10 / 16 (p = 0.33). The coverage check adds no measurable gain; say so.
+Mean layer coverage per task (gated run): LCC 0.854, Qasper 0.886, MultiFieldQA 0.899, HotpotQA 0.905, MultiNews 0.907. Code is the most spread out; MultiNews is not, so the MultiNews win is not explained by spread-out attention.
+
+Verdict (say as the last line of this slide): CoverKV is not the best method everywhere. It is the best way we found to improve SnapKV at the same memory: average loss to FullKV −8.7 → −4.0, about half. Rank among the 5 compressed methods: 1st on MultiNews and LCC, tied 1st on HotpotQA, 2nd on Qasper, 3rd on MultiFieldQA. Why it wins on summaries and code: attention is spread out, the coverage check demotes instead of deleting (LCC: 21.7 of 32 layers), so needed information survives as a rough copy. Why HeadKV wins document QA: the answer sits in one sentence, and HeadKV gives more slots to heads that find facts; CoverKV keeps SnapKV's equal split and keeps only half the slots at 16 bits when it demotes.
+
+Budget math (moved off the slide): 2-bit values + FP16 scale and zero ≈ 2.25 bits, so 1 full-precision token ≈ 7 demoted. Fixed before runs: threshold 90%, half the selectable slots at 16 bits.
+
+Why SnapKV and not HeadKV as the base (likely question):
+- Pyramid, Ada and HeadKV all use SnapKV's 8-token vote; they only move slots between layers or heads. CoverKV changes something else: what happens to the tokens that do not get a slot. 
+- Building on the simplest one (equal slots per head) changes one thing at a time, so the gain is clearly from delete vs demote and not from a different slot split. The fair test is CoverKV vs its own base: +2.7 to +8.6 over SnapKV on 4 of 5 tasks, a tie on HotpotQA.
+- HeadKV needs head-importance scores computed in advance for each model, and the pinned code stores its cache as one flat buffer per layer, which makes the 2-bit mix more work; it also decodes slower at large batches (Exp 5).
+- Do not mention combinations that were not run.
+
+Source line (was the footer): Best of four: highest of the four at 16 MiB per task, Experiment A; “delete” reproduces Exp A SnapKV on 50/50 inputs. Ours beats SnapKV on 4 of 5 tasks, ties HotpotQA
+
+This is our own method, and it follows from slide 3. The four methods have one choice for a token: keep it or delete it. Slide 3 showed that deleted evidence breaks answers, and that putting it back repairs many. A real system does not know where the evidence is. So instead of deleting everything outside the top tokens, we can keep a rough 2-bit copy of it. But demoting costs top slots, because the 2-bit copies use bytes too. So we check first. If the top tokens already hold almost all the attention, deleting the rest is probably safe, and we behave like SnapKV. If attention is spread out, as in summaries and code, we demote instead.
+
+Budget: 2-bit values plus a 16-bit scale and zero point per group of 128 values is about 2.25 bits per value. One 16-bit token costs about as much as seven demoted ones. The split between 16-bit and 2-bit, the group size and the threshold τ are fixed before any run, so we do not tune on the test inputs.
+
+Results (job 7410509, 150 answers, atharva/phase3_results/score.json): 16 MiB, same 50 inputs. Validity: delete mode gives the same tokens as Experiment A SnapKV on 50 of 50 inputs. Ours vs SnapKV: better on MultiFieldQA (−5.3 vs −8.0 gap), Qasper (−5.1 vs −12.7), MultiNews (−3.7 vs −8.2), LCC (−5.9 vs −14.5), tie on HotpotQA. Ours vs the best of the four per task: +1.3 MultiNews, +4.5 LCC, 0 HotpotQA, −2.2 Qasper, −5.7 MultiFieldQA. Say it as: it beats every method on summaries and code, where attention is spread out, and loses to HeadKV on the two QA tasks where HeadKV is strongest.
+
+Ablation, honest reading: always demote (−4.6) is almost as good as ours (−4.0). Ours wins on MultiFieldQA and LCC, always demote wins on Qasper (−0.8). So most of the gain comes from demoting instead of deleting; the coverage check adds a little and keeps SnapKV unchanged where it is safe. Layers demoted (of 32): MultiFieldQA 9.3, HotpotQA 7.1, Qasper 11.8, MultiNews 8.3, LCC 21.7. Equivalent bytes 15.996–16.000 MiB.
+
+Key: Ours = gated mode; Δ best = ours minus best of four at 16 MiB. Ablation = mean over 5 tasks of the per-task gap to FullKV. Extra time = median gated minus delete, same job; simulated, so not a speed claim.
+
+The ablation is the honest test. If “always demote” scores as well as ours, the check adds nothing, and we say so.
+
+Novelty, checked 2026-11-29: mixing eviction with low-bit storage is NOT new. MiKV (arXiv 2402.18096) keeps evicted tokens at low precision. ARKV (2603.08727) picks a precision per token from per-layer attention. RDKV (2605.08317) allocates bits jointly with eviction. QEvict (2608.05326) routes windows to full, INT2 or evicted tiers under a byte budget. Twilight (NeurIPS 2025) uses top-p to pick the budget. Our part is narrower: a single coverage check per layer that falls back to plain SnapKV when attention is concentrated, evaluated against the four methods on the team’s common 50 inputs at matched bytes. Say “builds on”, never “first”. If asked how ours differs from ARKV: ARKV sets precision per token; ours makes one cheap yes/no decision per layer and leaves SnapKV unchanged when coverage is high.
+
+First version: demote is simulated (quantize, then dequantize to BF16). It measures quality at matched bytes, not the speed of real 2-bit kernels.</aside>
+</section>

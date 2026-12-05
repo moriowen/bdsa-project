@@ -1,0 +1,82 @@
+<section id="a3">
+<div class="head">
+<p class="eyebrow">Atharva · 3 / 5 · Why it fails, and a fix</p>
+<h2>One input, five caches: what was dropped, and what CoverKV keeps</h2>
+</div>
+<div class="row" style="gap:26px">
+<div class="col" style="width:880px; flex-shrink:0; gap:10px">
+<div class="qbox"><p><b>Qasper · 2,936 tokens · each compressed cache 16 MiB (FullKV 367 MiB)</b> · Q: “Which sports clubs are the targets?” · Expected: <b>Galatasaray, Fenerbahçe</b></p></div>
+<div class="quote"><p>Evidence: “…our targets as Galatasaray (namely Target-1) and Fenerbahçe (namely, Target-2) which are two of the most popular football clubs…”</p></div>
+<table>
+<tr><th style="width:22%">Method</th><th style="width:66%">Answer</th><th style="width:12%">F1</th></tr>
+<tr><td>FullKV</td><td>Galatasaray and Fenerbahçe.</td><td>80</td></tr>
+<tr class="band"><td>SnapKV</td><td>Galatasaray (unanswerable)</td><td>50</td></tr>
+<tr><td>PyramidKV</td><td>Galatasaray (no, Galatasaray is not mentioned…)</td><td>20</td></tr>
+<tr class="band"><td>Ada-SnapKV</td><td>Galatasaray (namely Target-1) and Fenerbahçe…</td><td>44</td></tr>
+<tr><td>HeadKV-R2</td><td>Galatasaray and Fenerbahçe.</td><td>80</td></tr>
+</table>
+<div class="card fix anim" style="--i:1"><p class="tag">LONG INPUT · CASE 28 · 5,631 TOKENS</p><p class="txt">A different failure: SnapKV and Ada <span class="hl">repeat</span> “InferSent+LSTM+CNN+…” to the 128-token limit (F1 11, 3.3× FullKV’s time). PyramidKV 38 · FullKV 40 · <span class="hl">CoverKV 45</span> · HeadKV 59.</p></div>
+
+</div>
+<div class="col grow" style="gap:12px">
+<div class="card"><p class="tag">WHAT EACH ONE KEPT · THIS CASE</p>
+<p class="txt" style="font-size:21px">All four keep <span class="hl">4% of the paper</span>, picked by the last 8 tokens (<span class="hl">no question word</span>). They differ in where the slots go.</p>
+<table class="why"><tr><th style="width:24%">Method</th><th style="width:30%">Slots go to</th><th style="width:20%">Kept<br>all · club 2</th><th style="width:26%">Result</th></tr>
+<tr><td>FullKV</td><td>every token</td><td>100 · 100%</td><td>both clubs</td></tr>
+<tr class="band"><td>SnapKV</td><td>equal per head</td><td>16 · <b>13%</b></td><td>loses club 2</td></tr>
+<tr><td>PyramidKV</td><td>fewer deep layers</td><td><b>14 · 12%</b></td><td>loses it</td></tr>
+<tr class="band"><td>Ada-SnapKV</td><td>high-score heads</td><td>19 · 17%</td><td>both + extra</td></tr>
+<tr><td>HeadKV-R2</td><td>retrieval heads</td><td><b>25 · 24%</b></td><td>both clubs</td></tr></table><p class="txt" style="font-size:18px">Kept = % of the 256 layer-heads holding a token, mean over the 38 evidence tokens; club 2 = the “Fenerbahçe (namely, Target-2)” tokens.</p></div>
+<div class="card ours anim" style="--i:0"><p class="tag">COVERKV ON THIS CASE · SAME 16 MIB</p><p class="txt">SnapKV: “Galatasaray (unanswerable)” · F1 50<br>CoverKV: <span class="hl">“Galatasaray and Fenerbahçe.” · F1 80 = FullKV</span><br>In 12 of 32 layers it also keeps the next 444 tokens per head at 2 bits; the answer then names both clubs.</p></div>
+</div>
+</div>
+<div class="pipe">
+<div class="stage"><p class="k">OBSERVE</p><p class="v">Failures miss dropped evidence</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">HYPOTHESIS</p><p class="v">That loss causes the failure</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">TEST · EXP 4</p><p class="v">20 selected failures: put it back vs 5 random</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">FINDING</p><p class="v">Beats random 14/20; FullKV F1 in 6/20 vs 0/20</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage on"><p class="k">SO</p><p class="v">Delete less, at 2 bits: CoverKV</p></div>
+</div>
+<div class="foot"><p></p><p class="pg"></p></div>
+<aside>Talk track (say in this order):
+1. Answer table: same question, same paper, every method has the same 16 MiB. The only difference is which words each one kept. FullKV and HeadKV name both clubs; SnapKV and PyramidKV name only Galatasaray.
+3. Right card, one row per method. All four keep 128 of 2,936 tokens per head (4%), chosen by the last 8 prompt tokens, none a question word. They differ only in where the slots go. Evidence kept = share of the 256 (layer, KV head) pairs that kept a word of the evidence sentence, mean over its 38 tokens; Fenerbahçe = the same over the "Fenerbahçe (namely, Target-2)" phrase (Experiment A trace; evidence_strip_case25.json, case_retention.py).
+- SnapKV: same 128 slots in every head; keeps 16% / 13%; names only Galatasaray, then "(unanswerable)".
+- PyramidKV: more slots in early layers, fewer in deep ones; keeps the least (14% / 12%); names Galatasaray, then contradicts itself.
+- Ada-SnapKV: moves slots to heads with more high-scoring tokens; 19% / 17%; names both, but copies "(namely Target-1/2)" from the paper, and F1 counts the extra words against it (44, not 80).
+- HeadKV-R2: gives more slots to heads scored offline as retrieval/reasoning heads; keeps the most and keeps the two clubs almost equally (25% / 24%; Galatasaray part 29%); names both.
+The order of "evidence kept" matches the order of the answers. One case: an observation, not proof.
+4. CoverKV card: same 16 MiB; instead of deleting what does not fit, it keeps a rough 2-bit copy in 12 of 32 layers, so Fenerbahçe survives and the answer matches FullKV.
+5. Long input (case 28, 5,631 tokens): a different failure. SnapKV and Ada repeat the same list to the length limit and take 3.3× FullKV's time. CoverKV does not repeat: 45.
+6. Bottom row = how the research went: evidence was missing, we guessed that causes the failure, tested it by putting evidence back vs random words (6/20 fixed vs 0/20), so instead of deleting we keep a rough copy: CoverKV.
+
+Long input (case 28, experiment_a/cases/28_qasper.md; CoverKV from atharva/phase3_results, gated, 13 of 32 layers demoted, F1 45.5 by the official scorer): SnapKV and Ada-SnapKV loop until the 128-token output cap, F1 11.1, time 4.98 s and 5.17 s vs FullKV 1.51 s. Short case 25: a fact is dropped. Long case 28: the answer degenerates into repetition. Both are one example each; the 50-input numbers are on the next slide.
+
+The pipe at the bottom is the research chain: observation, hypothesis, controlled test (Exp 4, MultiFieldQA, 20 AI-selected failure cases, 5 random controls each), finding, and the motivation for CoverKV. The Qasper/HotpotQA swap (job 7415812) is pending; it is not claimed.
+
+Source line (was the footer): Example: Experiment A, case 25. Swap: my Exp 4 on the team’s 20 failure cases (MultiFieldQA). Long-input case: backup, case 28
+
+Professor: run the same example, explain what is going on, not just numbers. Observe something and try to improve it, even by hand.
+
+Say, the example: One of the 50 common inputs. The answer is in one sentence of the paper: Galatasaray and Fenerbahçe. FullKV and HeadKV give both. SnapKV and PyramidKV give only Galatasaray and then claim the answer is not there. All five caches are the same size, so the difference is only which tokens each one kept. Ada repeats the words “namely Target-1” from the evidence sentence, so that sentence was in its cache. The last column shows how much of the sentence each method kept.
+
+Say, the strip: each row is a method, each small block one token of the evidence sentence; darker = more of the 256 heads kept it. All four keep the “Galatasaray” half better than the “Fenerbahçe … Target-2” half, and HeadKV keeps the most. That matches the answers: the methods that kept less of the second half lose the second club.
+
+Say, CoverKV: same 16 MiB, but in 12 of the 32 layers the coverage check says the kept tokens hold too little of the attention, so the rest is kept as a rough 2-bit copy instead of deleted. The answer becomes FullKV’s. (atharva/phase3_results/results.jsonl, gated; always-demote gives the same answer, delete = SnapKV’s.) One case: it illustrates the mechanism, the 50-input results are on the next slide.
+
+Strip data: atharva/analysis/evidence_strip.py → evidence_strip_case25.json, from the Experiment A 16 MiB traces. Mean kept over the 38 tokens: SnapKV 16%, PyramidKV 14%, Ada 19%, HeadKV 25%.
+
+Old test (kept as one line): If losing evidence causes the failure, then putting the evidence back should fix it. So I take a failed answer, find the evidence tokens the method dropped, and put them back into the cache in place of the tokens it ranked lowest. The cache stays the same size. As a control, I put back random tokens instead, five times. Evidence beats all five random swaps in 14 of 20 cases and gives FullKV’s score in 6. Random swaps never do. This is a diagnostic: it needs the answer location, which a real system does not have. That is why slide 4 exists.
+
+Filled: case 25 answers, F1 and evidence sentence (experiment_a/cases/25_qasper.md). 14/20, 6/20, 0 from old/experiments/exp4_evidence_swap.
+
+* Evidence kept = share of the evidence sentence’s 43 tokens kept by a head, mean over all 256 layer–head pairs, from the Experiment A trace of case 25 (atharva/analysis/case_retention.py). Galatasaray phrase: SnapKV 23.5%, PyramidKV 19.9%, Ada 25.9%, HeadKV 28.7%. Fenerbahçe phrase: 13.4%, 11.9%, 16.6%, 23.8%. The last 8 prompt tokens are “?\n\n”, “Answer”, “:”, <|eot_id|>, <|start_header_id|>, “assistant”, <|end_header_id|>, “\n\n”. This is one case: the order matching the scores is an observation, not proof.
+
+Placeholders: X1–X4 = new swap at 4 MiB on Qasper and HotpotQA, with human evidence from the original Qasper and HotpotQA datasets. Long-input backup: case 28 (Qasper, 5,631 tokens), the long QA input with the largest spread: FullKV 40, SnapKV 11, PyramidKV 38, Ada 11, HeadKV 59.
+
+Caution: the 20 MultiFieldQA evidence quotes were chosen by AI, not checked by a person. The Qasper and HotpotQA swaps will use the datasets’ own human evidence.</aside>
+</section>

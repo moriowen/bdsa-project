@@ -1,0 +1,282 @@
+{
+ "dataset": "lcc",
+ "run": "expF_lcc_20261202 (inputs 1-50) and expF_lcc2_20261203 (inputs 51-100, same settings)",
+ "correctness_rule": "Fixed before selection: the scored first line is the same as the reference line, or does the same thing in that context (same call, same variables, same control flow; whitespace and an equivalent spelling are allowed). A different identifier, argument list or method is incorrect even if it would compile.",
+ "selection_pool": "the first 100 LCC inputs of the frozen Experiment F order (two runs of 50)",
+ "screen": "The first 50 inputs gave one hard example (order 140). Two more come from inputs 51-100 (orders 302, 306). Every 1-of-4 candidate in the 100 inputs was won by HeadKV-R2 (orders 287, 291, 302), so the hard group cannot have 1-of-4 examples won by different methods.",
+ "examples": [
+  {
+   "label": "E1",
+   "evaluation_order": 141,
+   "id": "lcc__de844ece27c689ffd57823fb8131dd2a4050b2ce6d5802d8",
+   "difficulty": "easy",
+   "evidence": [
+    "temp >>= MAXIMUM_NO_OF_DIGITS;",
+    "masking the last 8 bist"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "temp >>="
+    ],
+    [
+     "evidence",
+     1,
+     "last 8 bist"
+    ]
+   ],
+   "notes": "Java byte packing loop. An earlier loop (55%) shifts temp right by MAXIMUM_NO_OF_DIGITS (= 8); the comment just above the gap says 'masking the last 8 bist'. All five write 'temp >>= 8;'."
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 143,
+   "id": "lcc__2a81205ef1f5abf727ff63850ffd1162fadd475e92b2d3ca",
+   "difficulty": "easy",
+   "evidence": [
+    "add { _selectedFolderChanged += value; }"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "_selectedFolderChanged += value"
+    ]
+   ],
+   "notes": "C# event accessor. The same accessor appears once earlier in the file (60%), in an older copy of the class. All five copy it."
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 167,
+   "id": "lcc__a1513f998bc527a864d8e16254a66a40d622fcb15412fae3",
+   "difficulty": "easy",
+   "evidence": [
+    "protected virtual int ClientGetTimeout()\n        {\n            throw new NotSupportedException();",
+    "protected virtual void ServerSetTimeout(int timeout)\n        {\n            throw new NotSupportedException();"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "throw new NotSupportedException"
+    ],
+    [
+     "evidence",
+     1,
+     "throw new NotSupportedException"
+    ]
+   ],
+   "notes": "C# virtual method body. The three sibling methods (ClientSetTimeout, ClientGetTimeout, ServerSetTimeout) all throw NotSupportedException. All five write the same line; all five omit the indentation, which the rule ignores."
+  },
+  {
+   "label": "M1",
+   "evaluation_order": 137,
+   "id": "lcc__acf5e37bfbe33cbb9516c325004620f2cae48ca166d4d0ad",
+   "difficulty": "medium",
+   "evidence": [
+    "TAUX = 'rate'"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "TAUX"
+    ]
+   ],
+   "notes": "Python branch over French XML keys. The key 'TAUX' occurs once in the file, in a comment at 13%. PyramidKV writes 'Valeur' and Ada-SnapKV 'TAUPE'; neither occurs in the file."
+  },
+  {
+   "label": "M2",
+   "evaluation_order": 149,
+   "id": "lcc__32d36e0536e57f991a066ab60778b32884747e7689f3c816",
+   "difficulty": "medium",
+   "evidence": [
+    "private ListenableFutureTask<Bitmap> task;",
+    "return new ListenableFutureTask<>(bitmapReference.get());"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "ListenableFutureTask"
+    ],
+    [
+     "evidence",
+     1,
+     "ListenableFutureTask"
+    ]
+   ],
+   "notes": "Java field assignment. The field is declared as ListenableFutureTask<Bitmap> at 89%. SnapKV and PyramidKV write an AsyncTask, which is only imported at 5%."
+  },
+  {
+   "label": "M3",
+   "evaluation_order": 161,
+   "id": "lcc__b6029cffa6f017e686e2303165fc1ebc437fad4e837e5e05",
+   "difficulty": "medium",
+   "evidence": [
+    "build_py = self.get_finalized_command('build_py')"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "get_finalized_command"
+    ]
+   ],
+   "notes": "Python distutils. The line above the gap calls self.get_finalized_command('build_py'). Ada-SnapKV writes self.get_command_obj('build_ext'): a real distutils method that does not finalize the command, so the code is different, not equivalent."
+  },
+  {
+   "label": "H1",
+   "evaluation_order": 140,
+   "id": "lcc__8a2fd200c0170fc660f3939cf1ac96106dc7e05cbcd739ea",
+   "difficulty": "hard",
+   "evidence": [
+    "int sizeAfter = getNamespaceResolverSize(desc);\n        assertEquals(sizeBefore, sizeAfter);\n        objectToX",
+    "int sizeAfter = getNamespaceResolverSize(desc);\n        assertEquals(sizeBefore, sizeAfter);\n        StringRea",
+    "int sizeBefore = getNamespaceResolverSize(desc);\n            Result result"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "int sizeAfter"
+    ],
+    [
+     "evidence",
+     1,
+     "int sizeAfter"
+    ],
+    [
+     "evidence",
+     2,
+     "int sizeBefore"
+    ]
+   ],
+   "notes": "Java test. Every earlier test measures sizeBefore, marshals, then measures sizeAfter; the current test measured sizeBefore at 97%. All four compressed methods write 'writer.close();', the line that follows marshalling in two other tests (71%, 78%)."
+  },
+  {
+   "label": "H2",
+   "evaluation_order": 302,
+   "id": "lcc__b94c4100fcacf82ca0b3cf350411e8a6361c3aedbbb68172",
+   "difficulty": "hard",
+   "evidence": [
+    "public static boolean requestManaExact(ItemStack stack, EntityPlayer player, int manaToGet, boolean remove)",
+    "return (int) (requestMana(stack, player, cost, remove) / multiplier);"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "requestManaExact"
+    ],
+    [
+     "evidence",
+     1,
+     "requestMana(stack, player, cost, remove)"
+    ]
+   ],
+   "notes": "Java. The method is requestManaExactForTool; it must call requestManaExact (defined at 30%) with the four arguments, as the non-exact tool version calls requestMana at 91%. SnapKV and Ada-SnapKV call requestMana with wrong arguments; PyramidKV writes a different expression."
+  },
+  {
+   "label": "H3",
+   "evaluation_order": 306,
+   "id": "lcc__8d8cddfebc329d8bed250acfd102274d7ccd8f8bf08e4b85",
+   "difficulty": "hard",
+   "evidence": [
+    "('id', models.AutoField(verbose_name='ID', serialize=False, auto_created=True, primary_key=True)),\n                ('name', models.CharField(max_length=200)),\n                ('created', models.DateTimeField(auto_now_add=True, null=True)),",
+    "('code', models.CharField(max_length=3)),\n                ('name', models.CharField(max_length=200)),\n                ('created', models.DateTimeField(auto_now_add=True, null=True)),",
+    "('name', models.CharField(max_length=200)),\n                ('pincode', models.PositiveIntegerField()),\n                ('created', models.DateTimeField(auto_now_add=True, null=True)),"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "null=True"
+    ],
+    [
+     "evidence",
+     1,
+     "null=True"
+    ],
+    [
+     "evidence",
+     2,
+     "null=True"
+    ]
+   ],
+   "notes": "Django migration, model State. The other geographic models (City 12%, District 26%, Location 55%) have created = DateTimeField(auto_now_add=True, null=True); most other models omit null=True. SnapKV, PyramidKV and Ada-SnapKV write a field 'created_at' that occurs nowhere in the file. HeadKV-R2 writes 'created' but without null=True, the pattern of the non-geographic models."
+  }
+ ]
+}

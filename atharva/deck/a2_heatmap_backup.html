@@ -1,0 +1,69 @@
+<section id="a2">
+<div class="head">
+<p class="eyebrow">Atharva · 2 / 5 · Same 50 inputs, all methods, three budgets</p>
+<h2>Quality drops fast below 16 MiB, and 64 MiB still does not close every gap</h2>
+</div>
+<div class="col" style="gap:6px">
+<div class="hg">
+<p class="hd" style="text-align:left">Task</p><p class="hd">FullKV</p><p class="hd">MiB</p>
+<p class="mh" style="grid-column:4 / 7">SnapKV</p><p class="mh" style="grid-column:7 / 10">PyramidKV</p><p class="mh" style="grid-column:10 / 13">Ada-SnapKV</p><p class="mh" style="grid-column:13 / 16">HeadKV-R2</p>
+<p class="hd"></p><p class="hd"></p><p class="hd"></p>
+<p class="hd">4</p><p class="hd">16</p><p class="hd">64</p><p class="hd">4</p><p class="hd">16</p><p class="hd">64</p><p class="hd">4</p><p class="hd">16</p><p class="hd">64</p><p class="hd">4</p><p class="hd">16</p><p class="hd">64</p>
+<p class="rl">MultiFieldQA</p><p class="fk">40.1</p><p class="mib">628</p>
+<p class="c2">34.2</p><p class="c2">32.1</p><p class="c1">36.4</p><p class="c2">34.2</p><p class="c2">34.1</p><p class="c2">33.9</p><p class="c3">28.2</p><p class="c0">38.2</p><p class="c1">35.4</p><p class="c1">36.3</p><p class="c0">40.5</p><p class="c0">38.8</p>
+<p class="rl">HotpotQA</p><p class="fk">55.7</p><p class="mib">674</p>
+<p class="c2">49.7</p><p class="c0">55.7</p><p class="c0">55.7</p><p class="c2">49.7</p><p class="c0">55.7</p><p class="c0">55.7</p><p class="c2">45.7</p><p class="c0">55.7</p><p class="c0">55.7</p><p class="c0">55.7</p><p class="c0">55.7</p><p class="c0">55.7</p>
+<p class="rl">Qasper</p><p class="fk">36.5</p><p class="mib">515</p>
+<p class="c3">25.6</p><p class="c3">23.8</p><p class="c0">36.4</p><p class="c3">25.6</p><p class="c3">23.8</p><p class="c0">37.1</p><p class="c3">20.1</p><p class="c3">22.9</p><p class="c0">36.5</p><p class="c3">21.1</p><p class="c1">33.6</p><p class="c0">36.9</p>
+<p class="rl">MultiNews</p><p class="fk">27.9</p><p class="mib">309</p>
+<p class="c3">13.3</p><p class="c2">19.8</p><p class="c1">25.1</p><p class="c3">13.3</p><p class="c2">20.6</p><p class="c1">24.9</p><p class="c3">12.8</p><p class="c2">21.8</p><p class="c1">25.3</p><p class="c3">14.5</p><p class="c1">23.0</p><p class="c0">26.5</p>
+<p class="rl">LCC (code)</p><p class="fk">55.6</p><p class="mib">318</p>
+<p class="c3">32.9</p><p class="c3">41.1</p><p class="c0">54.3</p><p class="c3">32.9</p><p class="c3">45.2</p><p class="c1">51.5</p><p class="c3">28.5</p><p class="c3">41.9</p><p class="c1">53.3</p><p class="c3">33.1</p><p class="c3">44.0</p><p class="c0">56.9</p>
+</div>
+<div class="legend">
+<p style="font-size:24px; color:#4B5E5C">Gap to FullKV:</p>
+<div class="key"><div class="sw" style="background:#D7E9E3"></div><p>within 2</p></div>
+<div class="key"><div class="sw" style="background:#F5E3C8"></div><p>2–5</p></div>
+<div class="key"><div class="sw" style="background:#EFC48F"></div><p>5–10</p></div>
+<div class="key"><div class="sw" style="background:#D98A3D"></div><p>over 10 points</p></div>
+<p style="font-size:24px; color:#A35A12; font-weight:700">PyramidKV 4 MiB = SnapKV, token for token</p><p style="font-size:24px; color:#4B5E5C">· F1 / ROUGE-L / edit sim., 0–100</p>
+</div>
+</div>
+<div class="row" style="gap:18px">
+<div class="card grow anim" style="--i:0"><p class="tag">SHORT VS LONG · 4 MIB</p>
+<table class="mini"><tr><th style="width:22%"></th><th>MF</th><th>HQ</th><th>QS</th><th>MN</th><th>LC</th></tr>
+<tr><td>Short</td><td>+7.0</td><td>−15.0</td><td>−8.1</td><td>−13.3</td><td>−27.2</td></tr>
+<tr class="band"><td>Long</td><td>−20.8</td><td>+4.0</td><td>−18.8</td><td>−15.5</td><td>−20.2</td></tr></table>
+<p class="txt">Mean gap to FullKV, 4 methods, 5 inputs per cell</p></div>
+<div class="card grow anim" style="--i:1"><p class="tag">EASY VS HARD · 4 MIB</p>
+<table class="mini"><tr><th style="width:22%"></th><th>MF</th><th>HQ</th><th>QS</th><th>MN</th><th>LC</th></tr>
+<tr><td>Easy</td><td>+3.3</td><td>−18.8</td><td>−21.7</td><td>−9.5</td><td>n/a</td></tr>
+<tr class="band"><td>Hard</td><td>−13.7</td><td>+3.3</td><td>−11.4</td><td>−16.5</td><td>n/a</td></tr></table>
+<p class="txt">Labels fixed before running; 2–8 inputs per cell. LCC: no label</p></div>
+<div class="card ours grow anim" style="--i:2"><p class="tag">COST VS QUALITY · 16 MIB</p>
+<p class="txt">K/V kept: <span class="hl">2.4–5.2%</span> of FullKV’s. Peak GPU memory: only <span class="hl">0.3–0.6 GiB</span> lower (weights dominate). Time per answer: <span class="hl">not faster</span> in 18 of 20 cases (Exp A). Quality lost: 0 to 14.5 points.</p></div>
+</div>
+<div class="foot"><p></p><p class="pg"></p></div>
+<aside>Source line (was the footer): Scores 0–100: F1 (QA), ROUGE-L (MultiNews), edit similarity (LCC); never averaged across tasks. 16 MiB and cost: Experiment A
+
+Professor: same five benchmarks, ten examples each, all methods; long and short; easy and hard; never say cheap or expensive without accuracy.
+
+Say: Each row is a task, each column a method at 4, 16 or 64 MiB of K/V. The color is the loss against FullKV on the same inputs. At 16 MiB, HotpotQA loses nothing, MultiFieldQA loses little with Ada and HeadKV, and Qasper, MultiNews and code lose more. The 4 and 64 MiB columns show how far each task can be pushed. Below, the same gap split by input length and by a difficulty label fixed before the runs. Last, the cost side: the cache is 2.4 to 5.2 percent of FullKV’s, but total GPU memory drops by only half a gigabyte, because the model weights dominate, and the team’s timing found no faster answers at this budget.
+
+Filled now (Experiment A, experiment_a/RESULTS.md): FullKV, MiB and all 16 MiB scores; color = gap to FullKV. 0.3–0.6 GiB = peak allocated FullKV minus compressed (MultiNews 0.29, MultiFieldQA 0.61). 18 of 20 = task mean time above FullKV. 0–14.5 = largest gap at 16 MiB (LCC SnapKV).
+
+Filled 2026-11-29 from Exp B (job 7410457, atharva/expB_results, analysis/slide_numbers.json). All 400 answers ok; prefill bytes within each gate.
+
+PyramidKV at 4 MiB: capacity 20 → Factory step (24 − 0) // 32 = 0, so every layer gets 32 slots, exactly SnapKV. Same tokens on 50 of 50 inputs. Say this: at small budgets PyramidKV’s schedule rounds away.
+
+Smallest budget where all four are within 2 of FullKV: HotpotQA 16 MiB, Qasper 64 MiB, MultiFieldQA, MultiNews and LCC none (64 MiB not enough for PyramidKV or SnapKV).
+
+Short/long and easy/hard cells have 2–8 inputs: exploratory, the sign can flip with one input. Positive = compressed scored above FullKV.
+
+Key:
+B01–B40 = mean score; per row: SnapKV 4, SnapKV 64, PyramidKV 4, PyramidKV 64, Ada 4, Ada 64, HeadKV 4, HeadKV 64. Color each by its gap to FullKV.
+S1–S10 = mean gap to FullKV at 4 MiB over the 4 methods; short half then long half (Experiment A’s length groups). MF MultiFieldQA, HQ HotpotQA, QS Qasper, MN MultiNews, LC LCC.
+E1–E10 = the same by difficulty. Labels, fixed before any run: Qasper answer type (extractive = easy; abstractive, yes/no, unanswerable = hard), HotpotQA comparison = easy, bridge = hard (from the original datasets); MultiNews = number of source articles; MultiFieldQA and LCC: answer length or a rule set in advance. With 2–8 inputs per cell, call these exploratory.
+
+Timing is the team’s Experiment A measurement; I cite it, I do not re-measure it.</aside>
+</section>

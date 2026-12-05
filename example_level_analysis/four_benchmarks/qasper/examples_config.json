@@ -1,0 +1,263 @@
+{
+ "dataset": "qasper",
+ "run": "expF_qasper_20261202 (inputs 1-50) and expF_qasper2_20261203 (inputs 51-100, same settings)",
+ "correctness_rule": "Same rule as MultiFieldQA (see multifieldqa/scripts/examples_config.json): correct if the answer gives every fact the question asks for, as written in the paper, and adds no false fact. Wording can differ.",
+ "selection_pool": "the first 100 Qasper inputs of the frozen Experiment F order (two runs of 50)",
+ "screen": "#33 (order 63) was a medium candidate: SnapKV and Ada-SnapKV call the ensemble a greedy algorithm. The paper calls its model selection a 'greedy ensemble', so that label is not clear. It was replaced by order 90. Order 46 (BERT) was an easy candidate, but no sentence in the paper states the answer, so evidence retention cannot be measured. It was replaced by order 89.",
+ "examples": [
+  {
+   "label": "E1",
+   "evaluation_order": 30,
+   "id": "qasper__b805e336d2e8cce895100cfde3a536e632ddd5296ddece21",
+   "difficulty": "easy",
+   "evidence": [
+    "for three topics of cyberbullying (personal attack, racism, and sexism)"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "personal attack, racism, and sexism"
+    ]
+   ],
+   "notes": "All five list the three topics."
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 89,
+   "id": "qasper__bae15e10e0f414a92fb0e943871ed25c3fc16183a3028012",
+   "difficulty": "easy",
+   "evidence": [
+    "The corpus used for sentiment analysis is the IMDb dataset of movie reviews"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "IMDb dataset of movie reviews"
+    ]
+   ],
+   "notes": "All five name the IMDb dataset."
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 120,
+   "id": "qasper__c09598fc924dab440fb92fcd82dff116759ed11f5947b3c0",
+   "difficulty": "easy",
+   "evidence": [
+    "using the machine translation platform Apertium BIBREF5",
+    "Again, the machine translation platform Apertium BIBREF5 was used"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Apertium"
+    ],
+    [
+     "evidence",
+     1,
+     "Apertium"
+    ]
+   ],
+   "notes": "All five name Apertium; Ada-SnapKV repeats the phrase once but the fact is right."
+  },
+  {
+   "label": "M1",
+   "evaluation_order": 90,
+   "id": "qasper__1614ea21f8d039debfc655015f8133d0ef220837804ddf62",
+   "difficulty": "medium",
+   "evidence": [
+    "We take this model as the basic RNN-based NMT model in the following experiments",
+    "Transformer-NMT. We also trained the Transformer model"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "basic RNN-based NMT model"
+    ],
+    [
+     "evidence",
+     1,
+     "Transformer-NMT"
+    ]
+   ],
+   "notes": "PyramidKV lists 'RNN-based NMT' three times and drops the Transformer. SnapKV lists three models, two of them the same RNN model, so the count of compared models is wrong."
+  },
+  {
+   "label": "M2",
+   "evaluation_order": 103,
+   "id": "qasper__51cd01004f7bc29798a9671b991c5223ada1d40ccb8141e0",
+   "difficulty": "medium",
+   "evidence": [
+    "we consider that a tweet went viral if it was retweeted more than 1000 times"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "more than 1000 times"
+    ]
+   ],
+   "notes": "SnapKV and PyramidKV give 100 retweets; the paper says 1000."
+  },
+  {
+   "label": "M3",
+   "evaluation_order": 113,
+   "id": "qasper__db6c4d611b78c840972b57ee0b245003566b982feaff1084",
+   "difficulty": "medium",
+   "evidence": [
+    "it adds Ghost clusters along with the NetVLAD clusters"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Ghost clusters"
+    ]
+   ],
+   "notes": "PyramidKV and Ada-SnapKV say GhostVLAD adds a 'ghost layer'; the paper adds ghost clusters."
+  },
+  {
+   "label": "H1",
+   "evaluation_order": 96,
+   "id": "qasper__466bd29bcab1cdfdef327777808236bd2677e2a54414a32a",
+   "difficulty": "hard",
+   "evidence": [
+    "CSAT dataset for CSAT prediction",
+    "20 newsgroups for topic identification task, consisting of written text",
+    "Fisher Phase 1 corpus for topic identification task"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "CSAT dataset"
+    ],
+    [
+     "evidence",
+     1,
+     "20 newsgroups"
+    ],
+    [
+     "evidence",
+     2,
+     "Fisher Phase 1 corpus"
+    ]
+   ],
+   "notes": "SnapKV and Ada-SnapKV replace Fisher Phase 1 with 'Fisher's Iris' (not in the paper). PyramidKV lists 20 newsgroups twice and drops Fisher. Only HeadKV-R2 is right."
+  },
+  {
+   "label": "H2",
+   "evaluation_order": 105,
+   "id": "qasper__a3aadf47eb153a70559416ba375c57883aec1538a2b17fb5",
+   "difficulty": "hard",
+   "evidence": [
+    "We have downloaded 1,873 Twitter conversation threads, roughly 14k tweets"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "1,873 Twitter conversation threads"
+    ],
+    [
+     "evidence",
+     0,
+     "roughly 14k tweets"
+    ]
+   ],
+   "notes": "SnapKV, PyramidKV and Ada-SnapKV add 'approximately 14,000 users', which the paper does not say. HeadKV-R2 gives only the two true numbers."
+  },
+  {
+   "label": "H3",
+   "evaluation_order": 61,
+   "id": "qasper__9de7829de79f59d8deeb2d8ecc1652d081394c258cbce691",
+   "difficulty": "hard",
+   "evidence": [
+    "We use the SimpleQuestions BIBREF2 and WebQSP BIBREF25 datasets"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "incorrect"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "WebQSP"
+    ]
+   ],
+   "notes": "All four compressed methods keep SimpleQuestions but replace WebQSP: SnapKV with TriviaQA (not in the paper), the other three with WebQuestions (mentioned once at 6% as a task type)."
+  }
+ ]
+}

@@ -1,0 +1,2027 @@
+{
+ "answer_rows": 2850,
+ "exp_id": "exp2_budget_sweep_20261112T1710Z",
+ "levels": {
+  "1": {
+   "task_status": [
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:53:29.127513+00:00",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "level": "1",
+     "methods": {
+      "adakv": {
+       "returncode": 0,
+       "seconds": 293.5
+      }
+     },
+     "slurm_job_id": "6988259",
+     "started_at": "2026-11-12T17:48:28.946654+00:00",
+     "status": "ok"
+    },
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:42:36.802610+00:00",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "level": "1",
+     "methods": {
+      "FullKV": {
+       "returncode": 0,
+       "seconds": 110.4
+      },
+      "adakv": {
+       "returncode": 2,
+       "seconds": 34.7
+      },
+      "headkv": {
+       "returncode": 0,
+       "seconds": 286.9
+      },
+      "pyramidkv": {
+       "returncode": 0,
+       "seconds": 267.7
+      },
+      "snapkv": {
+       "returncode": 0,
+       "seconds": 266.1
+      }
+     },
+     "repeats": [
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "FullKV",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "snapkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "pyramidkv",
+       "returncode": 0
+      },
+      {
+       "compared": 1,
+       "differing_ids": [],
+       "identical": 1,
+       "method": "adakv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "headkv",
+       "returncode": 0
+      }
+     ],
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:23:14.239365+00:00",
+     "status": "error"
+    }
+   ],
+   "workers": [
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:23:36.999923+00:00",
+     "stem": "FullKV",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:39:43.898316+00:00",
+     "stem": "FullKV.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:34:20.849686+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6988259",
+     "started_at": "2026-11-12T17:48:58.259562+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:41:39.354736+00:00",
+     "stem": "adakv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:34:55.224944+00:00",
+     "stem": "headkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:42:19.970691+00:00",
+     "stem": "headkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:29:53.162896+00:00",
+     "stem": "pyramidkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:40:59.984211+00:00",
+     "stem": "pyramidkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:25:27.378881+00:00",
+     "stem": "snapkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987931",
+     "started_at": "2026-11-12T17:40:20.705626+00:00",
+     "stem": "snapkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    }
+   ]
+  },
+  "10": {
+   "task_status": [
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:46:31.718175+00:00",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "level": "10",
+     "methods": {
+      "FullKV": {
+       "returncode": 0,
+       "seconds": 112.8
+      },
+      "adakv": {
+       "returncode": 0,
+       "seconds": 316.8
+      },
+      "headkv": {
+       "returncode": 0,
+       "seconds": 316.4
+      },
+      "pyramidkv": {
+       "returncode": 0,
+       "seconds": 295.0
+      },
+      "snapkv": {
+       "returncode": 0,
+       "seconds": 290.0
+      }
+     },
+     "repeats": [
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "FullKV",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "snapkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "pyramidkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "adakv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "headkv",
+       "returncode": 0
+      }
+     ],
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:21:35.278352+00:00",
+     "status": "ok"
+    }
+   ],
+   "workers": [
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:21:58.324987+00:00",
+     "stem": "FullKV",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:44:08.591146+00:00",
+     "stem": "FullKV.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:33:35.345758+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:45:42.509776+00:00",
+     "stem": "adakv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:38:52.228243+00:00",
+     "stem": "headkv",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:46:16.160120+00:00",
+     "stem": "headkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:28:40.288050+00:00",
+     "stem": "pyramidkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:45:09.542772+00:00",
+     "stem": "pyramidkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:23:50.612184+00:00",
+     "stem": "snapkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987977",
+     "started_at": "2026-11-12T17:44:36.354122+00:00",
+     "stem": "snapkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    }
+   ]
+  },
+  "2.5": {
+   "task_status": [
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:46:31.365930+00:00",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "level": "2.5",
+     "methods": {
+      "adakv": {
+       "returncode": 0,
+       "seconds": 243.8
+      }
+     },
+     "slurm_job_id": "6988260",
+     "started_at": "2026-11-12T17:42:25.200696+00:00",
+     "status": "ok"
+    },
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:40:09.999336+00:00",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "level": "2.5",
+     "methods": {
+      "FullKV": {
+       "returncode": 0,
+       "seconds": 98.9
+      },
+      "adakv": {
+       "returncode": 2,
+       "seconds": 45.9
+      },
+      "headkv": {
+       "returncode": 0,
+       "seconds": 264.3
+      },
+      "pyramidkv": {
+       "returncode": 0,
+       "seconds": 243.1
+      },
+      "snapkv": {
+       "returncode": 0,
+       "seconds": 244.8
+      }
+     },
+     "repeats": [
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "FullKV",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "snapkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "pyramidkv",
+       "returncode": 0
+      },
+      {
+       "compared": 1,
+       "differing_ids": [],
+       "identical": 1,
+       "method": "adakv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "headkv",
+       "returncode": 0
+      }
+     ],
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:23:10.228565+00:00",
+     "status": "error"
+    }
+   ],
+   "workers": [
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:23:25.941789+00:00",
+     "stem": "FullKV",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:38:22.951760+00:00",
+     "stem": "FullKV.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:33:12.748207+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6988260",
+     "started_at": "2026-11-12T17:42:40.224901+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:39:31.627354+00:00",
+     "stem": "adakv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:33:58.261758+00:00",
+     "stem": "headkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:39:57.962909+00:00",
+     "stem": "headkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:29:09.855715+00:00",
+     "stem": "pyramidkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:39:07.529135+00:00",
+     "stem": "pyramidkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:25:05.144350+00:00",
+     "stem": "snapkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6988004",
+     "started_at": "2026-11-12T17:38:43.442963+00:00",
+     "stem": "snapkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    }
+   ]
+  },
+  "25": {
+   "task_status": [
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:48:21.370279+00:00",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "level": "25",
+     "methods": {
+      "FullKV": {
+       "returncode": 0,
+       "seconds": 111.9
+      },
+      "adakv": {
+       "returncode": 0,
+       "seconds": 359.4
+      },
+      "headkv": {
+       "returncode": 0,
+       "seconds": 353.6
+      },
+      "pyramidkv": {
+       "returncode": 0,
+       "seconds": 323.9
+      },
+      "snapkv": {
+       "returncode": 0,
+       "seconds": 323.2
+      }
+     },
+     "repeats": [
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "FullKV",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "snapkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "pyramidkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "adakv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "headkv",
+       "returncode": 0
+      }
+     ],
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:20:58.779711+00:00",
+     "status": "ok"
+    }
+   ],
+   "workers": [
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:21:21.295789+00:00",
+     "stem": "FullKV",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:45:52.982982+00:00",
+     "stem": "FullKV.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:34:00.009169+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:47:28.640222+00:00",
+     "stem": "adakv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:39:59.409584+00:00",
+     "stem": "headkv",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:48:04.046576+00:00",
+     "stem": "headkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:28:36.154398+00:00",
+     "stem": "pyramidkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:46:54.473982+00:00",
+     "stem": "pyramidkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:23:13.232538+00:00",
+     "stem": "snapkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987971",
+     "started_at": "2026-11-12T17:46:20.486737+00:00",
+     "stem": "snapkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    }
+   ]
+  },
+  "5": {
+   "task_status": [
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:51:36.514485+00:00",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "level": "5",
+     "methods": {
+      "adakv": {
+       "returncode": 0,
+       "seconds": 301.9
+      }
+     },
+     "slurm_job_id": "6988279",
+     "started_at": "2026-11-12T17:46:32.148375+00:00",
+     "status": "ok"
+    },
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA L40S",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:41:29.257798+00:00",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "level": "5",
+     "methods": {
+      "FullKV": {
+       "returncode": 0,
+       "seconds": 110.5
+      },
+      "adakv": {
+       "returncode": 2,
+       "seconds": 28.1
+      },
+      "headkv": {
+       "returncode": 0,
+       "seconds": 301.1
+      },
+      "pyramidkv": {
+       "returncode": 0,
+       "seconds": 282.4
+      },
+      "snapkv": {
+       "returncode": 0,
+       "seconds": 281.0
+      }
+     },
+     "repeats": [
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "FullKV",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "snapkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "pyramidkv",
+       "returncode": 0
+      },
+      {
+       "compared": 0,
+       "differing_ids": [],
+       "identical": 0,
+       "method": "adakv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "headkv",
+       "returncode": 0
+      }
+     ],
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:22:07.352916+00:00",
+     "status": "error"
+    }
+   ],
+   "workers": [
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:22:28.579909+00:00",
+     "stem": "FullKV",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:39:11.082179+00:00",
+     "stem": "FullKV.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:33:41.960677+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-25-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6988279",
+     "started_at": "2026-11-12T17:46:53.058710+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:40:41.771367+00:00",
+     "stem": "adakv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:34:10.046859+00:00",
+     "stem": "headkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:41:14.140154+00:00",
+     "stem": "headkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:28:59.587731+00:00",
+     "stem": "pyramidkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:40:10.146207+00:00",
+     "stem": "pyramidkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:24:19.061187+00:00",
+     "stem": "snapkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA L40S",
+     "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987993",
+     "started_at": "2026-11-12T17:39:37.837387+00:00",
+     "stem": "snapkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    }
+   ]
+  },
+  "50": {
+   "task_status": [
+    {
+     "cuda_kernel_checks": {
+      "checks": [
+       "FA2_causal_prefill_GQA_vs_float_reference",
+       "FA2_variable_head_decode_vs_float_reference",
+       "tiny_api_cuda_unequal_head_copy_and_append_exact"
+      ],
+      "dtype": "bfloat16",
+      "gpu": "NVIDIA A100-PCIE-40GB",
+      "note": "Kernel check only; model/input/capacity validation remains necessary.",
+      "status": "passed"
+     },
+     "finished_at": "2026-11-12T17:47:35.143838+00:00",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "level": "50",
+     "methods": {
+      "FullKV": {
+       "returncode": 0,
+       "seconds": 100.1
+      },
+      "adakv": {
+       "returncode": 0,
+       "seconds": 377.5
+      },
+      "headkv": {
+       "returncode": 0,
+       "seconds": 355.1
+      },
+      "pyramidkv": {
+       "returncode": 0,
+       "seconds": 333.4
+      },
+      "snapkv": {
+       "returncode": 0,
+       "seconds": 331.6
+      }
+     },
+     "repeats": [
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "FullKV",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "snapkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "pyramidkv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "adakv",
+       "returncode": 0
+      },
+      {
+       "compared": 3,
+       "differing_ids": [],
+       "identical": 3,
+       "method": "headkv",
+       "returncode": 0
+      }
+     ],
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:20:14.491930+00:00",
+     "status": "ok"
+    }
+   ],
+   "workers": [
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:20:30.976353+00:00",
+     "stem": "FullKV",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "FullKV",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:45:28.989614+00:00",
+     "stem": "FullKV.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:33:16.308452+00:00",
+     "stem": "adakv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "adakv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:46:48.434364+00:00",
+     "stem": "adakv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:39:33.979849+00:00",
+     "stem": "headkv",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "headkv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:47:18.687906+00:00",
+     "stem": "headkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:27:42.668414+00:00",
+     "stem": "pyramidkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "pyramidkv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:46:19.655947+00:00",
+     "stem": "pyramidkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:22:11.044667+00:00",
+     "stem": "snapkv",
+     "sweep_runner_sha256": "6aa9ef5683d40698d4077e5464cb093016fa6365368ac2740c756439a826cf13",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    },
+    {
+     "capacity_table_sha256": "4af60d6ad8e145f82f3296103599c686da9f0e763c2aeb3e4471f8ec6c0aff54",
+     "config_sha256": "f6fade41dfea71f8690fe7805f442fa6a5d584e2128208d35df84bde9dfa4ff3",
+     "driver": "615.71.09",
+     "gpu": "NVIDIA A100-PCIE-40GB",
+     "host": "atl1-1-03-007-33-0.pace.gatech.edu",
+     "method": "snapkv",
+     "slurm_job_id": "6987941",
+     "started_at": "2026-11-12T17:45:50.298447+00:00",
+     "stem": "snapkv.repeat",
+     "sweep_runner_sha256": "46efe719dd84f80c4607dfa5e04ff64d55890ff2c1d5ea1826a9dce88884ce25",
+     "tiny_api_cuda": {
+      "path": "/home/hice1/amohite8/bdsa-venv/lib/python3.11/site-packages/tiny_api_cuda.cpython-311-x86_64-linux-gnu.so",
+      "sha256": "3f97a0836ac3597f6c06bd1fdd22bc23c4661a635f48a238ecd23bfdb5d7b874"
+     }
+    }
+   ]
+  }
+ },
+ "rejected_rows": [
+  {
+   "capacity": 21,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=2673664 is outside 2752512 bytes +/-2.380952380952381%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 10,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:34:35.707354+00:00",
+   "fraction": 0.01,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+   "id": "25ebcea4435f88495b4175446d1d7d6dacb1034a8f861ca5",
+   "input_token_count": 2110,
+   "input_token_ids_sha256": "f67d62df5436424d9aca952d7635b827e4f10d7cb51c9eea771b84a9826a0f92",
+   "level": "1",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 2752512,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987931",
+   "snap_rows_per_head": 21,
+   "started_at": "2026-11-12T17:34:35.328611+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 2752512,
+   "termination_reason": null
+  },
+  {
+   "capacity": 21,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=2672640 is outside 2752512 bytes +/-2.380952380952381%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 11,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:34:36.237066+00:00",
+   "fraction": 0.01,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+   "id": "0ecdb8439f1360140995c6f5f6cc99c38cebb9216d1395e4",
+   "input_token_count": 2118,
+   "input_token_ids_sha256": "ae456dd76d7f35b74b5d61c282793c46d3e0dd440645b5ef56c9ae4a8eb098ca",
+   "level": "1",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 2752512,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987931",
+   "snap_rows_per_head": 21,
+   "started_at": "2026-11-12T17:34:35.782253+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 2752512,
+   "termination_reason": null
+  },
+  {
+   "capacity": 22,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=2781696 is outside 2883584 bytes +/-2.272727272727273%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 12,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:34:36.697561+00:00",
+   "fraction": 0.01,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-21-0.pace.gatech.edu",
+   "id": "f01044ae4abc16064872421a7dc9b21c98dc2bb4f4b5351a",
+   "input_token_count": 2216,
+   "input_token_ids_sha256": "b7f157c7bf8d69cc7e72c88824cd34878ec4bb4fca574596ed78f92080579055",
+   "level": "1",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 2883584,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987931",
+   "snap_rows_per_head": 22,
+   "started_at": "2026-11-12T17:34:36.316821+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 2883584,
+   "termination_reason": null
+  },
+  {
+   "capacity": 46,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=5947904 is outside 6029312 bytes +/-1.0869565217391304%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 7,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:24.984669+00:00",
+   "fraction": 0.025,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA A100-PCIE-40GB",
+   "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+   "id": "3074f07df75f95b421d8871cb9f6448e130ad7d948b137b8",
+   "input_token_count": 1844,
+   "input_token_ids_sha256": "3e6ec42cc84c93bb9aaf79586bbc25416c5dff87c1743097e92b8d60f8c6b215",
+   "level": "2.5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 6029312,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6988004",
+   "snap_rows_per_head": 46,
+   "started_at": "2026-11-12T17:33:24.492199+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 6029312,
+   "termination_reason": null
+  },
+  {
+   "capacity": 56,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=7255552 is outside 7340032 bytes +/-0.8928571428571428%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 15,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:33.779450+00:00",
+   "fraction": 0.025,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA A100-PCIE-40GB",
+   "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+   "id": "f20114170ce5bb518f17950edb4ef828d980bba0bba01077",
+   "input_token_count": 2222,
+   "input_token_ids_sha256": "ac125d0199292f25d0b032a785f845bae4bbffe7a6690cc7bd4e70646b8e8c5f",
+   "level": "2.5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 7340032,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6988004",
+   "snap_rows_per_head": 56,
+   "started_at": "2026-11-12T17:33:33.339762+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 7340032,
+   "termination_reason": null
+  },
+  {
+   "capacity": 76,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=9884160 is outside 9961472 bytes +/-0.6578947368421052%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 22,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:44.009204+00:00",
+   "fraction": 0.025,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA A100-PCIE-40GB",
+   "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+   "id": "0e2b2bc81542b95fb86a7fe76cf11c52316937c9aac9123e",
+   "input_token_count": 3042,
+   "input_token_ids_sha256": "f4e09ad5c6170de444873177c305ec3ce34e9e0e0d84c742d49444f9796c5f63",
+   "level": "2.5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 9961472,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6988004",
+   "snap_rows_per_head": 76,
+   "started_at": "2026-11-12T17:33:43.410328+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 9961472,
+   "termination_reason": null
+  },
+  {
+   "capacity": 76,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=9885696 is outside 9961472 bytes +/-0.6578947368421052%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 23,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:44.642099+00:00",
+   "fraction": 0.025,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA A100-PCIE-40GB",
+   "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+   "id": "e02f6a69d7b2a96a3aa6cd84a9189c2d552f6fb089f216e1",
+   "input_token_count": 3047,
+   "input_token_ids_sha256": "a6ab2eaec23e200216364e66362a8b5f6aa50d8b9312e090cb99a636c99d04d9",
+   "level": "2.5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 9961472,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6988004",
+   "snap_rows_per_head": 76,
+   "started_at": "2026-11-12T17:33:44.075531+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 9961472,
+   "termination_reason": null
+  },
+  {
+   "capacity": 76,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=9885696 is outside 9961472 bytes +/-0.6578947368421052%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 24,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:45.308019+00:00",
+   "fraction": 0.025,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA A100-PCIE-40GB",
+   "host": "atl1-1-03-007-35-0.pace.gatech.edu",
+   "id": "f084724966601afea0017630eeee76cf0b65099356667bc2",
+   "input_token_count": 3051,
+   "input_token_ids_sha256": "de47c84898815c8b02d181c8ad5f56678290147f8a08d084cf08172bc1b391f7",
+   "level": "2.5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 9961472,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6988004",
+   "snap_rows_per_head": 76,
+   "started_at": "2026-11-12T17:33:44.708722+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 9961472,
+   "termination_reason": null
+  },
+  {
+   "capacity": 67,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=8676864 is outside 8781824 bytes +/-0.7462686567164178%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 1,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:47.608733+00:00",
+   "fraction": 0.05,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+   "id": "22034e095a602824678c4028e6f605919ce520270dc06089",
+   "input_token_count": 1345,
+   "input_token_ids_sha256": "fbbf94a76572be30d86adc9c0445f10780cfdbca839d28b4ee117cda7582c4f8",
+   "level": "5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 8781824,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987993",
+   "snap_rows_per_head": 67,
+   "started_at": "2026-11-12T17:33:46.548210+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 8781824,
+   "termination_reason": null
+  },
+  {
+   "capacity": 77,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=9989120 is outside 10092544 bytes +/-0.6493506493506493%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 4,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:50.684218+00:00",
+   "fraction": 0.05,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+   "id": "c29e95ab6195406aceecf3874186150cb1b8b26db5bcd0e4",
+   "input_token_count": 1539,
+   "input_token_ids_sha256": "f22219b168ce4ab5de03ac30405d2d96441e16a64aceb0271c217673ccb4b665",
+   "level": "5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 10092544,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987993",
+   "snap_rows_per_head": 77,
+   "started_at": "2026-11-12T17:33:50.296790+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 10092544,
+   "termination_reason": null
+  },
+  {
+   "capacity": 77,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=9987584 is outside 10092544 bytes +/-0.6493506493506493%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 5,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:51.171540+00:00",
+   "fraction": 0.05,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+   "id": "8e79ff617e6cfd373020194ce4cb84531a6aec6ab7e6cfc2",
+   "input_token_count": 1542,
+   "input_token_ids_sha256": "cf5c7e714dcbbb5bce5bc06c418efcee6c9397fe54cf9ee2a3efdc9656c9b3e5",
+   "level": "5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 10092544,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987993",
+   "snap_rows_per_head": 77,
+   "started_at": "2026-11-12T17:33:50.757071+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 10092544,
+   "termination_reason": null
+  },
+  {
+   "capacity": 77,
+   "deviation_from_target": null,
+   "elapsed_seconds_including_measurement_hooks": null,
+   "error": {
+    "message": "adakv prefill KV logical_bytes=9986048 is outside 10092544 bytes +/-0.6493506493506493%.",
+    "type": "ValueError"
+   },
+   "evaluation_order": 6,
+   "experiment": "exp2_budget_sweep",
+   "finished_at": "2026-11-12T17:33:51.609366+00:00",
+   "fraction": 0.05,
+   "generated_token_count": null,
+   "generated_token_ids": null,
+   "gpu_name": "NVIDIA L40S",
+   "host": "atl1-1-03-004-27-0.pace.gatech.edu",
+   "id": "c4f2dfb06f56a185067d2f147c4d846aa0b895f1968eda12",
+   "input_token_count": 1543,
+   "input_token_ids_sha256": "d8056dd7cd964fdad53a3ce9f17cdbeceb5d4c7641b8bbf78dde0cf2fed7fd8a",
+   "level": "5",
+   "matched": null,
+   "matched_in_table": true,
+   "measured_prefill_bytes": null,
+   "method": "adakv",
+   "predicted_bytes": 10092544,
+   "prediction": null,
+   "run_kind": "main",
+   "slurm_job_id": "6987993",
+   "snap_rows_per_head": 77,
+   "started_at": "2026-11-12T17:33:51.245614+00:00",
+   "status": "error",
+   "table_deviation": 0.0,
+   "table_prediction_agrees": true,
+   "target_bytes": 10092544,
+   "termination_reason": null
+  }
+ ]
+}

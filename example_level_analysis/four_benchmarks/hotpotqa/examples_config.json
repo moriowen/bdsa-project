@@ -1,0 +1,91 @@
+{
+ "dataset": "hotpotqa",
+ "run": "expF_hotpotqa_20261202",
+ "correctness_rule": "Same rule as MultiFieldQA (see multifieldqa/scripts/examples_config.json).",
+ "selection_pool": "all 29 eligible HotpotQA inputs (every eligible input of the dataset)",
+ "screen": "By the fixed rule, FullKV is correct on 19 of 29 (13 exact, 6 with equivalent wording such as 'Start' for 'IK Start'; #7 'No' answers the yes/no intent). On all 19, the four compressed methods are also correct. On the 10 where FullKV is wrong, the compressed methods are also wrong (identical answers on 7; small variants on 3). Only 5 of 29 inputs have any difference between the five answers. No medium or hard example exists at 16 MiB.",
+ "examples": [
+  {
+   "label": "E1",
+   "evaluation_order": 18,
+   "id": "hotpotqa__4d6aafffd109cb61fd543f44bda770fda0cf1e1c3798548b",
+   "difficulty": "easy",
+   "evidence": [
+    "with games being played at the Lake Oval, home ground of South Melbourne",
+    "Albert Park is an inner suburb of Melbourne"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Lake Oval"
+    ],
+    [
+     "evidence",
+     1,
+     "Albert Park is an inner suburb"
+    ]
+   ],
+   "notes": "Two hops: 1956 Night Series games at the Lake Oval, and the Lake Oval is in Albert Park. All five answer 'Albert Park'."
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 7,
+   "id": "hotpotqa__4670f2a542ac06d27e47a74a042cf57f743fba34722a7dc5",
+   "difficulty": "easy",
+   "evidence": [
+    "Rønnaug Alten (9 February 1910 – 20 January 2001) was a Norwegian actress",
+    "Viola is the protagonist of the play Twelfth Night, written by William Shakespeare."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     1,
+     "William Shakespeare"
+    ]
+   ],
+   "notes": "Two hops: Alten debuted as Viola; Viola is in Twelfth Night by William Shakespeare. All five answer 'William'."
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 29,
+   "id": "hotpotqa__c5f1f53de09eb82eae93ae68a9581141a8cc8f3df6851926",
+   "difficulty": "easy",
+   "evidence": [
+    "Lake Wallace is a freshwater lake located in Edenhope in the Wimmera region of Victoria, Australia. The lake is named after William Wallace."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "named after William Wallace"
+    ]
+   ],
+   "notes": "One hop near the end of the prompt (72%). All five answer 'Lake Wallace'."
+  }
+ ]
+}

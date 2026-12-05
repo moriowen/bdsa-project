@@ -1,0 +1,897 @@
+{
+  "snapkv": [
+    {
+      "evaluation_order": 1,
+      "title": "Scaling law loses anisotropy factors and changes the time exponent",
+      "verdict_candidate": "Likely incorrect formula; human verification pending",
+      "fullkv_assessment": "FullKV reproduces the explicitly stated scaling law, including both (1+Delta) factors and the shape parameter.",
+      "answer_difference": "SnapKV changes the amplitude exponent from -beta/[nu(1+Delta)] to -beta/nu and changes the time exponent from z/(1+Delta) to 1/nu. Missing subscripts or tildes alone are not the core issue.",
+      "evidence": [
+        {
+          "label": "Complete scaling equation",
+          "quote": "O (t, L_{\\parallel} ; S_\\Delta) = L_{\\parallel}^{-\\beta/[\\nu(1+\\Delta)]} \\tilde f_O (t/L_{\\parallel}^{z/(1+\\Delta)} ; S_\\Delta).\\quad",
+          "role": "target"
+        },
+        {
+          "label": "Anisotropic amplitude exponent",
+          "quote": "-\\beta/[\\nu(1+\\Delta)]",
+          "role": "target"
+        },
+        {
+          "label": "Anisotropic time exponent",
+          "quote": "z/(1+\\Delta)",
+          "role": "target"
+        }
+      ],
+      "hypothesis": "Only 0.4% of the six time-exponent token/head/layer combinations remain, and no single layer/head retains all six tokens; nevertheless each token survives somewhere. Sparse formula access is a plausible contributor to exponent substitution, but total deletion is false and literal coverage does not prove mathematical information was lost.",
+      "alternative_explanations": [
+        "The model can miscopy symbols despite some relevant positions remaining cached.",
+        "The source also discusses short-time Gaussian and phenomenological scaling forms; these may compete with the requested full scaling law."
+      ],
+      "human_checks": [
+        "Write both equations in the same notation and check both exponent denominators, z, and S_Delta independently.",
+        "Confirm that the question requests the displayed scaling form, not a special regime or a different order parameter.",
+        "Check the complete surrounding derivation; do not classify changes in underscores, tildes, or Greek-letter encoding as mathematical errors by themselves."
+      ],
+      "proposed_test": "At fixed capacity, restore K/V positions for the two exponent spans and matched context, compare with random same-size swaps, and test removal of those positions from a successful condition using a shared generated prefix."
+    },
+    {
+      "evaluation_order": 30,
+      "title": "Dialect-model list omits GPT-2 and repeats XLM-RoBERTa",
+      "verdict_candidate": "Likely incomplete list with duplication; human verification pending",
+      "fullkv_assessment": "FullKV names the five models explicitly listed as dialect-identification experiments.",
+      "answer_difference": "SnapKV lists XLM-RoBERTa twice and omits GPT-2. PyramidKV and HeadKV name all five models despite slightly lower official F1 than FullKV.",
+      "evidence": [
+        {
+          "label": "Explicit experiment model list",
+          "quote": "For the task of dialect identification we experimented with several pretrained models like XLM-RoBERTa, BERT, ELECTRA, GPT-2 and RoBERTa.",
+          "role": "target"
+        },
+        {
+          "label": "GPT-2 occurrences",
+          "quote": "GPT-2",
+          "role": "target"
+        },
+        {
+          "label": "Spaced GPT-2 occurrence",
+          "quote": "GPT- 2",
+          "role": "target"
+        },
+        {
+          "label": "Repeated XLM-RoBERTa mentions",
+          "quote": "XLM-RoBERTa",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "GPT-2 is sparsely retained (4.8% across its unspaced mentions), but the spaced GPT- 2 occurrence has all its tokens together in 10 layer/head pairs. The omission therefore cannot be explained as removal of every GPT-2 occurrence. Partial enumeration access or a decoding repetition error are both plausible; the correct PyramidKV/HeadKV lists are useful comparison conditions.",
+      "alternative_explanations": [
+        "GPT-2 is mentioned several times, including one spaced variant; loss of one occurrence cannot establish loss of all evidence.",
+        "Autoregressive list completion or general duplication can occur without all relevant K/V positions being absent."
+      ],
+      "human_checks": [
+        "Compare unique model names, ignoring order and punctuation; verify that GPT-2 was actually used, not merely mentioned in background.",
+        "Separate omission of GPT-2 from duplication of XLM-RoBERTa.",
+        "Check all GPT-2 and GPT- 2 occurrences and the full training/experiment context."
+      ],
+      "proposed_test": "Restore positions for both explicit model-list passages and GPT-2 mentions with equal-capacity control swaps, then compare the first list-generation divergence under a shared prefix."
+    },
+    {
+      "evaluation_order": 50,
+      "title": "A generic gene-therapy phrase replaces a journal-qualified publication title",
+      "verdict_candidate": "Likely unsupported title; human verification pending",
+      "fullkv_assessment": "FullKV gives one exact title that is explicitly paired with Journal of Controlled Release; the question asks for one, so two titles are not required.",
+      "answer_difference": "SnapKV answers Gene Therapy and Gene Regulation, a phrase absent from the supplied bibliography, instead of either title listed in the requested journal.",
+      "evidence": [
+        {
+          "label": "Core-shell-fibers title and journal",
+          "quote": "Sustained viral gene delivery through core-shell fibers, Journal of Controlled Release",
+          "role": "target"
+        },
+        {
+          "label": "Hemophilia-A title and journal",
+          "quote": "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release",
+          "role": "target"
+        },
+        {
+          "label": "Gene-therapy words in other publications",
+          "quote": "gene therapy",
+          "role": "competing"
+        }
+      ],
+      "absence_checks": [
+        "Gene transfer to hemophilia B mice using a self-inactivating retroviral vector",
+        "Gene Therapy and Gene Regulation"
+      ],
+      "hypothesis": "Both qualifying title/journal spans retain every token somewhere (100% union), although average retention is only 6.1% and 7.6% and no single layer/head retains either entire span. The measured lowercase gene-therapy distractor tokens are not retained at all. Fragmented title/journal access or generation from prior associations is plausible; distractor dominance and complete removal are not established.",
+      "alternative_explanations": [
+        "The title could be generated from prior language-model associations rather than any particular cached distractor.",
+        "Long bibliography formatting can cause entity-binding errors even when some title/journal tokens survive."
+      ],
+      "human_checks": [
+        "Find both Journal of Controlled Release entries and verify the author/title/journal association.",
+        "Search the entire context for the proposed answer; do not count a related gene-therapy topic as a valid publication title.",
+        "Accept either qualifying title, and do not penalize FullKV for providing only one."
+      ],
+      "proposed_test": "Restore each full qualifying title plus its journal and author linkage separately at fixed capacity; compare random swaps and topic-only restorations to isolate entity-binding evidence."
+    },
+    {
+      "evaluation_order": 56,
+      "title": "The positive parameter subset is replaced by a second negative subset",
+      "verdict_candidate": "Likely incorrect sign and duplicate subset; human verification pending",
+      "fullkv_assessment": "FullKV lists the three distinct subsets V-, V0, and V+; order is immaterial.",
+      "answer_difference": "SnapKV returns V-, V0, V-, repeating the negative subset and omitting V+. The other three compressed methods preserve all three subsets.",
+      "evidence": [
+        {
+          "label": "Explicit three-subset definition",
+          "quote": "Next we shall divide the parameter space V into three subsets V + , V 0 and V − by the Kullback-Leibler information distance.",
+          "role": "target"
+        },
+        {
+          "label": "Positive-subset mentions",
+          "quote": "V +",
+          "role": "target"
+        },
+        {
+          "label": "Negative-subset mentions",
+          "quote": "V −",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The V+ mentions actually have higher mean retention (27.1%) than the V-minus mentions (18.7%), and all positive-subset tokens across their occurrences coexist in 20 layer/head pairs. This is a counterexample to a simple missing-sign explanation. A local enumeration/copying or decoding error remains possible, but the saved positions alone do not identify its cause.",
+      "alternative_explanations": [
+        "Source extraction has damaged other equations; visual verification should ensure that this particular three-subset sentence is reliable.",
+        "A sign-copy or list-repetition error during decoding could occur despite retained positive-subset positions."
+      ],
+      "human_checks": [
+        "Verify the source sentence contains three distinct signs: plus, zero, and minus.",
+        "Normalize Unicode minus versus ASCII hyphen, but do not normalize a plus into a minus.",
+        "Confirm the output is a duplicate negative subset, not an alternate ordering or harmless rendering difference."
+      ],
+      "proposed_test": "Restore the full three-subset sentence and positive-sign positions at fixed capacity, with matched negative-sign and random-position controls; compare generation at the final subset sign."
+    },
+    {
+      "evaluation_order": 78,
+      "title": "Dataset names are extrapolated to unsupported later years",
+      "verdict_candidate": "Likely unsupported names and missing dataset variants; human verification pending",
+      "fullkv_assessment": "FullKV names the five URPC entries and UDD. UDD is present in both the table and source prose, even though the reference answer omits it.",
+      "answer_difference": "SnapKV collapses the two 2020 variants and invents URPC2021 through URPC2025, which do not occur in the supplied context. It also omits UDD; judge its required inclusion from the question scope rather than the reference alone.",
+      "evidence": [
+        {
+          "label": "Zhanjiang variant occurrences",
+          "quote": "URPC2020$_{ZJ}$",
+          "role": "target"
+        },
+        {
+          "label": "Dalian variant occurrences",
+          "quote": "URPC2020$_{DL}$",
+          "role": "target"
+        },
+        {
+          "label": "UDD occurrences",
+          "quote": "UDD",
+          "role": "target"
+        },
+        {
+          "label": "2017 dataset occurrences",
+          "quote": "URPC2017",
+          "role": "competing"
+        },
+        {
+          "label": "Dalian suffix alone, all four occurrences",
+          "quote": "DL",
+          "role": "target"
+        }
+      ],
+      "absence_checks": [
+        "URPC2021",
+        "URPC2022",
+        "URPC2023",
+        "URPC2024",
+        "URPC2025"
+      ],
+      "hypothesis": "The 2020_ZJ and 2020_DL label spans have only 0.4% and 0.3% mean retention across all literal occurrences, compared with 6.3% for URPC2017. This supports testing loss of fine dataset-name distinctions versus preservation of the yearly-list pattern. It does not prove why the model extrapolated new years, and this answer stops at EOS rather than the 64-token cap.",
+      "alternative_explanations": [
+        "Autoregressive year-list continuation can generate unsupported names despite retained evidence.",
+        "The reference omits source-supported UDD, so lexical scoring partially reflects annotation scope rather than factual correctness."
+      ],
+      "human_checks": [
+        "Read the source table and the dataset descriptions, separating 2020_ZJ and 2020_DL.",
+        "Verify that 2021-2025 names are unsupported by this supplied context; do not use present-day dataset availability to grade this source-grounded task.",
+        "Treat UDD as source-supported; separate invented years, omitted variants, duplication, and token-cap effects."
+      ],
+      "proposed_test": "Restore all 2020 variant and table-list positions with fixed-capacity swaps; compare year-only and random controls, and measure whether unsupported continuation changes under a shared prefix."
+    }
+  ],
+  "pyramidkv": [
+    {
+      "evaluation_order": 1,
+      "title": "Anisotropy factors disappear from both exponents",
+      "verdict_candidate": "Likely substantive formula error, pending human review. The answer removes the (1+Delta) factors from the amplitude and time-scaling exponents, rather than merely changing LaTeX notation.",
+      "fullkv_assessment": "FullKV reproduces the displayed scaling equation, including both anisotropy factors and the shape parameter S_Delta. Its F1 is below one because lexical scoring does not establish mathematical equivalence.",
+      "answer_difference": "FullKV has -beta/[nu(1+Delta)] and z/(1+Delta); PyramidKV gives -beta/nu and z and omits S_Delta. Renaming the scaling function alone would not establish an error, but dropping the exponent factors changes the stated general scaling law.",
+      "evidence": [
+        {
+          "label": "Complete requested scaling equation",
+          "quote": "O (t, L_{\\parallel} ; S_\\Delta) = L_{\\parallel}^{-\\beta/[\\nu(1+\\Delta)]} \\tilde f_O (t/L_{\\parallel}^{z/(1+\\Delta)} ; S_\\Delta).",
+          "role": "target"
+        },
+        {
+          "label": "Critical amplitude-exponent denominator",
+          "quote": "[\\nu(1+\\Delta)]",
+          "role": "target"
+        },
+        {
+          "label": "Critical time-scaling exponent",
+          "quote": "z/(1+\\Delta)",
+          "role": "target"
+        },
+        {
+          "label": "Nearby generic short-time power-law expression",
+          "quote": "O \\sim t^{\\alpha} L_\\parallel^{-1/2}",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The exact time-scaling expression is especially weakly retained, including no retained position from that subspan in layers 16–31. This is consistent with a loss of precise formula access during decoding. However, the output still contains z even though its source position is not cached, and some (1+Delta) tokens do survive elsewhere. Therefore a causal explanation requires intervention; neither literal-token retention nor deletion alone predicts the output.",
+      "alternative_explanations": [
+        "The model may simplify mathematical notation from its prior knowledge even when the relevant K/V entries remain.",
+        "A general scaling formula or nearby short-time expression may be confused with the requested alternative order parameter.",
+        "The text discusses special model regimes, but the question does not authorize silently assuming Delta=0; an expert should still verify whether any contextual convention justifies the simplification."
+      ],
+      "human_checks": [
+        "Compare the two exponents symbol by symbol with the displayed equation; distinguish Unicode/LaTeX changes from removal of (1+Delta).",
+        "Check whether the question asks for the general scaling form or any explicitly stated special case.",
+        "Review the equation's complete occurrence and both denominator subspans in the retention report, rather than counting a retained Delta elsewhere as preservation of the equation."
+      ],
+      "proposed_test": "With the same model, prompt and total per-layer KV budgets, force-retain the complete displayed equation or the two critical exponent subspans in selected late-layer heads, replacing an equal number of other positions. Compare against matched random-span replacements and FullKV; log whether the exponent factors are restored. A useful secondary control applies the same replacement in early rather than late layers."
+    },
+    {
+      "evaluation_order": 50,
+      "title": "A generic gene-therapy phrase replaces a named journal article",
+      "verdict_candidate": "Likely unsupported publication title, pending human review. The exact output phrase is absent from the supplied context, while two explicitly named Journal of Controlled Release articles are present.",
+      "fullkv_assessment": "FullKV names the FVIII-chitosan publication with its Journal of Controlled Release citation. That satisfies the natural reading of a request for one publication, even though the reference string concatenates two possible titles and lexical F1 is only moderate.",
+      "answer_difference": "PyramidKV answers 'Gene Therapy and Gene Regulation', with no matching article title or journal linkage in the supplied publication list. FullKV returns a title tied directly to the requested journal.",
+      "evidence": [
+        {
+          "label": "First eligible title with journal",
+          "quote": "Sustained viral gene delivery through core-shell fibers, Journal of Controlled Release",
+          "role": "target"
+        },
+        {
+          "label": "Second eligible title with journal",
+          "quote": "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release",
+          "role": "target"
+        },
+        {
+          "label": "Gene-therapy wording in a different journal entry",
+          "quote": "Radiation-inducible caspase-8 gene therapy for malignant brain tumors, International Journal of Radiation Oncology Biology Physics",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The title-to-journal associations are distributed across sparse retained subsets rather than absent everywhere. Fragmentation or reduced late-layer access could contribute to a generic bibliographic answer, but the measured competing entry is much less retained than the targets. The stronger defensible hypothesis is incomplete use of the available title/journal evidence or reliance on prior knowledge, not demonstrated distractor dominance.",
+      "alternative_explanations": [
+        "The model may generate a plausible bibliographic phrase from prior knowledge rather than retrieve any specific retained entry.",
+        "The awkward question wording and a reference containing two titles complicate F1 interpretation; the human criterion should accept either valid title.",
+        "Retained title and journal tokens may be distributed across heads/layers without preserving their relationship, or the relationship may still be represented despite low raw position coverage."
+      ],
+      "human_checks": [
+        "Confirm that either quoted title satisfies the requested journal condition and that one title is sufficient.",
+        "Search the complete context for the output phrase and inspect all journal-matching entries; do not infer title validity from the shared word 'Gene'.",
+        "Inspect whether each target title and its immediately associated journal name are retained together in late-layer heads."
+      ],
+      "proposed_test": "At fixed per-layer capacity, restore each complete valid title-plus-journal entry separately, then restore a same-length gene-related entry from a different journal and a random control span. If only the correct-journal interventions recover an eligible title, that would support loss of the bibliographic association as a mechanism.",
+      "absence_checks": [
+        "Gene transfer to hemophilia B mice using a self-inactivating retroviral vector",
+        "Gene Therapy and Gene Regulation"
+      ]
+    },
+    {
+      "evaluation_order": 63,
+      "title": "A genuine small-amplitude linear regime is generalized to all amplitudes",
+      "verdict_candidate": "Likely incomplete or overgeneralized relationship, pending subject-matter review. Linear proportionality is supported for a particular compressible-flow regime, but the source also describes square-root scaling and a transition between regimes.",
+      "fullkv_assessment": "FullKV distinguishes linear behavior at small amplitudes from square-root behavior at large amplitudes, so it captures the key regime distinction missing from PyramidKV. It is not a complete physical account: the detailed source also conditions behavior on compressibility and amplitude-to-size ratios, which an expert should check.",
+      "answer_difference": "PyramidKV states only that maximum velocity is proportional to amplitude. FullKV includes the square-root branch and the small/large-amplitude qualification. PyramidKV nevertheless has slightly higher lexical F1 against the short reference answer; that score does not resolve completeness.",
+      "evidence": [
+        {
+          "label": "Square-root dependence stated explicitly",
+          "quote": "This equation predicts a square root dependence of the center of mass velocity \non amplitude and size.",
+          "role": "target"
+        },
+        {
+          "label": "Transition from linear to square-root scaling",
+          "quote": "For small amplitudes we observe that the compressible blobs follow\na linear scaling. When the amplitudes increase there is a transition to the\nsquare root scaling",
+          "role": "target"
+        },
+        {
+          "label": "A valid but conditional linear statement",
+          "quote": "In this regime \n  the blob and depletion velocity depends linearly on the initial amplitude and \n  is independent of size.",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The conditional linear summary is more frequently retained across all layer/head pairs than the quoted square-root and transition statements, which is consistent with selecting a valid limiting case and dropping its scope. This is not a clean demonstration that the pyramid taper caused the error: the late-layer contrast is mixed, the passages occupy different positions and differ in wording, and the intended physical regime is underspecified.",
+      "alternative_explanations": [
+        "The broad question and the reference's square-root-only answer leave the intended physical regime underspecified.",
+        "The decoder may choose one valid limiting case for brevity even if the other regime remains available in the cache.",
+        "The observation-window selection may favor a later summary passage regardless of the layer taper; a uniform-budget policy could produce a similar error."
+      ],
+      "human_checks": [
+        "Identify the intended compressible/incompressible regime and distinguish amplitude from amplitude-to-size ratio.",
+        "Decide whether 'proportional to amplitude' is unacceptable as an unconditional answer or merely incomplete under this question's wording.",
+        "Check both target occurrences and the conditional linear summary; do not report 'the evidence was removed' based on only one square-root sentence.",
+        "Record that FullKV's richer answer also omits some physical qualifications rather than labeling it an unquestioned gold answer."
+      ],
+      "proposed_test": "At the same total per-layer budget, separately force-retain the transition paragraph and the conditional linear summary, with matched random-span controls. A second experiment can explicitly ask for both regimes, but it must be reported separately because it changes the prompt rather than isolating cache selection."
+    },
+    {
+      "evaluation_order": 65,
+      "title": "The initial rise is retained in the answer but the later decline is omitted",
+      "verdict_candidate": "Likely materially incomplete monotonic-trend answer, pending human review. The source explicitly says the rate rises, reaches a peak, then declines toward zero; PyramidKV reports only increasing behavior.",
+      "fullkv_assessment": "FullKV preserves the rise-then-decline structure and therefore answers the principal qualitative relationship. It omits the final approach to zero, so reviewers can distinguish an adequate qualitative summary from exhaustive detail.",
+      "answer_difference": "PyramidKV gives a monotonic increase as transition probability increases. FullKV limits that increase to a certain point and includes the reversal. PyramidKV scores substantially higher F1 despite this missing condition, making this a useful semantic-review counterexample.",
+      "evidence": [
+        {
+          "label": "Complete nonmonotonic relationship",
+          "quote": "When keeping everything else the same, the learning rate rapidly rises as we increase the transition probability from 0, and after reaching a peak, it begins to decline slowly, eventually reaching zero (Fig. ).",
+          "role": "target"
+        },
+        {
+          "label": "Initial rising branch",
+          "quote": "the learning rate rapidly rises as we increase the transition probability from 0",
+          "role": "target"
+        },
+        {
+          "label": "Omitted reversal and endpoint",
+          "quote": "after reaching a peak, it begins to decline slowly, eventually reaching zero",
+          "role": "target"
+        },
+        {
+          "label": "Higher learning rate for a different environmental variable",
+          "quote": "The first natural factor is the distance d e between the two environments, with a larger distance requiring a higher learning rate, Fig. .",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The omitted decline clause is less frequently represented than the initial rise, especially in the last eight layers, but it remains fully available in two earlier layer/head pairs. A plausible mechanism is reduced late-layer access or selective use of a multi-clause relationship, rather than total evidence removal. A fixed-budget clause-restoration test is needed to distinguish that mechanism from an ordinary summarization omission.",
+      "alternative_explanations": [
+        "The model may summarize only the first clause even when both clauses remain in some heads.",
+        "The text discusses several different environmental factors and both static and moving agents; confusion between factors or agent types could cause a simplified trend.",
+        "The short reference and F1 token overlap reward the shared 'learning rate increases' wording without requiring the reversal."
+      ],
+      "human_checks": [
+        "Mark whether the decline after the peak is essential to answering the question; do not use F1 alone as the correctness label.",
+        "Confirm that the quoted passage describes the static agent and transition probability, not distance between environments or the moving-agent experiment.",
+        "Compare the rising and declining subspans separately, then inspect their joint retention within each head/layer.",
+        "Treat EOS after the short answer as voluntary completion, not evidence that the 64-token cap removed the second clause."
+      ],
+      "proposed_test": "With fixed per-layer capacities, restore the omitted decline clause alone and the complete rise-peak-decline sentence, each against a matched random span and the rising clause alone. Score whether the reversal returns, without changing the prompt or generation limit."
+    },
+    {
+      "evaluation_order": 78,
+      "title": "Dataset enumeration loops and collapses the two 2020 variants",
+      "verdict_candidate": "Likely enumeration failure, pending human review. PyramidKV repeats the four-item URPC2017/2018/2019/2020 sequence three times and does not distinguish the two named 2020 datasets.",
+      "fullkv_assessment": "FullKV lists the five URPC variants and adds UDD. UDD is explicitly present in the source table and dataset descriptions, so it should not be called a hallucination merely because the reference omits it; the intended scope of 'this community' still needs a reviewer decision.",
+      "answer_difference": "FullKV distinguishes URPC2020_ZJ and URPC2020_DL and adds the source-supported UDD. PyramidKV gives three repeated annual lists with only generic URPC2020. It generates 60 tokens and terminates at EOS, so this instance is not a 64-token-limit truncation and it does not invent an unsupported future year.",
+      "evidence": [
+        {
+          "label": "Zhanjiang 2020 dataset name, every literal occurrence",
+          "quote": "URPC2020$_{ZJ}$",
+          "role": "target"
+        },
+        {
+          "label": "Dalian 2020 dataset name, every literal occurrence",
+          "quote": "URPC2020$_{DL}$",
+          "role": "target"
+        },
+        {
+          "label": "UDD is explicitly source-supported",
+          "quote": "UDD",
+          "role": "target"
+        },
+        {
+          "label": "Early emphasis on the most commonly used annual datasets",
+          "quote": "URPC2017 and URPC2018 are most often used for research.",
+          "role": "competing"
+        },
+        {
+          "label": "Dalian suffix alone, all four occurrences",
+          "quote": "DL",
+          "role": "target"
+        }
+      ],
+      "hypothesis": "The actual cached subsets omit the DL suffix at every source occurrence and preserve more of an earlier annual-name statement. That pattern supports testing whether loss of dataset-name distinctions encourages the generic annual-list answer. The repetition loop remains a separate mechanism: even complete evidence restoration may not eliminate an autoregressive loop, and there is no generated-token KV eviction in this traced implementation.",
+      "alternative_explanations": [
+        "The model can enter a repetition pattern despite retaining enough evidence to name the datasets correctly.",
+        "The source mentions dataset names repeatedly across prose and a table; counting only the first occurrence would overstate evidence loss.",
+        "The reference excludes UDD despite explicit source support, so reference incompleteness affects lexical assessment of FullKV.",
+        "The traced implementation appends generated-token K/V during decode rather than evicting it; a claim of rolling decode-cache deletion would not fit this implementation."
+      ],
+      "human_checks": [
+        "Count repeated names separately from missing ZJ/DL distinctions; do not conflate repetition, unsupported entities and length-limit truncation.",
+        "Decide whether UDD is within the question's intended scope while recording that it is present in the supplied text.",
+        "Inspect all five ZJ occurrences and all four DL occurrences, including the table and detailed dataset descriptions; UDD has two literal occurrences.",
+        "Verify the saved termination metadata: 60 generated tokens, EOS."
+      ],
+      "proposed_test": "At fixed per-layer budgets, force-retain a compact complete dataset list with both 2020 suffixes and compare with a same-length annual-name-only span and a random control. Separately test a repetition-control decoding intervention, clearly labeling it as a changed generation condition rather than proof of a cache mechanism."
+    }
+  ],
+  "adakv": [
+    {
+      "evaluation_order": 1,
+      "title": "Anisotropic scaling exponents are replaced by a different formula",
+      "verdict_candidate": "Likely semantic formula error; human verification pending.",
+      "fullkv_assessment": "FullKV reproduces the displayed scaling law, including the (1+Delta) factors in both powers and the S_Delta argument. Its spacing differences are not mathematical differences; a reviewer should confirm equivalence of the rendered formula.",
+      "answer_difference": "AdaKV writes O(t,L_parallel)=L_parallel^(-beta/nu) f(t/L_parallel^(z nu)). The source has -beta/[nu(1+Delta)] and z/(1+Delta). This changes the powers rather than only the notation. The S_Delta dependence is also omitted. Both answers ended with EOS, so output truncation does not explain the difference.",
+      "evidence": [
+        {
+          "label": "Complete displayed scaling law",
+          "quote": "O (t, L_{\\parallel} ; S_\\Delta) = L_{\\parallel}^{-\\beta/[\\nu(1+\\Delta)]} \\tilde f_O (t/L_{\\parallel}^{z/(1+\\Delta)} ; S_\\Delta).",
+          "role": "target"
+        },
+        {
+          "label": "Amplitude exponent with anisotropy correction",
+          "quote": "-\\beta/[\\nu(1+\\Delta)]",
+          "role": "target"
+        },
+        {
+          "label": "Time-rescaling exponent",
+          "quote": "z/(1+\\Delta)",
+          "role": "target"
+        },
+        {
+          "label": "Different short-time approximation discussed nearby",
+          "quote": "O \\sim t^{\\alpha} L_\\parallel^{-1/2}",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The six-token time exponent z/(1+Delta) has only 0.91% retention over token-by-layer/head pairs, and only one of the 256 pairs retains the entire exponent. The amplitude exponent has 10.05% retention and two complete pairs. Every exponent token survives somewhere, so this is sparse direct availability rather than total deletion. AdaKV's unequal per-head allocation is observable, but the trace does not show that its allocation, rather than its scoring or subsequent model behavior, caused substitution with a familiar formula.",
+      "alternative_explanations": [
+        "The model may reconstruct a familiar formula incorrectly even when the exact expression is retained in some heads.",
+        "Token-level F1 underestimates FullKV because mathematical punctuation and whitespace are not handled as algebraic equivalence.",
+        "A reader may simplify some symbols when parameters are held fixed, but that does not automatically justify either changed exponent here.",
+        "The nearby short-time approximation concerns a different form and does not by itself license AdaKV's expression."
+      ],
+      "human_checks": [
+        "Render the source, FullKV, and AdaKV formulas and compare the sign, numerator, denominator, and time exponent symbol by symbol.",
+        "Decide whether omitting S_Delta alone would be acceptable, separately from the changed exponents.",
+        "Inspect every literal occurrence of the two exponent strings in the source-to-token map, and compare retention across all layers and native KV heads rather than treating one retained head as universal access.",
+        "Mark FullKV correctness and AdaKV correctness independently; keep the causal label unproven."
+      ],
+      "proposed_test": "After identifying the exponent-token spans, use a paired diagnostic run that restores their K/V positions in specified layer/head caches while replacing the same number of non-target positions and preserving each head's budget. Include a matched random-position replacement control and compare generated tokens. This intervention has not been run.",
+      "absence_checks": []
+    },
+    {
+      "evaluation_order": 30,
+      "title": "GPT-2 is replaced by unsupported GPT-3, GPT-4, and GPT-5",
+      "verdict_candidate": "Likely unsupported model-name additions and omission of a tested model; human verification pending.",
+      "fullkv_assessment": "FullKV lists the five explicitly tested model families from the methods paragraph: XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa. The order differs but the set matches the source.",
+      "answer_difference": "AdaKV retains four named families but omits GPT-2 and adds GPT-3, GPT-4, and GPT-5. None of these three added model names occurs in the supplied context. GPT-2 appears five times as that exact string and once as GPT- 2. Both outputs ended with EOS.",
+      "evidence": [
+        {
+          "label": "Explicit list of models used for dialect identification",
+          "quote": "For the task of dialect identification we experimented with several pretrained models like XLM-RoBERTa, BERT, ELECTRA, GPT-2 and RoBERTa.",
+          "role": "target"
+        },
+        {
+          "label": "Independent experimental list with a spaced GPT-2 spelling",
+          "quote": "For the task of Dialect Identification we have tried various language specific models like XLM-RoBERTa, BERT, ELECTRA, RoBERTa and GPT- 2.",
+          "role": "target"
+        },
+        {
+          "label": "GPT-2 mentions throughout the source",
+          "quote": "GPT-2",
+          "role": "target"
+        },
+        {
+          "label": "General GPT-family background, not a license for later version numbers",
+          "quote": "Moreover, autoregressive models like GPT and GPT-2 have also shown their prowess.",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "One of the five literal GPT-2 occurrences has all four overlapping input tokens absent from every pair, but the other four remain at least partly available and are each complete in some pairs. Across the five occurrences, retention is 5.57%; the two explicit model lists have about 12.6–12.8% retention. Thus the answer's invented GPT-3/4/5 sequence is consistent with unreliable extraction of a specific version, but a claim that AdaKV erased every GPT-2 mention is contradicted by the trace. Allocation and causal influence still require an intervention.",
+      "alternative_explanations": [
+        "Prior knowledge or list-completion behavior could produce newer GPT version numbers even if GPT-2 survives in the cache.",
+        "The question could refer to all tested models or only the final winning combination; neither reading supports GPT-3/4/5 in this source.",
+        "Repeated GPT-2 mentions and the GPT- 2 spelling mean that checking only one occurrence can falsely suggest the evidence was entirely dropped."
+      ],
+      "human_checks": [
+        "Verify the intended scope: tested model families versus the final selected pipeline, and apply the same criterion to FullKV and AdaKV.",
+        "Search the entire context for GPT-2, GPT- 2, and the added versions, including punctuation variants; confirm that the additions lack source support.",
+        "Inspect retention of all repeated GPT-2 mentions and both complete lists before stating that the version information is missing.",
+        "Separate the omitted GPT-2 item from the three unsupported additions in the correctness label."
+      ],
+      "proposed_test": "Use the complete tested-model lists and all GPT-2 occurrences as alternative evidence spans. In paired runs, restore selected missing version/list positions at a fixed per-head budget and compare against equally sized random restorations. Test whether GPT-2 returns and GPT-3/4/5 disappear, while preserving the original prompt and generation settings. Not yet performed.",
+      "absence_checks": [
+        "GPT-3",
+        "GPT-4",
+        "GPT-5"
+      ]
+    },
+    {
+      "evaluation_order": 50,
+      "title": "A generic gene-therapy phrase replaces a publication in the requested journal",
+      "verdict_candidate": "Likely unsupported publication title and failure of the journal constraint; human verification pending.",
+      "fullkv_assessment": "FullKV supplies one explicitly listed Journal of Controlled Release article, with its correct journal and bibliographic details. The question asks for one publication, so the reviewer should not require both titles simply because the reference lists two.",
+      "answer_difference": "AdaKV answers 'Gene Therapy and Gene Regulation'. That exact title is absent, and 'Gene Regulation' does not occur anywhere in the context. The source has two explicit Journal of Controlled Release entries. Several other entries mention gene therapy, but those are different titles or journals. Both outputs ended with EOS.",
+      "evidence": [
+        {
+          "label": "Journal-qualified title used by FullKV",
+          "quote": "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release, vol. 132 no. 3 (2008), pp. 252-259",
+          "role": "target"
+        },
+        {
+          "label": "Second acceptable title in the requested journal",
+          "quote": "Sustained viral gene delivery through core-shell fibers, Journal of Controlled Release, vol. 139 no. 1 (2009), pp. 48-55",
+          "role": "target"
+        },
+        {
+          "label": "Gene-therapy title in a different journal",
+          "quote": "Radioresponsive tumor necrosis factor-related apoptosisinducing ligand (TRAIL) gene therapy for malignant brain tumors, Cancer Gene Therapy, vol. 14 no. 8 (2007), pp. 706-716",
+          "role": "competing"
+        },
+        {
+          "label": "Controlled release occurs in an unrelated title, not the requested journal",
+          "quote": "Controlled release of heparin from poly(epsilon-caprolactone) electrospun fibers, Biomaterials, vol. 27 no. 9 (2006), pp. 2042-2050",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "Both acceptable title-plus-journal spans have 100% token union coverage across layer/head pairs, with 10.74% and 7.39% retention respectively; no single pair retains either entire long span. The two chosen competing entries have lower retention (0.08% and 1.68%). These observations do not support a simple account in which unrelated entries displaced all correct evidence. Fragmented title-journal availability or a failure to use retained evidence remain possible explanations for the fabricated title, without demonstrating an AdaKV-specific allocation cause.",
+      "alternative_explanations": [
+        "The model may generate a plausible scholarly title from prior knowledge instead of copying a retained title.",
+        "The phrase 'Controlled release' also appears in a Biomaterials article title, so simple keyword matching can confuse title text with journal identity.",
+        "The reference contains two titles while the question asks for one, making raw F1 an unsuitable complete correctness test.",
+        "Related gene-therapy passages may be distractors, but the fabricated phrase is not a literal copy of those passages."
+      ],
+      "human_checks": [
+        "Check that the proposed answer is an actual title and that its bibliographic row names Journal of Controlled Release.",
+        "Accept either source-supported Journal of Controlled Release title when judging the 'one publication' request.",
+        "Verify absence of the exact AdaKV title and of 'Gene Regulation' across the full bibliography.",
+        "Inspect title and journal tokens together for both valid entries; do not count survival of the generic word 'gene' as survival of the required bibliographic relation."
+      ],
+      "proposed_test": "Restore the title-and-journal positions for one valid entry in paired fixed-budget layer/head interventions, with a control restoring a similarly sized unrelated bibliography entry. Compare whether the answer becomes that exact title in the requested journal. This is a proposed intervention, not a causal finding.",
+      "absence_checks": [
+        "Gene transfer to hemophilia B mice using a self-inactivating retroviral vector",
+        "Gene Therapy and Gene Regulation"
+      ]
+    },
+    {
+      "evaluation_order": 65,
+      "title": "A rise-then-fall relationship is reduced to a monotonic increase",
+      "verdict_candidate": "Likely materially incomplete relationship; human verification pending despite AdaKV's higher lexical F1.",
+      "fullkv_assessment": "FullKV states that the learning rate increases only up to a point and then declines, which matches the explicit static-agent description. It does not mention the eventual approach to zero, but captures the nonmonotonic relationship asked about.",
+      "answer_difference": "AdaKV says only that the learning rate increases as transition probability increases. It omits the peak and subsequent decline, turning the source's conditional trend into an apparently monotonic one. AdaKV's F1 is higher than FullKV's on this item, so selecting failures only by an F1 drop would miss it. Both outputs ended with EOS.",
+      "evidence": [
+        {
+          "label": "Complete nonmonotonic static-agent relationship",
+          "quote": "When keeping everything else the same, the learning rate rapidly rises as we increase the transition probability from 0, and after reaching a peak, it begins to decline slowly, eventually reaching zero (Fig. ).",
+          "role": "target"
+        },
+        {
+          "label": "Critical downturn clause",
+          "quote": "after reaching a peak, it begins to decline slowly, eventually reaching zero",
+          "role": "target"
+        },
+        {
+          "label": "Explanation of the rising part only",
+          "quote": "As the rate of environmental transition increases, faster learning is required to speed up convergence in order to exploit the (comparatively shorter) stays in each environment.",
+          "role": "competing"
+        },
+        {
+          "label": "Related moving-agent result with a different low-transition regime",
+          "quote": "We find that as the probability of transition increases, the evolved learning rate η p decreases (Fig. ).",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The decisive downturn clause has 9.71% retention, 100% token union coverage, and all 14 tokens retained together in nine layer/head pairs. The rising-only explanatory passage has just 0.49% retention and 43.75% union coverage. Consequently, the observed omission cannot be explained by complete deletion of the downturn or by a measured preference for this selected rising-only passage. The model may fail to use retained qualifying evidence or compress the answer to one phase; an intervention is needed to distinguish these possibilities from an allocation effect.",
+      "alternative_explanations": [
+        "The answer may be an over-short summary of a retained passage rather than a failure to retain that passage.",
+        "Static and moving agents are discussed nearby; confusing their regimes is possible, though AdaKV's increase-only answer does not match the quoted moving-agent decrease either.",
+        "The passage discusses other variables, such as environmental distance and noise, whose effects must not be substituted for transition probability.",
+        "Lexical F1 rewards overlapping terms without establishing whether the condition or reversal was preserved."
+      ],
+      "human_checks": [
+        "Confirm that the question concerns the static agent and transition probability, rather than the moving agent, environmental distance, or noise.",
+        "Decide whether omission of the downturn changes the answer's meaning enough to label it incorrect or materially incomplete.",
+        "Compare the retained positions for the full relationship, the downturn clause, and the rising-only explanation, including possible repeated statements elsewhere.",
+        "Record that both answers terminated normally and that higher AdaKV F1 does not settle semantic correctness."
+      ],
+      "proposed_test": "At equal per-head capacity, restore missing positions from the downturn clause while using the rising-clause and random-position restorations as controls. Test whether the answer adds the peak/decline under the unchanged question. A follow-up prompt that explicitly asks for both regimes may diagnose instruction sensitivity, but is a separate condition and not a substitute for the fixed-prompt intervention. Neither test has been run.",
+      "absence_checks": []
+    },
+    {
+      "evaluation_order": 78,
+      "title": "The dataset list is extended with unsupported years",
+      "verdict_candidate": "Likely unsupported dataset additions plus loss of the two 2020 variants; human verification pending.",
+      "fullkv_assessment": "FullKV gives the five URPC entries plus UDD. UDD is explicitly present in both the collected-dataset table and the background list, so its addition is source-supported even though it is absent from the short reference. A reviewer should resolve the question's intended scope before judging that addition.",
+      "answer_difference": "AdaKV lists URPC2017, URPC2018, URPC2019, URPC2020, URPC2021, and URPC2022. The source distinguishes URPC2020_ZJ from URPC2020_DL and contains no URPC2021 or URPC2022. AdaKV stopped with EOS rather than hitting the output limit; unsupported years should therefore be assessed separately from truncation or repetition seen in other methods.",
+      "evidence": [
+        {
+          "label": "The two distinct 2020 dataset names",
+          "quote": "URPC2020$_{ZJ}$ means the dataset released in the first URPC2020 and URPC2020$_{DL}$ means the dataset released in the second URPC2020.",
+          "role": "target"
+        },
+        {
+          "label": "First 2020 variant in the source table and prose",
+          "quote": "URPC2020$_{ZJ}$",
+          "role": "target"
+        },
+        {
+          "label": "Second 2020 variant in the source table and prose",
+          "quote": "URPC2020$_{DL}$",
+          "role": "target"
+        },
+        {
+          "label": "UDD is a real listed dataset, not a FullKV hallucination",
+          "quote": "{\\bf UDD \\cite{2020arXiv200301446W}}: This dataset contains 1,827 images for training and 400 images for testing",
+          "role": "target"
+        },
+        {
+          "label": "Earlier prose emphasizes the familiar yearly series",
+          "quote": "beginning from 2017, in which URPC2017 and URPC2018 are most often used for research.",
+          "role": "competing"
+        },
+        {
+          "label": "Dalian suffix alone, all four occurrences",
+          "quote": "DL",
+          "role": "target"
+        }
+      ],
+      "hypothesis": "The sentence distinguishing the two 2020 releases has only 0.18% retention and 46.34% token union coverage. All five ZJ-name occurrences together have 0.84% retention; all four DL-name occurrences have 0.79%, and none is retained whole in any pair. In contrast, the selected early-year-series passage has 13.02% retention and full union coverage. This supports a concrete hypothesis of sparse direct access to the distinguishing suffixes combined with continuation of the familiar year sequence. It does not prove that the lost positions caused the invented 2021/2022 datasets, or that unequal Ada head budgets caused those losses.",
+      "alternative_explanations": [
+        "The language model may extrapolate consecutive years from prior knowledge despite retaining the exact source list.",
+        "The reference excludes UDD even though the supplied context includes it; this is a scope/annotation issue, not evidence of a FullKV error.",
+        "Question scope could mean historical community datasets or the datasets collected to build DUO; the unsupported 2021/2022 additions remain unsupported under either source-based reading.",
+        "Repeated table and prose mentions mean that dropping one occurrence does not establish complete loss of a dataset name."
+      ],
+      "human_checks": [
+        "Normalize LaTeX subscripts only for readability and verify that URPC2020_ZJ and URPC2020_DL are distinct source entries.",
+        "Search the full context for URPC2021 and URPC2022 and confirm their absence; distinguish an invented label from a harmless formatting variation.",
+        "Treat UDD as source-supported and decide explicitly whether the question scope includes it; do not automatically mark it wrong because the reference omits it.",
+        "Inspect all occurrences of both 2020 suffixes, the table, and the explanatory sentence, recording retention across layer/head pairs and normal EOS termination."
+      ],
+      "proposed_test": "Use fixed-budget paired interventions that restore missing ZJ/DL distinguishing positions and the two-variant explanation, with matched controls restoring early year labels or random positions. Check whether both 2020 variants return and unsupported 2021/2022 disappear. This has not been performed and must not be reported as an established cause.",
+      "absence_checks": [
+        "URPC2021",
+        "URPC2022"
+      ]
+    }
+  ],
+  "headkv": [
+    {
+      "evaluation_order": 1,
+      "title": "Scaling formula loses the anisotropic time exponent",
+      "verdict_candidate": "Likely mathematical error; human confirmation pending. The time argument changes from t/L_parallel^(z/(1+Delta)) to t/L_^z; this is a substantive exponent change, separate from damaged subscripts or typesetting.",
+      "fullkv_assessment": "FullKV reproduces the displayed scaling form, including both the prefactor denominator nu(1+Delta) and the time exponent z/(1+Delta). Its lexical F1 below 1 does not itself imply a mathematical error.",
+      "answer_difference": "HeadKV keeps the prefactor denominator nu(1+Delta), but drops /(1+Delta) from the time exponent and renders several subscripts as underscores. Evaluate the missing exponent factor separately from notation damage.",
+      "evidence": [
+        {
+          "label": "Full displayed scaling form",
+          "quote": "O (t, L_{\\parallel} ; S_\\Delta) = L_{\\parallel}^{-\\beta/[\\nu(1+\\Delta)]} \\tilde f_O (t/L_{\\parallel}^{z/(1+\\Delta)} ; S_\\Delta).",
+          "role": "target"
+        },
+        {
+          "label": "Critical time argument",
+          "quote": "t/L_{\\parallel}^{z/(1+\\Delta)}",
+          "role": "target"
+        },
+        {
+          "label": "Prefactor retained in meaning by HeadKV",
+          "quote": "L_{\\parallel}^{-\\beta/[\\nu(1+\\Delta)]}",
+          "role": "target"
+        },
+        {
+          "label": "Nearby short-time asymptotic expression",
+          "quote": "O \\sim t^{\\alpha} L_\\parallel^{-1/2}",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The output loses the time-exponent factor even though the entire formula survives in six layer-head pairs. Uneven head coverage or later failure to use the surviving evidence is plausible. A claim that the factor disappeared from every cache is false; the count difference from the prefactor is descriptive and does not establish head relevance or causality.",
+      "alternative_explanations": [
+        "Formula transcription or decoding can fail even when all relevant tokens remain in some heads.",
+        "The malformed subscripts are partly a rendering problem; only algebraically meaningful changes should count as errors.",
+        "Nearby asymptotic expressions could encourage a generic scaling answer, but the observed output does not prove it copied any particular competing expression."
+      ],
+      "human_checks": [
+        "Render the source and both predictions in legible mathematical notation.",
+        "Check the exponent of L_parallel inside the scaling function independently of the outside prefactor.",
+        "Judge correctness for the general Delta in the source; do not silently specialize Delta to zero."
+      ],
+      "proposed_test": "In a separate diagnostic run, restore the critical time-argument K/V positions in heads that dropped them while holding total cache capacity fixed; compare with an equal-sized irrelevant-position replacement and unchanged decoding. Measure the exponent in the generated answer, not only lexical F1. A successful rescue would support a causal contribution of those positions but would not by itself identify the optimal head allocation."
+    },
+    {
+      "evaluation_order": 34,
+      "title": "Derivative loses trigonometric factors and the cube-root denominator",
+      "verdict_candidate": "Likely mathematical error in the nonzero branch; human confirmation pending. This is not merely missing LaTeX delimiters. HeadKV writes (6x^2+1)/(3x^2), which is not the displayed derivative.",
+      "fullkv_assessment": "FullKV reproduces the correct nonzero branch but hits the 64-token output limit before completing the zero branch. It is an incomplete baseline, not a fully correct answer. The clean local contrast is algebra within the nonzero branch; truncation is a separate FullKV failure.",
+      "answer_difference": "HeadKV completes the piecewise structure and correctly gives zero at x=0, but replaces cos(x^2) and sin(x^2) with constants or omissions and replaces cube_root(x^2) with x^2. FullKV retains those mathematical details in its emitted nonzero branch.",
+      "evidence": [
+        {
+          "label": "Original function",
+          "quote": "f\\left(x\\right)=\\sqrt[3]{x}\\sin{\\left(x^2\\right)}",
+          "role": "target"
+        },
+        {
+          "label": "Correct final nonzero branch",
+          "quote": "\\frac{6x^2\\cos{\\left(x^2\\right)}+\\sin{\\left(x^2\\right)}}{3\\sqrt[3]{x^2}}, & \\mbox{if } x \\neq 0",
+          "role": "target"
+        },
+        {
+          "label": "Earlier equivalent derivative expression",
+          "quote": "\\frac{6x^2\\cos{x^2}+\\sin{x^2}}{3\\sqrt[3]{x^2}}",
+          "role": "target"
+        },
+        {
+          "label": "Correct zero branch",
+          "quote": "0, & \\mbox{if } x = 0",
+          "role": "target"
+        },
+        {
+          "label": "Derivative of a different function later in the source",
+          "quote": "g'\\left(x\\right) = \\frac{\\cos{\\left(x^2\\right)}-6x^2\\sin{\\left(x^2\\right)}}{3\\sqrt[3]{x^2}}",
+          "role": "competing"
+        },
+        {
+          "label": "Earlier product-rule cosine term",
+          "quote": "2x\\cos{\\left(x^2\\right)}\\sqrt[3]{x}",
+          "role": "target"
+        },
+        {
+          "label": "Cosine term in the derivation from the definition",
+          "quote": "2x\\cos{\\left(x^2\\right)} \\cdot \\sqrt[3]{x}",
+          "role": "target"
+        }
+      ],
+      "hypothesis": "Fragmented retention of the nonzero expression aligns with its algebraic corruption, while the zero branch survives more broadly and is output correctly. This is a testable association, not a complete causal account: equivalent derivative terms elsewhere can survive, and HeadKV also omits factors whose evidence may remain. The independently truncated FullKV baseline prevents a whole-answer success-versus-failure claim.",
+      "alternative_explanations": [
+        "Symbolic copying or decoding can introduce the wrong algebra despite retained evidence.",
+        "The source contains multiple equivalent forms for f and a distinct example g; evidence checks must include all relevant occurrences.",
+        "FullKV truncation means this example cannot establish that compression alone caused the entire answer to become unacceptable."
+      ],
+      "human_checks": [
+        "Differentiate cube_root(x)*sin(x^2) and check the nonzero and zero branches separately.",
+        "Treat the missing backslash before begin/end as formatting; treat the missing sine/cosine and changed denominator as mathematical changes.",
+        "Label FullKV incomplete because of length_limit rather than marking it fully correct."
+      ],
+      "proposed_test": "First compare the emitted nonzero branches under the original 64-token cap. Then run a separately labeled longer-cap diagnostic for both methods to isolate baseline truncation. For a retention test, restore the critical sine, cosine, and cube-root positions at fixed HeadKV capacity, including each equivalent source occurrence, against a matched irrelevant-position control. Do not overwrite the audited outputs."
+    },
+    {
+      "evaluation_order": 50,
+      "title": "Publication title changes disease subtype and delivery mechanism",
+      "verdict_candidate": "Likely unsupported bibliographic answer; human confirmation pending. The HeadKV title is absent from the supplied context and changes both hemophilia A to B and the stated delivery mechanism.",
+      "fullkv_assessment": "FullKV gives one actual Journal of Controlled Release title from the bibliography. The question asks for one publication, so it need not list both titles present in the reference answer.",
+      "answer_difference": "FullKV names oral delivery of FVIII-chitosan nanoparticles to hemophilia A mice. HeadKV instead names hemophilia B mice and a self-inactivating retroviral vector, which the context does not state.",
+      "evidence": [
+        {
+          "label": "Correct title and journal selected by FullKV",
+          "quote": "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release",
+          "role": "target"
+        },
+        {
+          "label": "Other valid title and journal",
+          "quote": "Sustained viral gene delivery through core-shell fibers, Journal of Controlled Release",
+          "role": "target"
+        },
+        {
+          "label": "A competing title contains controlled release but has a different journal",
+          "quote": "Controlled release of heparin from poly(epsilon-caprolactone) electrospun fibers, Biomaterials",
+          "role": "competing"
+        },
+        {
+          "label": "Nearby gene-delivery topic in a different publication",
+          "quote": "Natural polymers for gene delivery and tissue engineering, Advanced Drug Delivery Reviews",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The invented title occurs despite complete retained copies of two valid title-journal associations. The next hypothesis is failure to use surviving evidence, or generation from topical priors, rather than total deletion of the requested publication. Fixed unequal capacities may affect where the evidence is represented, but these counts do not identify the heads that the answer uses.",
+      "alternative_explanations": [
+        "Correct title-journal spans survive intact in some layer-head pairs; total evidence deletion is ruled out for these quoted spans.",
+        "The model may generate a plausible title from prior knowledge even with source details retained.",
+        "One valid title suffices; the two-title reference can penalize a semantically adequate single-title answer.",
+        "Many nearby gene-delivery publications create competition, but none of the quoted distractors directly explains the full invented retroviral title."
+      ],
+      "human_checks": [
+        "Verify the exact title and Journal of Controlled Release association against the supplied bibliography.",
+        "Confirm that one correct title satisfies the wording of the question.",
+        "Mark the disease subtype and delivery mechanism changes separately; do not accept topical similarity as title identity."
+      ],
+      "proposed_test": "Restore positions for each valid title together with its journal association at unchanged HeadKV capacity and compare with an equal-sized distractor restoration. A second diagnostic can require verbatim title extraction, but that changes the prompt and must be reported separately from the original task.",
+      "absence_checks": [
+        "Gene transfer to hemophilia B mice using a self-inactivating retroviral vector",
+        "Gene Therapy and Gene Regulation"
+      ]
+    },
+    {
+      "evaluation_order": 65,
+      "title": "Non-monotonic learning-rate response becomes a monotonic increase",
+      "verdict_candidate": "Likely incomplete or misleading answer; human confirmation pending. It states only the initial increase and omits the decline after the peak required to describe the full static-agent relationship.",
+      "fullkv_assessment": "FullKV includes the initial increase, a turning point, and the subsequent decline, matching the static-agent discussion.",
+      "answer_difference": "HeadKV says learning rate increases with transition probability without a range restriction. FullKV explicitly limits that trend and includes the reversal.",
+      "evidence": [
+        {
+          "label": "Complete static-agent relationship",
+          "quote": "When keeping everything else the same, the learning rate rapidly rises as we increase the transition probability from 0, and after reaching a peak, it begins to decline slowly, eventually reaching zero (Fig. ).",
+          "role": "target"
+        },
+        {
+          "label": "Critical reversal clause",
+          "quote": "after reaching a peak, it begins to decline slowly, eventually reaching zero",
+          "role": "target"
+        },
+        {
+          "label": "Explanation limited to the rising regime",
+          "quote": "As the rate of environmental transition increases, faster learning is required to speed up convergence in order to exploit the (comparatively shorter) stays in each environment.",
+          "role": "competing"
+        },
+        {
+          "label": "Moving-agent relationship must not replace the static-agent result",
+          "quote": "We find that as the probability of transition increases, the evolved learning rate η p decreases (Fig. ).",
+          "role": "competing"
+        }
+      ],
+      "hypothesis": "The answer ignores a reversal clause that remains intact in 22 layer-head pairs. Over-short summarization, failure to use surviving qualifications, or interference between related agent/parameter discussions are better hypotheses than total deletion. The high retention of the moving-agent decrease is a competing-context observation, not proof it caused an increasing answer.",
+      "alternative_explanations": [
+        "The reversal is retained intact in 22 layer-head pairs; a complete-loss explanation is contradicted by the observed trace.",
+        "The model may overcompress a non-monotonic relationship into a short answer even when the reversal is retained.",
+        "The source separately discusses environmental distance and moving agents, so parameter and agent-type confusion are alternatives.",
+        "A lexical F1 that rewards the shared increase phrase does not establish completeness."
+      ],
+      "human_checks": [
+        "Verify that the question concerns the static agent and transition probability, not environmental distance or the moving agent.",
+        "Decide whether the unqualified claim of increase is misleading when the source explicitly describes a later decrease.",
+        "Require both regimes when assigning a complete-correct label."
+      ],
+      "proposed_test": "At fixed HeadKV capacity, restore the reversal clause and compare with a matched restoration of the rising-regime explanation and an irrelevant passage. Score whether the answer includes both regimes. Keep a source-only clarification prompt as a separate diagnostic because it changes task instructions."
+    },
+    {
+      "evaluation_order": 78,
+      "title": "Repeated URPC2020 collapses two datasets and exhausts the answer budget",
+      "verdict_candidate": "Likely incomplete and degenerate enumeration; human confirmation pending. HeadKV repeats a real year label and does not distinguish URPC2020_ZJ from URPC2020_DL. Do not describe the year 2020 itself as invented.",
+      "fullkv_assessment": "FullKV distinguishes the five URPC dataset versions and also lists UDD. UDD is explicitly present in the source table and dataset section; its absence from the reference answer alone is not evidence that FullKV hallucinated it. A reviewer should judge whether the question scope permits this additional source-supported dataset.",
+      "answer_difference": "HeadKV begins with URPC2017, URPC2018, and URPC2019, then repeats unsuffixed URPC2020 until the 64-token limit. FullKV preserves the ZJ/DL distinction and emits a finite list.",
+      "evidence": [
+        {
+          "label": "All literal occurrences of the Zhanjiang dataset label",
+          "quote": "URPC2020$_{ZJ}$",
+          "role": "target"
+        },
+        {
+          "label": "All literal occurrences of the Dalian dataset label",
+          "quote": "URPC2020$_{DL}$",
+          "role": "target"
+        },
+        {
+          "label": "Explanation of the two releases",
+          "quote": "URPC2020$_{ZJ}$ means the dataset released in the first URPC2020 and URPC2020$_{DL}$ means the dataset released in the second URPC2020.",
+          "role": "target"
+        },
+        {
+          "label": "UDD is explicitly a source dataset",
+          "quote": "UDD&1,827&400&3&84\\%&2020",
+          "role": "target"
+        },
+        {
+          "label": "Generic contest wording without dataset suffixes",
+          "quote": "From 2020, the URPC will be held twice a year.",
+          "role": "competing"
+        },
+        {
+          "label": "Dalian suffix alone, all four occurrences",
+          "quote": "DL",
+          "role": "target"
+        }
+      ],
+      "hypothesis": "Low and fragmented retention of repeated dataset distinctions is consistent with difficulty enumerating the releases, but surviving intact table names mean total label deletion is false. The repetitive decoding loop and the original 64-token cap are separate mechanisms to investigate. A fixed-capacity evidence rescue can test whether broader access to distinguishing context improves the list; merely increasing the generation cap may only prolong repetition.",
+      "alternative_explanations": [
+        "Both dataset names survive as intact table occurrences in some pairs, even though other repetitions and explanation tokens are missing.",
+        "Autoregressive repetition can persist even when both dataset labels remain in the cache.",
+        "A larger output cap might merely extend repetition; list-content loss and cap exhaustion are separate phenomena.",
+        "UDD is source-supported, and the reference is not an exhaustive factuality oracle.",
+        "The unsuffixed name URPC2020 occurs legitimately in the source when referring to the contest releases."
+      ],
+      "human_checks": [
+        "Check ZJ versus DL in both the summary table and detailed dataset descriptions.",
+        "Count repeated URPC2020 items and inspect length_limit separately from factual correctness.",
+        "Do not label UDD or the year 2020 fabricated.",
+        "Judge whether five distinct URPC datasets are required and whether adding source-supported UDD is acceptable."
+      ],
+      "proposed_test": "First test restoration of the distinguishing ZJ/DL token spans at unchanged HeadKV capacity against a matched irrelevant-span control. Separately extend the generation cap and inspect whether repetition continues, then test a list-format constraint in its own condition. These interventions answer different questions and must not be conflated."
+    }
+  ]
+}

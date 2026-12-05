@@ -1,0 +1,3351 @@
+{
+  "attempt_execution_order": 7,
+  "attempt_id": "7410457_1795981532526906751",
+  "config_sha256": "18e65bf8201c26fd36c86b56b83cc895aa445810310071738b79f65123a39ad3",
+  "effective_generation": {
+    "batch_size": 1,
+    "decode_policy": "decode generated tokens only; skip_special_tokens=True; clean_up_tokenization_spaces=False; no first-line truncation",
+    "do_sample": false,
+    "eos_token_id": [
+      128001,
+      128009
+    ],
+    "extra_stop_strings": [],
+    "max_new_tokens": 64,
+    "min_new_tokens": 1,
+    "no_repeat_ngram_size": 0,
+    "note": "min_new_tokens=1 matches Factory min_length=input_length+1; temperature/top_p are neutral and do_sample=False governs generation",
+    "num_beams": 1,
+    "num_return_sequences": 1,
+    "pad_token": "tokenizer.eos_token",
+    "pad_token_id": 128009,
+    "random_seed": 42,
+    "repetition_penalty": 1.0,
+    "stop_policy": "unique valid IDs from pinned generation_config EOS, tokenizer EOS, <|eot_id|>, <|end_of_text|>; validate and freeze before inference",
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "execution_kind": "reference",
+  "execution_order": 7,
+  "finished_at": "2026-11-29T19:45:51.270970+00:00",
+  "id": "multifieldqa_en__690d6407b1ef9f8d373370bbcb02f7ecf198379774101140",
+  "input_row_sha256": "a0874a89c677d1a3bc44ed35adf8e39ccfe59f6b16e57461e02e08c2b8516807",
+  "input_token_count": 7007,
+  "input_token_ids_sha256": "94e8ad2f55811a4ddf4a05924177da0b4e27aa39e6dd36dafa40daf8614ef983",
+  "kind": "reference",
+  "length_group": "long",
+  "method": "adakv",
+  "method_settings": {
+    "display_name": "Factory Ada-SnapKV",
+    "floor_ratio": 0.2,
+    "kernel_size": 7,
+    "max_capacity_prompt": 512,
+    "normalize": true,
+    "pooling": "maxpool",
+    "window_size": 8
+  },
+  "order_manifest_path": "orders/reference/adakv/rep_00.json",
+  "order_manifest_sha256": "ad5ebc93f2abfb031281ef0f34d65eb2c61edad423fde0ba8ea8b832675215fc",
+  "output_match": {
+    "status": "not_applicable"
+  },
+  "repetition": 0,
+  "result": {
+    "actual_decode_forward_count": 35,
+    "budget_check": {
+      "logical_bytes": 67007488,
+      "relative_tolerance": 0.005,
+      "status": "passed",
+      "target_bytes": 67108864,
+      "unique_tensor_storage_bytes": 67007488
+    },
+    "cache_class": "DynamicCacheSplitHeadFlatten",
+    "cache_shape_check": "passed",
+    "forward_count": 36,
+    "generated_non_special_token_count": 35,
+    "generated_token_count": 36,
+    "generated_token_ids": [
+      16834,
+      264,
+      2262,
+      60272,
+      31756,
+      4793,
+      477,
+      12384,
+      430,
+      86281,
+      279,
+      4339,
+      22066,
+      323,
+      5255,
+      6299,
+      10887,
+      2391,
+      279,
+      1567,
+      11,
+      323,
+      5425,
+      5621,
+      809,
+      11627,
+      430,
+      2038,
+      449,
+      264,
+      4729,
+      477,
+      6677,
+      2385,
+      13,
+      128009
+    ],
+    "generated_token_ids_sha256": "60a326ee72ba7d24f2d6dfdb9910dfd03e447a57c44258b35434bff82ac0213c",
+    "gpu_memory": {
+      "allocated_before_generation_bytes": 16069171712,
+      "diagnostic_overhead_included": false,
+      "measurement_scope": "PyTorch tensor allocator; includes model and inputs; not device-total VRAM",
+      "peak_allocated_bytes": 21586122752,
+      "peak_allocated_increment_bytes": 5516951040,
+      "peak_reserved_bytes": 22695378944,
+      "reserved_before_generation_bytes": 16217276416
+    },
+    "kv": {
+      "final_executed_forward": {
+        "layers": [
+          {
+            "cu_klen": [
+              0,
+              325,
+              726,
+              1296,
+              1646,
+              2164,
+              2521,
+              2952,
+              4370
+            ],
+            "head_lengths": [
+              325,
+              401,
+              570,
+              350,
+              518,
+              357,
+              431,
+              1418
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 0,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1418,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              993,
+              1211,
+              1749,
+              2568,
+              2765,
+              3391,
+              3759,
+              4370
+            ],
+            "head_lengths": [
+              993,
+              218,
+              538,
+              819,
+              197,
+              626,
+              368,
+              611
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 1,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 993,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              717,
+              1569,
+              1867,
+              2614,
+              3371,
+              3794,
+              4098,
+              4369
+            ],
+            "head_lengths": [
+              717,
+              852,
+              298,
+              747,
+              757,
+              423,
+              304,
+              271
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 2,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 852,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              905,
+              1130,
+              1332,
+              2146,
+              2386,
+              3397,
+              3966,
+              4368
+            ],
+            "head_lengths": [
+              905,
+              225,
+              202,
+              814,
+              240,
+              1011,
+              569,
+              402
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118208,
+              "shape": [
+                4368,
+                128
+              ],
+              "storage_bytes": 1118208,
+              "storage_offset": 0
+            },
+            "klen_sum": 4368,
+            "layer_index": 3,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1011,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118208,
+              "shape": [
+                4368,
+                128
+              ],
+              "storage_bytes": 1118208,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              710,
+              1192,
+              2018,
+              2299,
+              3003,
+              3660,
+              3913,
+              4370
+            ],
+            "head_lengths": [
+              710,
+              482,
+              826,
+              281,
+              704,
+              657,
+              253,
+              457
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 4,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 826,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              232,
+              1117,
+              2048,
+              2239,
+              3092,
+              3593,
+              4190,
+              4371
+            ],
+            "head_lengths": [
+              232,
+              885,
+              931,
+              191,
+              853,
+              501,
+              597,
+              181
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118976,
+              "shape": [
+                4371,
+                128
+              ],
+              "storage_bytes": 1118976,
+              "storage_offset": 0
+            },
+            "klen_sum": 4371,
+            "layer_index": 5,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 931,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118976,
+              "shape": [
+                4371,
+                128
+              ],
+              "storage_bytes": 1118976,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              457,
+              1184,
+              1501,
+              1831,
+              2121,
+              3167,
+              4125,
+              4369
+            ],
+            "head_lengths": [
+              457,
+              727,
+              317,
+              330,
+              290,
+              1046,
+              958,
+              244
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 6,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1046,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              303,
+              1272,
+              1533,
+              1911,
+              2348,
+              3245,
+              3980,
+              4369
+            ],
+            "head_lengths": [
+              303,
+              969,
+              261,
+              378,
+              437,
+              897,
+              735,
+              389
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 7,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 969,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              474,
+              762,
+              1777,
+              2097,
+              2763,
+              3000,
+              3612,
+              4370
+            ],
+            "head_lengths": [
+              474,
+              288,
+              1015,
+              320,
+              666,
+              237,
+              612,
+              758
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 8,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1015,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              780,
+              1160,
+              1363,
+              2192,
+              2893,
+              3547,
+              3931,
+              4370
+            ],
+            "head_lengths": [
+              780,
+              380,
+              203,
+              829,
+              701,
+              654,
+              384,
+              439
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 9,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 829,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              539,
+              1044,
+              1379,
+              1593,
+              2272,
+              2869,
+              3454,
+              4370
+            ],
+            "head_lengths": [
+              539,
+              505,
+              335,
+              214,
+              679,
+              597,
+              585,
+              916
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 10,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 916,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              644,
+              1450,
+              1860,
+              2680,
+              2925,
+              3626,
+              4176,
+              4370
+            ],
+            "head_lengths": [
+              644,
+              806,
+              410,
+              820,
+              245,
+              701,
+              550,
+              194
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 11,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 820,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              579,
+              1420,
+              2322,
+              2863,
+              3109,
+              3562,
+              4045,
+              4370
+            ],
+            "head_lengths": [
+              579,
+              841,
+              902,
+              541,
+              246,
+              453,
+              483,
+              325
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 12,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 902,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              814,
+              1396,
+              2035,
+              2636,
+              3373,
+              3850,
+              4097,
+              4370
+            ],
+            "head_lengths": [
+              814,
+              582,
+              639,
+              601,
+              737,
+              477,
+              247,
+              273
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 13,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 814,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              676,
+              1276,
+              1544,
+              2079,
+              2392,
+              3161,
+              3558,
+              4371
+            ],
+            "head_lengths": [
+              676,
+              600,
+              268,
+              535,
+              313,
+              769,
+              397,
+              813
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118976,
+              "shape": [
+                4371,
+                128
+              ],
+              "storage_bytes": 1118976,
+              "storage_offset": 0
+            },
+            "klen_sum": 4371,
+            "layer_index": 14,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 813,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118976,
+              "shape": [
+                4371,
+                128
+              ],
+              "storage_bytes": 1118976,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              593,
+              890,
+              1327,
+              1791,
+              2256,
+              3048,
+              3881,
+              4370
+            ],
+            "head_lengths": [
+              593,
+              297,
+              437,
+              464,
+              465,
+              792,
+              833,
+              489
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 15,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 833,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              775,
+              1091,
+              1899,
+              2144,
+              2766,
+              3294,
+              4112,
+              4370
+            ],
+            "head_lengths": [
+              775,
+              316,
+              808,
+              245,
+              622,
+              528,
+              818,
+              258
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 16,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 818,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              509,
+              827,
+              1056,
+              1542,
+              1755,
+              2444,
+              3505,
+              4370
+            ],
+            "head_lengths": [
+              509,
+              318,
+              229,
+              486,
+              213,
+              689,
+              1061,
+              865
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 17,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1061,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              493,
+              793,
+              1514,
+              1883,
+              2497,
+              3562,
+              3937,
+              4370
+            ],
+            "head_lengths": [
+              493,
+              300,
+              721,
+              369,
+              614,
+              1065,
+              375,
+              433
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 18,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1065,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              795,
+              1032,
+              1733,
+              3001,
+              3277,
+              3805,
+              4078,
+              4370
+            ],
+            "head_lengths": [
+              795,
+              237,
+              701,
+              1268,
+              276,
+              528,
+              273,
+              292
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 19,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1268,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              603,
+              807,
+              1301,
+              2086,
+              2331,
+              3118,
+              3905,
+              4370
+            ],
+            "head_lengths": [
+              603,
+              204,
+              494,
+              785,
+              245,
+              787,
+              787,
+              465
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 20,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 787,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              774,
+              1049,
+              1566,
+              2044,
+              2256,
+              2792,
+              3265,
+              4370
+            ],
+            "head_lengths": [
+              774,
+              275,
+              517,
+              478,
+              212,
+              536,
+              473,
+              1105
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 21,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1105,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              912,
+              1188,
+              1764,
+              2585,
+              2942,
+              3154,
+              3494,
+              4371
+            ],
+            "head_lengths": [
+              912,
+              276,
+              576,
+              821,
+              357,
+              212,
+              340,
+              877
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118976,
+              "shape": [
+                4371,
+                128
+              ],
+              "storage_bytes": 1118976,
+              "storage_offset": 0
+            },
+            "klen_sum": 4371,
+            "layer_index": 22,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 912,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118976,
+              "shape": [
+                4371,
+                128
+              ],
+              "storage_bytes": 1118976,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              264,
+              1187,
+              1448,
+              2194,
+              2673,
+              3430,
+              4115,
+              4369
+            ],
+            "head_lengths": [
+              264,
+              923,
+              261,
+              746,
+              479,
+              757,
+              685,
+              254
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 23,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 923,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              317,
+              587,
+              796,
+              1050,
+              1930,
+              3069,
+              4125,
+              4370
+            ],
+            "head_lengths": [
+              317,
+              270,
+              209,
+              254,
+              880,
+              1139,
+              1056,
+              245
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 24,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1139,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              292,
+              1510,
+              1791,
+              3106,
+              3597,
+              3828,
+              4118,
+              4369
+            ],
+            "head_lengths": [
+              292,
+              1218,
+              281,
+              1315,
+              491,
+              231,
+              290,
+              251
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 25,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1315,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              709,
+              1070,
+              1339,
+              2209,
+              2596,
+              3227,
+              3644,
+              4369
+            ],
+            "head_lengths": [
+              709,
+              361,
+              269,
+              870,
+              387,
+              631,
+              417,
+              725
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 26,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 870,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              325,
+              1534,
+              2023,
+              2334,
+              2749,
+              3638,
+              3960,
+              4369
+            ],
+            "head_lengths": [
+              325,
+              1209,
+              489,
+              311,
+              415,
+              889,
+              322,
+              409
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            },
+            "klen_sum": 4369,
+            "layer_index": 27,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1209,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118464,
+              "shape": [
+                4369,
+                128
+              ],
+              "storage_bytes": 1118464,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              532,
+              807,
+              1214,
+              1980,
+              2545,
+              3225,
+              3985,
+              4370
+            ],
+            "head_lengths": [
+              532,
+              275,
+              407,
+              766,
+              565,
+              680,
+              760,
+              385
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 28,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 766,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              308,
+              574,
+              1850,
+              2107,
+              2384,
+              3229,
+              3665,
+              4370
+            ],
+            "head_lengths": [
+              308,
+              266,
+              1276,
+              257,
+              277,
+              845,
+              436,
+              705
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 29,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1276,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              707,
+              975,
+              1632,
+              2500,
+              2773,
+              3067,
+              3687,
+              4370
+            ],
+            "head_lengths": [
+              707,
+              268,
+              657,
+              868,
+              273,
+              294,
+              620,
+              683
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 30,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 868,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              381,
+              936,
+              1307,
+              1604,
+              2137,
+              3184,
+              3592,
+              4370
+            ],
+            "head_lengths": [
+              381,
+              555,
+              371,
+              297,
+              533,
+              1047,
+              408,
+              778
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            },
+            "klen_sum": 4370,
+            "layer_index": 31,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1047,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1118720,
+              "shape": [
+                4370,
+                128
+              ],
+              "storage_bytes": 1118720,
+              "storage_offset": 0
+            }
+          }
+        ],
+        "logical_bytes": 71595008,
+        "note": "K/V tensor bytes exclude allocator rounding, temporary attention tensors, model weights, head-score tables and adaptive metadata.",
+        "unique_storage_count": 64,
+        "unique_tensor_storage_bytes": 71595008
+      },
+      "prefill": {
+        "layers": [
+          {
+            "cu_klen": [
+              0,
+              290,
+              656,
+              1191,
+              1506,
+              1989,
+              2311,
+              2707,
+              4090
+            ],
+            "head_lengths": [
+              290,
+              366,
+              535,
+              315,
+              483,
+              322,
+              396,
+              1383
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 0,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1383,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              958,
+              1141,
+              1644,
+              2428,
+              2590,
+              3181,
+              3514,
+              4090
+            ],
+            "head_lengths": [
+              958,
+              183,
+              503,
+              784,
+              162,
+              591,
+              333,
+              576
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 1,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 958,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              682,
+              1499,
+              1762,
+              2474,
+              3196,
+              3584,
+              3853,
+              4089
+            ],
+            "head_lengths": [
+              682,
+              817,
+              263,
+              712,
+              722,
+              388,
+              269,
+              236
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 2,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 817,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              870,
+              1060,
+              1227,
+              2006,
+              2211,
+              3187,
+              3721,
+              4088
+            ],
+            "head_lengths": [
+              870,
+              190,
+              167,
+              779,
+              205,
+              976,
+              534,
+              367
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046528,
+              "shape": [
+                4088,
+                128
+              ],
+              "storage_bytes": 1046528,
+              "storage_offset": 0
+            },
+            "klen_sum": 4088,
+            "layer_index": 3,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 976,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046528,
+              "shape": [
+                4088,
+                128
+              ],
+              "storage_bytes": 1046528,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              675,
+              1122,
+              1913,
+              2159,
+              2828,
+              3450,
+              3668,
+              4090
+            ],
+            "head_lengths": [
+              675,
+              447,
+              791,
+              246,
+              669,
+              622,
+              218,
+              422
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 4,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 791,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              197,
+              1047,
+              1943,
+              2099,
+              2917,
+              3383,
+              3945,
+              4091
+            ],
+            "head_lengths": [
+              197,
+              850,
+              896,
+              156,
+              818,
+              466,
+              562,
+              146
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047296,
+              "shape": [
+                4091,
+                128
+              ],
+              "storage_bytes": 1047296,
+              "storage_offset": 0
+            },
+            "klen_sum": 4091,
+            "layer_index": 5,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 896,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047296,
+              "shape": [
+                4091,
+                128
+              ],
+              "storage_bytes": 1047296,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              422,
+              1114,
+              1396,
+              1691,
+              1946,
+              2957,
+              3880,
+              4089
+            ],
+            "head_lengths": [
+              422,
+              692,
+              282,
+              295,
+              255,
+              1011,
+              923,
+              209
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 6,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1011,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              268,
+              1202,
+              1428,
+              1771,
+              2173,
+              3035,
+              3735,
+              4089
+            ],
+            "head_lengths": [
+              268,
+              934,
+              226,
+              343,
+              402,
+              862,
+              700,
+              354
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 7,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 934,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              439,
+              692,
+              1672,
+              1957,
+              2588,
+              2790,
+              3367,
+              4090
+            ],
+            "head_lengths": [
+              439,
+              253,
+              980,
+              285,
+              631,
+              202,
+              577,
+              723
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 8,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 980,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              745,
+              1090,
+              1258,
+              2052,
+              2718,
+              3337,
+              3686,
+              4090
+            ],
+            "head_lengths": [
+              745,
+              345,
+              168,
+              794,
+              666,
+              619,
+              349,
+              404
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 9,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 794,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              504,
+              974,
+              1274,
+              1453,
+              2097,
+              2659,
+              3209,
+              4090
+            ],
+            "head_lengths": [
+              504,
+              470,
+              300,
+              179,
+              644,
+              562,
+              550,
+              881
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 10,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 881,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              609,
+              1380,
+              1755,
+              2540,
+              2750,
+              3416,
+              3931,
+              4090
+            ],
+            "head_lengths": [
+              609,
+              771,
+              375,
+              785,
+              210,
+              666,
+              515,
+              159
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 11,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 785,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              544,
+              1350,
+              2217,
+              2723,
+              2934,
+              3352,
+              3800,
+              4090
+            ],
+            "head_lengths": [
+              544,
+              806,
+              867,
+              506,
+              211,
+              418,
+              448,
+              290
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 12,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 867,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              779,
+              1326,
+              1930,
+              2496,
+              3198,
+              3640,
+              3852,
+              4090
+            ],
+            "head_lengths": [
+              779,
+              547,
+              604,
+              566,
+              702,
+              442,
+              212,
+              238
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 13,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 779,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              641,
+              1206,
+              1439,
+              1939,
+              2217,
+              2951,
+              3313,
+              4091
+            ],
+            "head_lengths": [
+              641,
+              565,
+              233,
+              500,
+              278,
+              734,
+              362,
+              778
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047296,
+              "shape": [
+                4091,
+                128
+              ],
+              "storage_bytes": 1047296,
+              "storage_offset": 0
+            },
+            "klen_sum": 4091,
+            "layer_index": 14,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 778,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047296,
+              "shape": [
+                4091,
+                128
+              ],
+              "storage_bytes": 1047296,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              558,
+              820,
+              1222,
+              1651,
+              2081,
+              2838,
+              3636,
+              4090
+            ],
+            "head_lengths": [
+              558,
+              262,
+              402,
+              429,
+              430,
+              757,
+              798,
+              454
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 15,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 798,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              740,
+              1021,
+              1794,
+              2004,
+              2591,
+              3084,
+              3867,
+              4090
+            ],
+            "head_lengths": [
+              740,
+              281,
+              773,
+              210,
+              587,
+              493,
+              783,
+              223
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 16,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 783,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              474,
+              757,
+              951,
+              1402,
+              1580,
+              2234,
+              3260,
+              4090
+            ],
+            "head_lengths": [
+              474,
+              283,
+              194,
+              451,
+              178,
+              654,
+              1026,
+              830
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 17,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1026,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              458,
+              723,
+              1409,
+              1743,
+              2322,
+              3352,
+              3692,
+              4090
+            ],
+            "head_lengths": [
+              458,
+              265,
+              686,
+              334,
+              579,
+              1030,
+              340,
+              398
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 18,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1030,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              760,
+              962,
+              1628,
+              2861,
+              3102,
+              3595,
+              3833,
+              4090
+            ],
+            "head_lengths": [
+              760,
+              202,
+              666,
+              1233,
+              241,
+              493,
+              238,
+              257
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 19,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1233,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              568,
+              737,
+              1196,
+              1946,
+              2156,
+              2908,
+              3660,
+              4090
+            ],
+            "head_lengths": [
+              568,
+              169,
+              459,
+              750,
+              210,
+              752,
+              752,
+              430
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 20,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 752,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              739,
+              979,
+              1461,
+              1904,
+              2081,
+              2582,
+              3020,
+              4090
+            ],
+            "head_lengths": [
+              739,
+              240,
+              482,
+              443,
+              177,
+              501,
+              438,
+              1070
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 21,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1070,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              877,
+              1118,
+              1659,
+              2445,
+              2767,
+              2944,
+              3249,
+              4091
+            ],
+            "head_lengths": [
+              877,
+              241,
+              541,
+              786,
+              322,
+              177,
+              305,
+              842
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047296,
+              "shape": [
+                4091,
+                128
+              ],
+              "storage_bytes": 1047296,
+              "storage_offset": 0
+            },
+            "klen_sum": 4091,
+            "layer_index": 22,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 877,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047296,
+              "shape": [
+                4091,
+                128
+              ],
+              "storage_bytes": 1047296,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              229,
+              1117,
+              1343,
+              2054,
+              2498,
+              3220,
+              3870,
+              4089
+            ],
+            "head_lengths": [
+              229,
+              888,
+              226,
+              711,
+              444,
+              722,
+              650,
+              219
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 23,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 888,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              282,
+              517,
+              691,
+              910,
+              1755,
+              2859,
+              3880,
+              4090
+            ],
+            "head_lengths": [
+              282,
+              235,
+              174,
+              219,
+              845,
+              1104,
+              1021,
+              210
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 24,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1104,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              257,
+              1440,
+              1686,
+              2966,
+              3422,
+              3618,
+              3873,
+              4089
+            ],
+            "head_lengths": [
+              257,
+              1183,
+              246,
+              1280,
+              456,
+              196,
+              255,
+              216
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 25,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1280,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              674,
+              1000,
+              1234,
+              2069,
+              2421,
+              3017,
+              3399,
+              4089
+            ],
+            "head_lengths": [
+              674,
+              326,
+              234,
+              835,
+              352,
+              596,
+              382,
+              690
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 26,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 835,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              290,
+              1464,
+              1918,
+              2194,
+              2574,
+              3428,
+              3715,
+              4089
+            ],
+            "head_lengths": [
+              290,
+              1174,
+              454,
+              276,
+              380,
+              854,
+              287,
+              374
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            },
+            "klen_sum": 4089,
+            "layer_index": 27,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1174,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1046784,
+              "shape": [
+                4089,
+                128
+              ],
+              "storage_bytes": 1046784,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              497,
+              737,
+              1109,
+              1840,
+              2370,
+              3015,
+              3740,
+              4090
+            ],
+            "head_lengths": [
+              497,
+              240,
+              372,
+              731,
+              530,
+              645,
+              725,
+              350
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 28,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 731,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              273,
+              504,
+              1745,
+              1967,
+              2209,
+              3019,
+              3420,
+              4090
+            ],
+            "head_lengths": [
+              273,
+              231,
+              1241,
+              222,
+              242,
+              810,
+              401,
+              670
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 29,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1241,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              672,
+              905,
+              1527,
+              2360,
+              2598,
+              2857,
+              3442,
+              4090
+            ],
+            "head_lengths": [
+              672,
+              233,
+              622,
+              833,
+              238,
+              259,
+              585,
+              648
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 30,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 833,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          },
+          {
+            "cu_klen": [
+              0,
+              346,
+              866,
+              1202,
+              1464,
+              1962,
+              2974,
+              3347,
+              4090
+            ],
+            "head_lengths": [
+              346,
+              520,
+              336,
+              262,
+              498,
+              1012,
+              373,
+              743
+            ],
+            "key": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            },
+            "klen_sum": 4090,
+            "layer_index": 31,
+            "layout": "flattened_variable_head_lengths",
+            "max_seqlen_k": 1012,
+            "stored_head_count": 8,
+            "value": {
+              "device": "cuda:0",
+              "dtype": "torch.bfloat16",
+              "logical_bytes": 1047040,
+              "shape": [
+                4090,
+                128
+              ],
+              "storage_bytes": 1047040,
+              "storage_offset": 0
+            }
+          }
+        ],
+        "logical_bytes": 67007488,
+        "note": "K/V tensor bytes exclude allocator rounding, temporary attention tensors, model weights, head-score tables and adaptive metadata.",
+        "unique_storage_count": 64,
+        "unique_tensor_storage_bytes": 67007488
+      }
+    },
+    "max_new_tokens": 64,
+    "output_limit_reached": false,
+    "prediction": "Using a content-recognition module or algorithm that analyzes the words spoken and/or actions performed during the event, and cross-referencing that information with a database or knowledge base.",
+    "prediction_character_count": 195,
+    "stop_token_id": 128009,
+    "stored_head_count": 8,
+    "termination_reason": "eos",
+    "termination_token_id": 128009
+  },
+  "run_id": "expB_budget_20261129_64mib",
+  "runtime_sha256": "ce765008b87f91f766f808a2f18262a41e7faa62627268d006d15930a8925548",
+  "schema_version": 1,
+  "slurm_job_id": "7410457",
+  "source_id": "690d6407b1ef9f8d373370bbcb02f7ecf198379774101140",
+  "source_manifest_sha256": "6cba73f522fb352472e0271b36d80719620a308839296f440bd1208354ca7e78",
+  "started_at": "2026-11-29T19:45:49.427640+00:00",
+  "status": "ok",
+  "task": "multifieldqa_en"
+}

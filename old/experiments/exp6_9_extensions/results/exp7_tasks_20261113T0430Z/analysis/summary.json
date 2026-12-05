@@ -1,0 +1,837 @@
+{
+ "cells": {
+  "hotpotqa": {
+   "n": 200,
+   "metric": "qa_f1_score",
+   "gpus": [
+    "NVIDIA L40S"
+   ],
+   "values": {
+    "FullKV": {
+     "mean": 49.05864661654134
+    },
+    "snapkv@10": {
+     "mean": 48.47082610372083,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.587820512820513,
+     "score_minus_FullKV_ci95": [
+      -1.830128205128205,
+      0.49551282051282053
+     ]
+    },
+    "snapkv@2.5": {
+     "mean": 48.119291016001526,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.9393556005398112,
+     "score_minus_FullKV_ci95": [
+      -2.4605094466936572,
+      0.27916666666666656
+     ]
+    },
+    "snapkv@1": {
+     "mean": 46.471681504769734,
+     "length_limit": 1,
+     "score_minus_FullKV": -2.5869651117716135,
+     "score_minus_FullKV_ci95": [
+      -4.960995248301749,
+      -0.40365871228874334
+     ]
+    },
+    "pyramidkv@10": {
+     "mean": 48.586843419738145,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.47180319680319677,
+     "score_minus_FullKV_ci95": [
+      -1.592957042957043,
+      0.5168331668331669
+     ]
+    },
+    "pyramidkv@2.5": {
+     "mean": 48.119153653364165,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.9394929631771737,
+     "score_minus_FullKV_ci95": [
+      -2.0837912087912094,
+      0.09100154231733182
+     ]
+    },
+    "pyramidkv@1": {
+     "mean": 45.92096927839962,
+     "length_limit": 1,
+     "score_minus_FullKV": -3.1376773381417347,
+     "score_minus_FullKV_ci95": [
+      -5.523463919980949,
+      -1.0194645267013691
+     ]
+    },
+    "adakv@10": {
+     "mean": 48.81697994987468,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.24166666666666686,
+     "score_minus_FullKV_ci95": [
+      -1.2333333333333336,
+      0.6749999999999998
+     ]
+    },
+    "adakv@2.5": {
+     "mean": 48.7048068890174,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.3538397275239382,
+     "score_minus_FullKV_ci95": [
+      -1.6626678876678878,
+      1.0393724696356272
+     ]
+    },
+    "adakv@1": {
+     "mean": 45.07534209856191,
+     "length_limit": 1,
+     "score_minus_FullKV": -3.9833045179794406,
+     "score_minus_FullKV_ci95": [
+      -6.479459678608288,
+      -1.7531574591559116
+     ]
+    },
+    "headkv@10": {
+     "mean": 48.07809106098579,
+     "length_limit": 0,
+     "score_minus_FullKV": -0.9805555555555556,
+     "score_minus_FullKV_ci95": [
+      -1.990476190476191,
+      -0.2325396825396825
+     ]
+    },
+    "headkv@2.5": {
+     "mean": 48.67434341973815,
+     "length_limit": 1,
+     "score_minus_FullKV": -0.38430319680319674,
+     "score_minus_FullKV_ci95": [
+      -1.6629828504828499,
+      0.8331709956709961
+     ]
+    },
+    "headkv@1": {
+     "mean": 47.944016290726815,
+     "length_limit": 2,
+     "score_minus_FullKV": -1.1146303258145367,
+     "score_minus_FullKV_ci95": [
+      -2.7426065162907265,
+      0.440977443609022
+     ]
+    },
+    "streamingllm@10": {
+     "mean": 43.710689310689325,
+     "length_limit": 2,
+     "score_minus_FullKV": -5.347957305852043,
+     "score_minus_FullKV_ci95": [
+      -8.514204654994128,
+      -2.482467532467532
+     ],
+     "score_minus_snapkv": -4.760136793031529,
+     "score_minus_snapkv_ci95": [
+      -7.81852226720648,
+      -2.0300865800865804
+     ]
+    },
+    "streamingllm@2.5": {
+     "mean": 42.506944444444464,
+     "length_limit": 2,
+     "score_minus_FullKV": -6.551702172096908,
+     "score_minus_FullKV_ci95": [
+      -10.01607142857143,
+      -3.2737259816207187
+     ],
+     "score_minus_snapkv": -5.612346571557098,
+     "score_minus_snapkv_ci95": [
+      -9.131119465329995,
+      -2.2784943127048383
+     ]
+    },
+    "streamingllm@1": {
+     "mean": 40.31399331662491,
+     "length_limit": 2,
+     "score_minus_FullKV": -8.744653299916457,
+     "score_minus_FullKV_ci95": [
+      -12.644026733500416,
+      -5.150793650793653
+     ],
+     "score_minus_snapkv": -6.157688188144845,
+     "score_minus_snapkv_ci95": [
+      -9.605455655455653,
+      -2.867085692085692
+     ]
+    },
+    "h2o@10": {
+     "mean": 45.08343653250775,
+     "length_limit": 2,
+     "score_minus_FullKV": -3.975210084033614,
+     "score_minus_FullKV_ci95": [
+      -6.531652661064424,
+      -1.6840336134453784
+     ],
+     "score_minus_snapkv": -3.3873895712131,
+     "score_minus_snapkv_ci95": [
+      -5.83641456582633,
+      -1.2002100840336134
+     ]
+    },
+    "h2o@2.5": {
+     "mean": 45.2660673333661,
+     "length_limit": 1,
+     "score_minus_FullKV": -3.7925792831752587,
+     "score_minus_FullKV_ci95": [
+      -6.485185799465984,
+      -1.4192077415761628
+     ],
+     "score_minus_snapkv": -2.853223682635447,
+     "score_minus_snapkv_ci95": [
+      -5.620522995522996,
+      -0.25979853479853504
+     ]
+    },
+    "h2o@1": {
+     "mean": 43.110050034506564,
+     "length_limit": 3,
+     "score_minus_FullKV": -5.948596582034798,
+     "score_minus_FullKV_ci95": [
+      -9.105854309687262,
+      -3.0435672514619894
+     ],
+     "score_minus_snapkv": -3.3616314702631844,
+     "score_minus_snapkv_ci95": [
+      -6.287414638501593,
+      -0.6226880607315392
+     ]
+    }
+   }
+  },
+  "gov_report": {
+   "n": 100,
+   "metric": "rouge_score",
+   "gpus": [
+    "NVIDIA A40",
+    "NVIDIA L40S"
+   ],
+   "values": {
+    "FullKV": {
+     "mean": 30.940411340078846
+    },
+    "snapkv@10": {
+     "mean": 24.603776161185056,
+     "length_limit": 0,
+     "score_minus_FullKV": -6.336635178893777,
+     "score_minus_FullKV_ci95": [
+      -7.338358835287551,
+      -5.352375241746227
+     ]
+    },
+    "snapkv@2.5": {
+     "mean": 20.89288550601267,
+     "length_limit": 1,
+     "score_minus_FullKV": -10.047525834066159,
+     "score_minus_FullKV_ci95": [
+      -11.243437835998442,
+      -8.840954961572642
+     ]
+    },
+    "snapkv@1": {
+     "mean": 17.954075120180708,
+     "length_limit": 0,
+     "score_minus_FullKV": -12.98633621989813,
+     "score_minus_FullKV_ci95": [
+      -14.321490840312517,
+      -11.697808629943076
+     ]
+    },
+    "pyramidkv@10": {
+     "mean": 24.120358634831465,
+     "length_limit": 0,
+     "score_minus_FullKV": -6.820052705247361,
+     "score_minus_FullKV_ci95": [
+      -7.9000568519774514,
+      -5.765131985964512
+     ]
+    },
+    "pyramidkv@2.5": {
+     "mean": 20.792295331044357,
+     "length_limit": 0,
+     "score_minus_FullKV": -10.14811600903448,
+     "score_minus_FullKV_ci95": [
+      -11.467046165363385,
+      -8.880349150661704
+     ]
+    },
+    "pyramidkv@1": {
+     "mean": 17.980960046680533,
+     "length_limit": 2,
+     "score_minus_FullKV": -12.959451293398304,
+     "score_minus_FullKV_ci95": [
+      -14.536984030292476,
+      -11.44874590729109
+     ]
+    },
+    "adakv@10": {
+     "mean": 24.65210960920983,
+     "length_limit": 0,
+     "score_minus_FullKV": -6.288301730869007,
+     "score_minus_FullKV_ci95": [
+      -7.286736030190546,
+      -5.293981898775701
+     ]
+    },
+    "adakv@2.5": {
+     "mean": 21.111176222095597,
+     "length_limit": 1,
+     "score_minus_FullKV": -9.829235117983245,
+     "score_minus_FullKV_ci95": [
+      -11.110208101019023,
+      -8.586012073581706
+     ]
+    },
+    "adakv@1": {
+     "mean": 19.30577861009202,
+     "length_limit": 0,
+     "score_minus_FullKV": -11.634632729986809,
+     "score_minus_FullKV_ci95": [
+      -13.108862843972025,
+      -10.195041706989548
+     ]
+    },
+    "headkv@10": {
+     "mean": 26.07705130160268,
+     "length_limit": 0,
+     "score_minus_FullKV": -4.863360038476163,
+     "score_minus_FullKV_ci95": [
+      -5.745959196773633,
+      -3.95990089375622
+     ]
+    },
+    "headkv@2.5": {
+     "mean": 21.96306800709306,
+     "length_limit": 1,
+     "score_minus_FullKV": -8.977343332985777,
+     "score_minus_FullKV_ci95": [
+      -10.15522024996529,
+      -7.809503936526772
+     ]
+    },
+    "headkv@1": {
+     "mean": 19.88350243764218,
+     "length_limit": 0,
+     "score_minus_FullKV": -11.05690890243666,
+     "score_minus_FullKV_ci95": [
+      -12.297928168456819,
+      -9.80225524241008
+     ]
+    },
+    "streamingllm@10": {
+     "mean": 22.71718689404614,
+     "length_limit": 0,
+     "score_minus_FullKV": -8.223224446032688,
+     "score_minus_FullKV_ci95": [
+      -9.449193619665884,
+      -6.983583535672908
+     ],
+     "score_minus_snapkv": -1.8865892671389144,
+     "score_minus_snapkv_ci95": [
+      -2.82995742402322,
+      -0.9351730828595533
+     ]
+    },
+    "streamingllm@2.5": {
+     "mean": 17.82786527828989,
+     "length_limit": 1,
+     "score_minus_FullKV": -13.11254606178894,
+     "score_minus_FullKV_ci95": [
+      -14.578517295513793,
+      -11.666116100551811
+     ],
+     "score_minus_snapkv": -3.0650202277227754,
+     "score_minus_snapkv_ci95": [
+      -3.900642328757664,
+      -2.2450865891062137
+     ]
+    },
+    "streamingllm@1": {
+     "mean": 15.804905296167528,
+     "length_limit": 0,
+     "score_minus_FullKV": -15.135506043911317,
+     "score_minus_FullKV_ci95": [
+      -16.552819693861483,
+      -13.714207262428793
+     ],
+     "score_minus_snapkv": -2.1491698240131853,
+     "score_minus_snapkv_ci95": [
+      -2.982064612439181,
+      -1.3211459523299354
+     ]
+    },
+    "h2o@10": {
+     "mean": 27.363320214996925,
+     "length_limit": 1,
+     "score_minus_FullKV": -3.5770911250819104,
+     "score_minus_FullKV_ci95": [
+      -4.423083898102678,
+      -2.7270582635282152
+     ],
+     "score_minus_snapkv": 2.759544053811869,
+     "score_minus_snapkv_ci95": [
+      1.8392430041754824,
+      3.6841563452712136
+     ]
+    },
+    "h2o@2.5": {
+     "mean": 23.52697417605681,
+     "length_limit": 1,
+     "score_minus_FullKV": -7.413437164022017,
+     "score_minus_FullKV_ci95": [
+      -8.40675104255424,
+      -6.4235364145586065
+     ],
+     "score_minus_snapkv": 2.6340886700441395,
+     "score_minus_snapkv_ci95": [
+      1.7747809159312748,
+      3.5005923332241577
+     ]
+    },
+    "h2o@1": {
+     "mean": 21.905573372377702,
+     "length_limit": 0,
+     "score_minus_FullKV": -9.034837967701122,
+     "score_minus_FullKV_ci95": [
+      -10.21784712747704,
+      -7.881183876684698
+     ],
+     "score_minus_snapkv": 3.951498252197005,
+     "score_minus_snapkv_ci95": [
+      3.1317974714798225,
+      4.777552545355557
+     ]
+    }
+   }
+  },
+  "passage_retrieval_en": {
+   "n": 200,
+   "metric": "retrieval_score",
+   "gpus": [
+    "NVIDIA L40S"
+   ],
+   "values": {
+    "FullKV": {
+     "mean": 73.5
+    },
+    "snapkv@10": {
+     "mean": 73.5,
+     "length_limit": 30,
+     "score_minus_FullKV": 0.0,
+     "score_minus_FullKV_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "snapkv@2.5": {
+     "mean": 72.5,
+     "length_limit": 30,
+     "score_minus_FullKV": -1.0,
+     "score_minus_FullKV_ci95": [
+      -2.5,
+      0.0
+     ]
+    },
+    "snapkv@1": {
+     "mean": 72.0,
+     "length_limit": 29,
+     "score_minus_FullKV": -1.5,
+     "score_minus_FullKV_ci95": [
+      -4.0,
+      0.5
+     ]
+    },
+    "pyramidkv@10": {
+     "mean": 73.5,
+     "length_limit": 29,
+     "score_minus_FullKV": 0.0,
+     "score_minus_FullKV_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "pyramidkv@2.5": {
+     "mean": 72.5,
+     "length_limit": 29,
+     "score_minus_FullKV": -1.0,
+     "score_minus_FullKV_ci95": [
+      -2.5,
+      0.0
+     ]
+    },
+    "pyramidkv@1": {
+     "mean": 72.5,
+     "length_limit": 22,
+     "score_minus_FullKV": -1.0,
+     "score_minus_FullKV_ci95": [
+      -3.0,
+      1.0
+     ]
+    },
+    "adakv@10": {
+     "mean": 73.5,
+     "length_limit": 29,
+     "score_minus_FullKV": 0.0,
+     "score_minus_FullKV_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "adakv@2.5": {
+     "mean": 73.0,
+     "length_limit": 30,
+     "score_minus_FullKV": -0.5,
+     "score_minus_FullKV_ci95": [
+      -1.5,
+      0.0
+     ]
+    },
+    "adakv@1": {
+     "mean": 72.0,
+     "length_limit": 30,
+     "score_minus_FullKV": -1.5,
+     "score_minus_FullKV_ci95": [
+      -4.0,
+      0.5
+     ]
+    },
+    "headkv@10": {
+     "mean": 74.0,
+     "length_limit": 31,
+     "score_minus_FullKV": 0.5,
+     "score_minus_FullKV_ci95": [
+      0.0,
+      1.5
+     ]
+    },
+    "headkv@2.5": {
+     "mean": 73.0,
+     "length_limit": 32,
+     "score_minus_FullKV": -0.5,
+     "score_minus_FullKV_ci95": [
+      -2.5,
+      1.0
+     ]
+    },
+    "headkv@1": {
+     "mean": 73.0,
+     "length_limit": 30,
+     "score_minus_FullKV": -0.5,
+     "score_minus_FullKV_ci95": [
+      -2.5,
+      1.0
+     ]
+    },
+    "streamingllm@10": {
+     "mean": 72.0,
+     "length_limit": 32,
+     "score_minus_FullKV": -1.5,
+     "score_minus_FullKV_ci95": [
+      -3.5,
+      0.0
+     ],
+     "score_minus_snapkv": -1.5,
+     "score_minus_snapkv_ci95": [
+      -3.5,
+      0.0
+     ]
+    },
+    "streamingllm@2.5": {
+     "mean": 73.0,
+     "length_limit": 32,
+     "score_minus_FullKV": -0.5,
+     "score_minus_FullKV_ci95": [
+      -1.5,
+      0.0
+     ],
+     "score_minus_snapkv": 0.5,
+     "score_minus_snapkv_ci95": [
+      -1.0,
+      2.5
+     ]
+    },
+    "streamingllm@1": {
+     "mean": 72.0,
+     "length_limit": 29,
+     "score_minus_FullKV": -1.5,
+     "score_minus_FullKV_ci95": [
+      -3.5,
+      0.0
+     ],
+     "score_minus_snapkv": 0.0,
+     "score_minus_snapkv_ci95": [
+      -2.5,
+      2.5
+     ]
+    },
+    "h2o@10": {
+     "mean": 69.0,
+     "length_limit": 29,
+     "score_minus_FullKV": -4.5,
+     "score_minus_FullKV_ci95": [
+      -8.0,
+      -1.5
+     ],
+     "score_minus_snapkv": -4.5,
+     "score_minus_snapkv_ci95": [
+      -8.0,
+      -1.5
+     ]
+    },
+    "h2o@2.5": {
+     "mean": 60.0,
+     "length_limit": 21,
+     "score_minus_FullKV": -13.5,
+     "score_minus_FullKV_ci95": [
+      -18.5,
+      -8.75
+     ],
+     "score_minus_snapkv": -12.5,
+     "score_minus_snapkv_ci95": [
+      -17.5,
+      -7.75
+     ]
+    },
+    "h2o@1": {
+     "mean": 67.5,
+     "length_limit": 18,
+     "score_minus_FullKV": -6.0,
+     "score_minus_FullKV_ci95": [
+      -9.5,
+      -3.0
+     ],
+     "score_minus_snapkv": -4.5,
+     "score_minus_snapkv_ci95": [
+      -8.0,
+      -1.0
+     ]
+    }
+   }
+  },
+  "lcc": {
+   "n": 200,
+   "metric": "code_sim_score",
+   "gpus": [
+    "NVIDIA L40S"
+   ],
+   "values": {
+    "FullKV": {
+     "mean": 60.58
+    },
+    "snapkv@10": {
+     "mean": 60.86,
+     "length_limit": 198,
+     "score_minus_FullKV": 0.28,
+     "score_minus_FullKV_ci95": [
+      -2.41,
+      3.055
+     ]
+    },
+    "snapkv@2.5": {
+     "mean": 56.68,
+     "length_limit": 199,
+     "score_minus_FullKV": -3.9,
+     "score_minus_FullKV_ci95": [
+      -7.61,
+      -0.16999999999999993
+     ]
+    },
+    "snapkv@1": {
+     "mean": 49.655,
+     "length_limit": 199,
+     "score_minus_FullKV": -10.925,
+     "score_minus_FullKV_ci95": [
+      -15.045,
+      -6.9
+     ]
+    },
+    "pyramidkv@10": {
+     "mean": 57.545,
+     "length_limit": 198,
+     "score_minus_FullKV": -3.035,
+     "score_minus_FullKV_ci95": [
+      -6.17,
+      -0.059999999999999824
+     ]
+    },
+    "pyramidkv@2.5": {
+     "mean": 54.89,
+     "length_limit": 199,
+     "score_minus_FullKV": -5.69,
+     "score_minus_FullKV_ci95": [
+      -9.425,
+      -2.11
+     ]
+    },
+    "pyramidkv@1": {
+     "mean": 47.675,
+     "length_limit": 200,
+     "score_minus_FullKV": -12.905,
+     "score_minus_FullKV_ci95": [
+      -17.265,
+      -8.605
+     ]
+    },
+    "adakv@10": {
+     "mean": 61.98,
+     "length_limit": 198,
+     "score_minus_FullKV": 1.4,
+     "score_minus_FullKV_ci95": [
+      -1.51,
+      4.175
+     ]
+    },
+    "adakv@2.5": {
+     "mean": 55.405,
+     "length_limit": 199,
+     "score_minus_FullKV": -5.175,
+     "score_minus_FullKV_ci95": [
+      -8.775,
+      -1.63
+     ]
+    },
+    "adakv@1": {
+     "mean": 50.23,
+     "length_limit": 200,
+     "score_minus_FullKV": -10.35,
+     "score_minus_FullKV_ci95": [
+      -14.14,
+      -6.66
+     ]
+    },
+    "headkv@10": {
+     "mean": 63.65,
+     "length_limit": 199,
+     "score_minus_FullKV": 3.07,
+     "score_minus_FullKV_ci95": [
+      0.31,
+      5.88
+     ]
+    },
+    "headkv@2.5": {
+     "mean": 57.725,
+     "length_limit": 197,
+     "score_minus_FullKV": -2.855,
+     "score_minus_FullKV_ci95": [
+      -6.18,
+      0.5000000000000001
+     ]
+    },
+    "headkv@1": {
+     "mean": 49.815,
+     "length_limit": 199,
+     "score_minus_FullKV": -10.765,
+     "score_minus_FullKV_ci95": [
+      -14.655,
+      -6.895
+     ]
+    },
+    "streamingllm@10": {
+     "mean": 59.5,
+     "length_limit": 200,
+     "score_minus_FullKV": -1.0799999999999996,
+     "score_minus_FullKV_ci95": [
+      -4.155,
+      1.965
+     ],
+     "score_minus_snapkv": -1.36,
+     "score_minus_snapkv_ci95": [
+      -3.635,
+      1.015
+     ]
+    },
+    "streamingllm@2.5": {
+     "mean": 53.12,
+     "length_limit": 197,
+     "score_minus_FullKV": -7.46,
+     "score_minus_FullKV_ci95": [
+      -11.03,
+      -3.83
+     ],
+     "score_minus_snapkv": -3.56,
+     "score_minus_snapkv_ci95": [
+      -6.63,
+      -0.46
+     ]
+    },
+    "streamingllm@1": {
+     "mean": 46.81,
+     "length_limit": 199,
+     "score_minus_FullKV": -13.77,
+     "score_minus_FullKV_ci95": [
+      -18.115,
+      -9.52
+     ],
+     "score_minus_snapkv": -2.845,
+     "score_minus_snapkv_ci95": [
+      -5.325,
+      -0.32499999999999973
+     ]
+    },
+    "h2o@10": {
+     "mean": 53.705,
+     "length_limit": 198,
+     "score_minus_FullKV": -6.875,
+     "score_minus_FullKV_ci95": [
+      -10.85,
+      -3.0
+     ],
+     "score_minus_snapkv": -7.155,
+     "score_minus_snapkv_ci95": [
+      -10.52,
+      -3.79
+     ]
+    },
+    "h2o@2.5": {
+     "mean": 45.97,
+     "length_limit": 200,
+     "score_minus_FullKV": -14.61,
+     "score_minus_FullKV_ci95": [
+      -18.88,
+      -10.4
+     ],
+     "score_minus_snapkv": -10.71,
+     "score_minus_snapkv_ci95": [
+      -14.135,
+      -7.225
+     ]
+    },
+    "h2o@1": {
+     "mean": 41.665,
+     "length_limit": 196,
+     "score_minus_FullKV": -18.915,
+     "score_minus_FullKV_ci95": [
+      -23.22,
+      -14.725
+     ],
+     "score_minus_snapkv": -7.99,
+     "score_minus_snapkv_ci95": [
+      -10.89,
+      -5.155
+     ]
+    }
+   }
+  }
+ },
+ "errors": [],
+ "gpus": {
+  "gov_report": [
+   "NVIDIA A40",
+   "NVIDIA L40S"
+  ],
+  "hotpotqa": [
+   "NVIDIA L40S"
+  ],
+  "lcc": [
+   "NVIDIA L40S"
+  ],
+  "passage_retrieval_en": [
+   "NVIDIA L40S"
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-11-03T18:05:57.224014+00:00",
+  "experiment_id": "main_16mib_trace_20261103",
+  "job_id": "6788672",
+  "review_mode": "read_only",
+  "decision": "retain_existing_job_no_resubmission",
+  "observations": {
+    "scontrol_state": "PENDING",
+    "scontrol_reason": "BadConstraints",
+    "sacct_state": "PENDING",
+    "sacct_reason": "None",
+    "slurm_timestamp_timezone": "Server-default display; timestamps below were not normalized to UTC.",
+    "submit_time_displayed": "2026-11-03T13:04:22",
+    "eligible_time_displayed": "2026-11-03T13:04:22",
+    "accrue_time_displayed": "2026-11-03T13:04:25",
+    "last_scheduler_evaluation_displayed": "2026-11-03T13:05:04",
+    "priority": 583333,
+    "age_priority_component": 0,
+    "dependency": null,
+    "account": "coc",
+    "qos": "coc-ice",
+    "partitions_requested": [
+      "coc-gpu",
+      "ice-gpu",
+      "ice-bw-gpu"
+    ],
+    "constraint": "A100-80GB&cuda13",
+    "prefer": "A100-80GB&cuda13",
+    "excluded_node": "atl1-2-03-021-36-0",
+    "requested_resources": {
+      "nodes": 1,
+      "cpus": 4,
+      "memory_gib": 64,
+      "a100_gpus": 1,
+      "walltime_hours": 4
+    },
+    "matching_partitions": {
+      "coc-gpu": {
+        "state": "UP",
+        "qos_allowed": true,
+        "max_walltime_hours": 16
+      },
+      "ice-gpu": {
+        "state": "UP",
+        "qos_allowed": true,
+        "max_walltime_hours": 16
+      }
+    },
+    "matching_nodes": {
+      "atl1-1-01-005-13-0": {
+        "state": "MIXED+PLANNED",
+        "required_available_features": [
+          "A100-80GB",
+          "cuda13"
+        ],
+        "required_active_features": [
+          "A100-80GB",
+          "cuda13"
+        ],
+        "partitions": [
+          "coc-gpu",
+          "pace-gpu",
+          "ice-gpu"
+        ],
+        "a100_gpu_total": 2,
+        "a100_gpu_allocated": 2,
+        "cpu_total": 64,
+        "cpu_allocated": 8,
+        "allocated_memory_gib": 48
+      },
+      "atl1-1-01-005-15-0": {
+        "state": "MIXED+PLANNED",
+        "required_available_features": [
+          "A100-80GB",
+          "cuda13"
+        ],
+        "required_active_features": [
+          "A100-80GB",
+          "cuda13"
+        ],
+        "partitions": [
+          "coc-gpu",
+          "pace-gpu",
+          "ice-gpu"
+        ],
+        "a100_gpu_total": 2,
+        "a100_gpu_allocated": 2,
+        "cpu_total": 64,
+        "cpu_allocated": 20,
+        "allocated_memory_gib": 128
+      }
+    },
+    "explicit_reservations_query": "No reservations in the system",
+    "estimated_start_time": null,
+    "estimated_start_displayed": "N/A",
+    "scheduled_node": null,
+    "running_job_details_on_matching_nodes": "No rows visible to this query; GPU usage is confirmed by node AllocTRES, not by individual job details."
+  },
+  "assessment": {
+    "summary": "The job is accepted and eligible, with matching active hardware features and allowed partition/QOS/time limits. All four matching GPUs are allocated. No evidence currently requires cancellation, modification, or duplicate submission.",
+    "displayed_reason_explanation": "The exact scheduler-internal cause of BadConstraints is unproven. A multi-partition request can include partitions without matching hardware; this is a hypothesis, not a confirmed diagnosis.",
+    "precedent": "An earlier job using the same feature constraint and multi-partition request also displayed BadConstraints while pending and subsequently ran successfully on one of these matching nodes. No prior experiment outputs or scientific results are included here.",
+    "limits": [
+      "Eligibility and matching nodes do not guarantee eventual scheduling or an exact queue position.",
+      "No start estimate was available; no waiting-time prediction is supported.",
+      "MIXED+PLANNED is the observed node state. No explicit reservation was listed, but this does not rule out scheduler backfill planning.",
+      "Positive priority and an eligibility timestamp were observed. AGE was zero at this early check, so age growth has not yet been demonstrated for this job.",
+      "This is a point-in-time review. Allocation, priority, and scheduler reasons can change."
+    ]
+  },
+  "evidence_commands": [
+    "scontrol show job 6788672",
+    "sacct -j 6788672 -n -P -o JobID,State,Reason,Elapsed,Eligible,Start,End,NodeList",
+    "sprio -j 6788672 -l",
+    "squeue --start -j 6788672",
+    "sinfo -N -n atl1-1-01-005-13-0,atl1-1-01-005-15-0",
+    "scontrol show node atl1-1-01-005-13-0",
+    "scontrol show node atl1-1-01-005-15-0",
+    "scontrol show partition coc-gpu",
+    "scontrol show partition ice-gpu",
+    "scontrol show reservation"
+  ],
+  "job_mutations": [],
+  "runtime_source_changes": []
+}

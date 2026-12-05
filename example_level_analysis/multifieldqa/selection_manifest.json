@@ -1,0 +1,1454 @@
+{
+ "source_run": "main_16mib_trace_20261103",
+ "candidate_pool": "all 92 eligible MultiFieldQA questions of the run (every question has answers from all five methods)",
+ "why_this_run": "Only completed run with all 92 eligible MultiFieldQA questions, all five methods, the 16 MiB budget and retained-position traces. Experiment A (same settings) has only 10 MultiFieldQA inputs, too few for the required patterns.",
+ "procedure": [
+  "1. Fix the correctness rule before selection (examples_config.json: correctness_rule).",
+  "2. Screen all 92 questions: read every question, reference and the five answers (candidates table from build_candidates.py).",
+  "3. Exclude questions where all five answers are identical from the medium and hard pools; they cannot show a method difference.",
+  "4. Prefer questions where FullKV is correct; exclude questions whose FullKV answer is wrong or only partial.",
+  "5. Manually label the four compressed answers of each remaining candidate; count successes; place in easy (4/4), medium (2-3/4) or hard (0-1/4).",
+  "6. Choose three per level for diversity: easy by evidence position (start, middle, end) and length; medium covering 3/4 with different failing methods and one 2/2 split; hard with one 0/4 example (FullKV correct) and two 1/4 examples won by different methods.",
+  "7. Locate evidence and distractor passages by exact string search in the context; record token ranges."
+ ],
+ "screen_counts": {
+  "questions": 92,
+  "all_five_answers_identical": 41,
+  "answers_differ": 51
+ },
+ "selected": [
+  {
+   "label": "E1",
+   "evaluation_order": 29,
+   "id": "420ce59c7a0c084e938dd69dfacf59f61ac3ebbd237780c8",
+   "difficulty": "easy",
+   "compressed_correct": "4/4"
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 54,
+   "id": "45e06726b160cfb851e2179017f90e37f4f4dec62f346e33",
+   "difficulty": "easy",
+   "compressed_correct": "4/4"
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 82,
+   "id": "8fbf0a6531d9250e6bcda0c7ba456441f6d4073bf08de826",
+   "difficulty": "easy",
+   "compressed_correct": "4/4"
+  },
+  {
+   "label": "M1",
+   "evaluation_order": 63,
+   "id": "7a503a81877d3baca86f8d7179209e4899823433ab3326f3",
+   "difficulty": "medium",
+   "compressed_correct": "3/4"
+  },
+  {
+   "label": "M2",
+   "evaluation_order": 56,
+   "id": "60c66572f28b071899547f0aa0b4a271969c3b153e96406b",
+   "difficulty": "medium",
+   "compressed_correct": "3/4"
+  },
+  {
+   "label": "M3",
+   "evaluation_order": 30,
+   "id": "635ad5e3696e0d297f3ea8909d42975a5c1eb49a7f4a8466",
+   "difficulty": "medium",
+   "compressed_correct": "2/4"
+  },
+  {
+   "label": "H1",
+   "evaluation_order": 50,
+   "id": "edbbdb9727c3a51310d24895d08c5a90673cb9d514770878",
+   "difficulty": "hard",
+   "compressed_correct": "0/4"
+  },
+  {
+   "label": "H2",
+   "evaluation_order": 40,
+   "id": "47b9dbb6d85243ffdaf6d95e842986b30d49d95913f21b6a",
+   "difficulty": "hard",
+   "compressed_correct": "1/4"
+  },
+  {
+   "label": "H3",
+   "evaluation_order": 70,
+   "id": "dee63735510f6958f4c5bf318421c9b9fac0bc8b3e341a4a",
+   "difficulty": "hard",
+   "compressed_correct": "1/4"
+  }
+ ],
+ "reasons": {
+  "E1": "4/4; evidence at the very start of a 3,071-token context (1%); single numeric fact.",
+  "E2": "4/4; evidence in the middle-late part (62%) of a 5,289-token manual; a similar warning sentence nearby is a mild distractor.",
+  "E3": "4/4; evidence near the end (91%) of a 7,489-token text, the longest easy candidate; single opinion sentence.",
+  "M1": "3/4; only PyramidKV fails (linear instead of square-root relation).",
+  "M2": "3/4; only SnapKV fails (one of three subset names lost).",
+  "M3": "2/4; SnapKV and Ada-SnapKV fail, PyramidKV and HeadKV succeed (5-item list).",
+  "H1": "0/4 with FullKV correct (mandatory example); all four compressed answers are titles that do not occur in the context.",
+  "H2": "1/4; only HeadKV succeeds ('latent space' vs 'complex plane').",
+  "H3": "1/4; only SnapKV succeeds (name in a dense list of similar register entries). See the documented ambiguity."
+ },
+ "patterns_not_found": "In our screening of the 92 questions we did not find a clean 1/4 example in which only PyramidKV or only Ada-SnapKV succeeds while FullKV is correct; the two 1/4 examples are won by HeadKV (H2) and SnapKV (H3). Questions with all five answers identical were not labelled individually.",
+ "manual_adjudications_of_unselected_candidates": [
+  {
+   "evaluation_order": 86,
+   "pattern": "0/4, FullKV correct",
+   "decision": "alternate to H1",
+   "reason": "Valid zero-success example (baseline references the firewall mid point; all compressed answers name the wrong object). Not selected because #50 has the same pattern plus an existing causal test (Experiment 4 evidence swap) for all four methods."
+  },
+  {
+   "evaluation_order": 1,
+   "pattern": "0/4, FullKV correct",
+   "decision": "not selected",
+   "reason": "Long LaTeX formula; correctness depends on symbol-level equivalence. H1 is easier to read and has the same causal test."
+  },
+  {
+   "evaluation_order": 78,
+   "pattern": "0/4, FullKV correct",
+   "decision": "not selected",
+   "reason": "Valid (compressed answers invent dataset years); FullKV adds 'UDD', which is outside the reference list, so FullKV is not clean."
+  },
+  {
+   "evaluation_order": 65,
+   "pattern": "0/4, FullKV correct",
+   "decision": "not selected",
+   "reason": "Compressed answers are half right ('increases' without 'then declines'); partial vs incorrect would be the deciding judgement."
+  },
+  {
+   "evaluation_order": 87,
+   "pattern": "1/4 (HeadKV)",
+   "decision": "not selected",
+   "reason": "FullKV names only the first of the two reference items, so FullKV is partial; compressed answers add invented subtitles."
+  },
+  {
+   "evaluation_order": 73,
+   "pattern": "3/4 or 4/4",
+   "decision": "not selected",
+   "reason": "PyramidKV's paraphrase ('computation time ... complexity of the problem') is borderline; label would be a judgement call."
+  },
+  {
+   "evaluation_order": 76,
+   "pattern": "3/4 or 4/4",
+   "decision": "not selected",
+   "reason": "Ada-SnapKV's answer is a degenerate repetition that still contains the reference words; borderline."
+  },
+  {
+   "evaluation_order": 83,
+   "pattern": "unclear",
+   "decision": "not selected",
+   "reason": "'The bowing of the fuselage sides' (SnapKV, Ada, HeadKV) is partially correct; borderline."
+  },
+  {
+   "evaluation_order": 64,
+   "pattern": "unclear",
+   "decision": "not selected",
+   "reason": "Compressed answers add a third factor not in the reference ('variability' / 'distance between environments'); borderline."
+  },
+  {
+   "evaluation_order": 11,
+   "pattern": "FullKV partial",
+   "decision": "excluded",
+   "reason": "FullKV omits the family's move, so FullKV is not a correct control."
+  },
+  {
+   "evaluation_order": 27,
+   "pattern": "FullKV wrong",
+   "decision": "excluded",
+   "reason": "FullKV answers 1860; all compressed methods answer the correct 1867."
+  }
+ ],
+ "all_questions_screen": [
+  {
+   "evaluation_order": 1,
+   "id": "22034e095a602824678c4028e6f605919ce520270dc06089",
+   "input_tokens": 1345,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 80.0,
+    "snapkv": 36.4,
+    "pyramidkv": 18.2,
+    "adakv": 36.4,
+    "headkv": 15.4
+   }
+  },
+  {
+   "evaluation_order": 2,
+   "id": "322b4b2b074049aac101086797d655a21671ef5a9f366353",
+   "input_tokens": 1355,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 3,
+   "id": "d5422b0fdbed42c0f1d2213edb6c7637802452e4ca7287eb",
+   "input_tokens": 1502,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 73.7,
+    "snapkv": 66.7,
+    "pyramidkv": 66.7,
+    "adakv": 66.7,
+    "headkv": 66.7
+   }
+  },
+  {
+   "evaluation_order": 4,
+   "id": "c29e95ab6195406aceecf3874186150cb1b8b26db5bcd0e4",
+   "input_tokens": 1539,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 75.0,
+    "snapkv": 75.0,
+    "pyramidkv": 75.0,
+    "adakv": 75.0,
+    "headkv": 75.0
+   }
+  },
+  {
+   "evaluation_order": 5,
+   "id": "8e79ff617e6cfd373020194ce4cb84531a6aec6ab7e6cfc2",
+   "input_tokens": 1542,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 2,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 50.0,
+    "headkv": 50.0
+   }
+  },
+  {
+   "evaluation_order": 6,
+   "id": "c4f2dfb06f56a185067d2f147c4d846aa0b895f1968eda12",
+   "input_tokens": 1543,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 7,
+   "id": "3074f07df75f95b421d8871cb9f6448e130ad7d948b137b8",
+   "input_tokens": 1844,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 37.5,
+    "snapkv": 37.5,
+    "pyramidkv": 37.5,
+    "adakv": 37.5,
+    "headkv": 37.5
+   }
+  },
+  {
+   "evaluation_order": 8,
+   "id": "ed61bdde19a3446389e989c06ab4209f464f9484d42dbd1c",
+   "input_tokens": 1908,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 2,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 20.0,
+    "adakv": 0.0,
+    "headkv": 20.0
+   }
+  },
+  {
+   "evaluation_order": 9,
+   "id": "69e69439e349a539ca4cff96ae35aa8499ca61886801d488",
+   "input_tokens": 1987,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 10,
+   "id": "25ebcea4435f88495b4175446d1d7d6dacb1034a8f861ca5",
+   "input_tokens": 2110,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 22.2,
+    "snapkv": 22.2,
+    "pyramidkv": 22.2,
+    "adakv": 22.2,
+    "headkv": 22.2
+   }
+  },
+  {
+   "evaluation_order": 11,
+   "id": "0ecdb8439f1360140995c6f5f6cc99c38cebb9216d1395e4",
+   "input_tokens": 2118,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 28.6,
+    "snapkv": 46.2,
+    "pyramidkv": 46.2,
+    "adakv": 66.7,
+    "headkv": 28.6
+   }
+  },
+  {
+   "evaluation_order": 12,
+   "id": "f01044ae4abc16064872421a7dc9b21c98dc2bb4f4b5351a",
+   "input_tokens": 2216,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 25.0,
+    "snapkv": 25.0,
+    "pyramidkv": 25.0,
+    "adakv": 25.0,
+    "headkv": 25.0
+   }
+  },
+  {
+   "evaluation_order": 13,
+   "id": "fc1544761460f97af3a338bbf3e3c648c00ec27b8b297069",
+   "input_tokens": 2216,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 14,
+   "id": "934162f30867844eb8d74c9d62c1e2aba3fca790b5b1d53e",
+   "input_tokens": 2219,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 50.0,
+    "snapkv": 28.6,
+    "pyramidkv": 28.6,
+    "adakv": 28.6,
+    "headkv": 28.6
+   }
+  },
+  {
+   "evaluation_order": 15,
+   "id": "f20114170ce5bb518f17950edb4ef828d980bba0bba01077",
+   "input_tokens": 2222,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 18.2,
+    "snapkv": 18.2,
+    "pyramidkv": 18.2,
+    "adakv": 18.2,
+    "headkv": 18.2
+   }
+  },
+  {
+   "evaluation_order": 16,
+   "id": "235a5c99cd7fae9e2b410ad99c1b1fafea43799d3f1138a8",
+   "input_tokens": 2746,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 46.2,
+    "snapkv": 46.2,
+    "pyramidkv": 46.2,
+    "adakv": 46.2,
+    "headkv": 46.2
+   }
+  },
+  {
+   "evaluation_order": 17,
+   "id": "622b577978afc1346c315f98a18678c8e6d5ccbf82511f74",
+   "input_tokens": 2752,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 18,
+   "id": "c93a8eb62278ce7c575ba542b2bcd5e610fa15035906463c",
+   "input_tokens": 2758,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 73.7,
+    "snapkv": 73.7,
+    "pyramidkv": 73.7,
+    "adakv": 73.7,
+    "headkv": 73.7
+   }
+  },
+  {
+   "evaluation_order": 19,
+   "id": "470018af720bc15decf8f7a9643250c9a6548c8efeb394cd",
+   "input_tokens": 2811,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 20,
+   "id": "a013f691a7063527fa4e7a4b357081c76656af3cd402a27a",
+   "input_tokens": 2814,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 21,
+   "id": "2d48bbc2bd6052c5e67824752a9296cbbc26351616cd6d7e",
+   "input_tokens": 2815,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 22,
+   "id": "0e2b2bc81542b95fb86a7fe76cf11c52316937c9aac9123e",
+   "input_tokens": 3042,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 44.4,
+    "snapkv": 44.4,
+    "pyramidkv": 44.4,
+    "adakv": 44.4,
+    "headkv": 44.4
+   }
+  },
+  {
+   "evaluation_order": 23,
+   "id": "e02f6a69d7b2a96a3aa6cd84a9189c2d552f6fb089f216e1",
+   "input_tokens": 3047,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 24,
+   "id": "f084724966601afea0017630eeee76cf0b65099356667bc2",
+   "input_tokens": 3051,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 25,
+   "id": "71902c8027dca26b265f12709ec21224b5abe8b9ef5750fd",
+   "input_tokens": 3053,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 20.0,
+    "snapkv": 20.0,
+    "pyramidkv": 20.0,
+    "adakv": 20.0,
+    "headkv": 20.0
+   }
+  },
+  {
+   "evaluation_order": 26,
+   "id": "92bf77fcae3c753b768f1289eeb1e899fc8e75a14509a5f9",
+   "input_tokens": 3060,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 25.0,
+    "snapkv": 25.0,
+    "pyramidkv": 25.0,
+    "adakv": 25.0,
+    "headkv": 25.0
+   }
+  },
+  {
+   "evaluation_order": 27,
+   "id": "4c9131da4fb2a9dbc8dadce39d20bdc302a092b5740c414a",
+   "input_tokens": 3065,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 22.2,
+    "pyramidkv": 22.2,
+    "adakv": 22.2,
+    "headkv": 22.2
+   }
+  },
+  {
+   "evaluation_order": 28,
+   "id": "ce720011515773e6bd7b4b355c52a7215ad2920f18a1ec14",
+   "input_tokens": 3065,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 29,
+   "id": "420ce59c7a0c084e938dd69dfacf59f61ac3ebbd237780c8",
+   "input_tokens": 3071,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 30,
+   "id": "635ad5e3696e0d297f3ea8909d42975a5c1eb49a7f4a8466",
+   "input_tokens": 3181,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 72.7,
+    "pyramidkv": 90.9,
+    "adakv": 61.5,
+    "headkv": 90.9
+   }
+  },
+  {
+   "evaluation_order": 31,
+   "id": "c6d0de0391867185e00e945075301d33fc1c5c05d2a7d082",
+   "input_tokens": 3186,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 32,
+   "id": "fe952dfd723c9b88f1ed4665679b7a13987729fa1c37b0e3",
+   "input_tokens": 3188,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 28.6,
+    "snapkv": 28.6,
+    "pyramidkv": 28.6,
+    "adakv": 28.6,
+    "headkv": 28.6
+   }
+  },
+  {
+   "evaluation_order": 33,
+   "id": "910c9a02ee857c1019702818b6fa2d5c25ed432d08385ba8",
+   "input_tokens": 3694,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 34,
+   "id": "101225d103936ad083c5da47c3dce73ce569b62cbaa093bd",
+   "input_tokens": 3714,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 25.0,
+    "snapkv": 18.2,
+    "pyramidkv": 18.2,
+    "adakv": 18.2,
+    "headkv": 18.2
+   }
+  },
+  {
+   "evaluation_order": 35,
+   "id": "b41aef2d0475f46a78a3168c6c8a614170975f82507cf2e4",
+   "input_tokens": 3795,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 36,
+   "id": "6caa98612cf0e2ddf58e1ba70daaf79a3ac616280fb48188",
+   "input_tokens": 3801,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 37,
+   "id": "74334862b5d8e2a02deb3c24aa90d5339e443fbc412453b8",
+   "input_tokens": 3847,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 50.0,
+    "snapkv": 80.0,
+    "pyramidkv": 80.0,
+    "adakv": 80.0,
+    "headkv": 80.0
+   }
+  },
+  {
+   "evaluation_order": 38,
+   "id": "751053416f74a11311a13e801634fff8fd48649d3921b368",
+   "input_tokens": 3854,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 44.4,
+    "snapkv": 77.8,
+    "pyramidkv": 77.8,
+    "adakv": 77.8,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 39,
+   "id": "46b15f1200c46251053ec3dfa806dbdf515eb34053a5e0d1",
+   "input_tokens": 3867,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 60.0,
+    "snapkv": 60.0,
+    "pyramidkv": 60.0,
+    "adakv": 60.0,
+    "headkv": 60.0
+   }
+  },
+  {
+   "evaluation_order": 40,
+   "id": "47b9dbb6d85243ffdaf6d95e842986b30d49d95913f21b6a",
+   "input_tokens": 3871,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 55.6,
+    "snapkv": 31.6,
+    "pyramidkv": 31.6,
+    "adakv": 26.1,
+    "headkv": 63.2
+   }
+  },
+  {
+   "evaluation_order": 41,
+   "id": "b619fa683cbbeb8db3d575fc2e261940701a530452b14eef",
+   "input_tokens": 4166,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 20.0,
+    "snapkv": 20.0,
+    "pyramidkv": 20.0,
+    "adakv": 20.0,
+    "headkv": 20.0
+   }
+  },
+  {
+   "evaluation_order": 42,
+   "id": "238c4efe738cecd8346abfdc57707996aef30f9b43d1a577",
+   "input_tokens": 4167,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 43,
+   "id": "94ccf4d54b36e7e9d4aa594a7bc426528630a5b8aff296a4",
+   "input_tokens": 4473,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 3,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 80.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 44,
+   "id": "ec016e90ac78727f3c4aa176db472724bda53c07cb8cb696",
+   "input_tokens": 4666,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 45,
+   "id": "67dd297408f3d52f22ede88df0b62644dac86da77f009e71",
+   "input_tokens": 4716,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 46,
+   "id": "462011b6f9beb976aaf7b38082bcf7d70a91c3c74d2c6e95",
+   "input_tokens": 4725,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 66.7,
+    "snapkv": 66.7,
+    "pyramidkv": 66.7,
+    "adakv": 66.7,
+    "headkv": 66.7
+   }
+  },
+  {
+   "evaluation_order": 47,
+   "id": "73debbba53d5848cdc1e726c047bb0b82c5730d747fa710c",
+   "input_tokens": 4726,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 87.5,
+    "snapkv": 87.5,
+    "pyramidkv": 87.5,
+    "adakv": 87.5,
+    "headkv": 87.5
+   }
+  },
+  {
+   "evaluation_order": 48,
+   "id": "c6eba7d0323b89bbdb0fbad233543848add08dcbfcbd875b",
+   "input_tokens": 4750,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 49,
+   "id": "7d9bc0ed11dfc39ab91980d15a95fcd9f5902d25f85ec436",
+   "input_tokens": 4767,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 16.2,
+    "snapkv": 6.1,
+    "pyramidkv": 11.4,
+    "adakv": 22.2,
+    "headkv": 20.7
+   }
+  },
+  {
+   "evaluation_order": 50,
+   "id": "edbbdb9727c3a51310d24895d08c5a90673cb9d514770878",
+   "input_tokens": 4823,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 53.7,
+    "snapkv": 25.0,
+    "pyramidkv": 25.0,
+    "adakv": 25.0,
+    "headkv": 34.5
+   }
+  },
+  {
+   "evaluation_order": 51,
+   "id": "ac42a5a54b029a05be6e6e13d9001a81761d7b40ad1edfe2",
+   "input_tokens": 4982,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 3,
+   "f1": {
+    "FullKV": 22.2,
+    "snapkv": 22.2,
+    "pyramidkv": 22.2,
+    "adakv": 15.4,
+    "headkv": 22.2
+   }
+  },
+  {
+   "evaluation_order": 52,
+   "id": "191c14b84f0c8cdad3297f2bee552fb089178995208d7185",
+   "input_tokens": 5003,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 85.7,
+    "pyramidkv": 100.0,
+    "adakv": 85.7,
+    "headkv": 85.7
+   }
+  },
+  {
+   "evaluation_order": 53,
+   "id": "ee53f01eb9a44de54723ab03918b7361f2eb630a35ce7b81",
+   "input_tokens": 5284,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 54,
+   "id": "45e06726b160cfb851e2179017f90e37f4f4dec62f346e33",
+   "input_tokens": 5289,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 60.0,
+    "snapkv": 60.0,
+    "pyramidkv": 60.0,
+    "adakv": 60.0,
+    "headkv": 60.0
+   }
+  },
+  {
+   "evaluation_order": 55,
+   "id": "4d6cd243b10a8460d2e2239182b797420ccc36335a74d23e",
+   "input_tokens": 5310,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 50.0,
+    "snapkv": 52.2,
+    "pyramidkv": 43.5,
+    "adakv": 30.8,
+    "headkv": 54.5
+   }
+  },
+  {
+   "evaluation_order": 56,
+   "id": "60c66572f28b071899547f0aa0b4a271969c3b153e96406b",
+   "input_tokens": 5466,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 25.0,
+    "snapkv": 25.0,
+    "pyramidkv": 25.0,
+    "adakv": 25.0,
+    "headkv": 40.0
+   }
+  },
+  {
+   "evaluation_order": 57,
+   "id": "daa4eb9d8b28a987b1c2c049200634cdc510636b19a64ccd",
+   "input_tokens": 5673,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 58,
+   "id": "048c12357868d908dfb979ef3c5c6cf7f6d85053acf1cac4",
+   "input_tokens": 5718,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 76.5,
+    "snapkv": 68.8,
+    "pyramidkv": 57.1,
+    "adakv": 57.1,
+    "headkv": 57.1
+   }
+  },
+  {
+   "evaluation_order": 59,
+   "id": "40a85211345155859f3d2f7268da928f516a65ac6f8c6e08",
+   "input_tokens": 5726,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 60,
+   "id": "49d0334d26929f712de2cba070a74752f415313c08166f80",
+   "input_tokens": 5954,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 61,
+   "id": "73b9b4130b4a4931bed5ea7e24331ce61b59271eac6c6c01",
+   "input_tokens": 5954,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 100.0,
+    "pyramidkv": 100.0,
+    "adakv": 100.0,
+    "headkv": 100.0
+   }
+  },
+  {
+   "evaluation_order": 62,
+   "id": "4ad542cf320f1c01a4bce92a59628789784cf9722d7d476c",
+   "input_tokens": 6212,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 45.5,
+    "snapkv": 45.5,
+    "pyramidkv": 50.0,
+    "adakv": 45.5,
+    "headkv": 45.5
+   }
+  },
+  {
+   "evaluation_order": 63,
+   "id": "7a503a81877d3baca86f8d7179209e4899823433ab3326f3",
+   "input_tokens": 6298,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 41.4,
+    "snapkv": 70.6,
+    "pyramidkv": 44.4,
+    "adakv": 70.6,
+    "headkv": 70.6
+   }
+  },
+  {
+   "evaluation_order": 64,
+   "id": "79ffdceb9859803e365c3de5d24c187ed06b15f04d04ae6a",
+   "input_tokens": 6373,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 100.0,
+    "snapkv": 44.4,
+    "pyramidkv": 44.4,
+    "adakv": 44.4,
+    "headkv": 42.1
+   }
+  },
+  {
+   "evaluation_order": 65,
+   "id": "7ae0ad8d4ded2dee79251ff4f951ecfcabad31d8b4f896ae",
+   "input_tokens": 6378,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 34.5,
+    "snapkv": 66.7,
+    "pyramidkv": 66.7,
+    "adakv": 66.7,
+    "headkv": 58.8
+   }
+  },
+  {
+   "evaluation_order": 66,
+   "id": "394cb48c037481d97cdf1dbd7adef475061b9e77235842e2",
+   "input_tokens": 6446,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 12.1,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 67,
+   "id": "1f3b1e37c3d2ead7ab4fe7dd9d5cddd55b2c76d28e6bfc86",
+   "input_tokens": 6448,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 45.5,
+    "snapkv": 58.8,
+    "pyramidkv": 58.8,
+    "adakv": 58.8,
+    "headkv": 53.3
+   }
+  },
+  {
+   "evaluation_order": 68,
+   "id": "5a18017502d827b72fc74d91f13f6f14193b4964c3420e47",
+   "input_tokens": 6541,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 55.6,
+    "snapkv": 53.3,
+    "pyramidkv": 53.3,
+    "adakv": 42.9,
+    "headkv": 40.0
+   }
+  },
+  {
+   "evaluation_order": 69,
+   "id": "d70ca68d05af951cd8ff2052095597d1b4dca557bfb0b40b",
+   "input_tokens": 6609,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 56.0,
+    "snapkv": 56.0,
+    "pyramidkv": 56.0,
+    "adakv": 56.0,
+    "headkv": 56.0
+   }
+  },
+  {
+   "evaluation_order": 70,
+   "id": "dee63735510f6958f4c5bf318421c9b9fac0bc8b3e341a4a",
+   "input_tokens": 6618,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 1,
+   "f1": {
+    "FullKV": 80.0,
+    "snapkv": 80.0,
+    "pyramidkv": 40.0,
+    "adakv": 40.0,
+    "headkv": 80.0
+   }
+  },
+  {
+   "evaluation_order": 71,
+   "id": "0e9a32e0989483442381f0195e620fea8c5538e42f130bdb",
+   "input_tokens": 6894,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 66.7,
+    "snapkv": 40.0,
+    "pyramidkv": 40.0,
+    "adakv": 40.0,
+    "headkv": 40.0
+   }
+  },
+  {
+   "evaluation_order": 72,
+   "id": "5914446861ce8a3d0d9204dfc9d41edd747de735c3c3fc36",
+   "input_tokens": 6968,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 2,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 100.0,
+    "pyramidkv": 0.0,
+    "adakv": 100.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 73,
+   "id": "aeb34faf1b5507b32d6d5b49474ea5c71d4ec2aa84a82d93",
+   "input_tokens": 6971,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 3,
+   "f1": {
+    "FullKV": 96.0,
+    "snapkv": 96.0,
+    "pyramidkv": 50.0,
+    "adakv": 96.0,
+    "headkv": 96.0
+   }
+  },
+  {
+   "evaluation_order": 74,
+   "id": "f1b59c798ab323ea8409ba09709de506bd83699885ce61a5",
+   "input_tokens": 6972,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 8.0,
+    "snapkv": 11.8,
+    "pyramidkv": 10.3,
+    "adakv": 11.1,
+    "headkv": 10.5
+   }
+  },
+  {
+   "evaluation_order": 75,
+   "id": "37dfd65b9a8316b9569875b8bcfc5a8bd65e044a88b2e894",
+   "input_tokens": 7001,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 11.1,
+    "snapkv": 14.3,
+    "pyramidkv": 30.8,
+    "adakv": 6.7,
+    "headkv": 7.1
+   }
+  },
+  {
+   "evaluation_order": 76,
+   "id": "690d6407b1ef9f8d373370bbcb02f7ecf198379774101140",
+   "input_tokens": 7007,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 21.1,
+    "snapkv": 24.0,
+    "pyramidkv": 13.3,
+    "adakv": 20.5,
+    "headkv": 40.0
+   }
+  },
+  {
+   "evaluation_order": 77,
+   "id": "dffb383ee06d8413ac40e2c1ec7bde5548ef07fc8f35ad2f",
+   "input_tokens": 7045,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 78,
+   "id": "b321c147c0e0a8a35ee8738ad89326ecad1509bf591b4233",
+   "input_tokens": 7053,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 92.3,
+    "snapkv": 40.0,
+    "pyramidkv": 33.3,
+    "adakv": 50.0,
+    "headkv": 31.6
+   }
+  },
+  {
+   "evaluation_order": 79,
+   "id": "6b35731428ea6d9b480338b90572d21690c2fbb89ebba249",
+   "input_tokens": 7273,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 24.0,
+    "snapkv": 38.5,
+    "pyramidkv": 31.1,
+    "adakv": 38.5,
+    "headkv": 32.0
+   }
+  },
+  {
+   "evaluation_order": 80,
+   "id": "e568cc6d77a0a433937ab4bcf62e49b36a5cf7b3faa0d3ab",
+   "input_tokens": 7403,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 75.0,
+    "snapkv": 88.9,
+    "pyramidkv": 88.9,
+    "adakv": 88.9,
+    "headkv": 88.9
+   }
+  },
+  {
+   "evaluation_order": 81,
+   "id": "13b04172d2261a0c9545a0e3670c1c43105ccab41ce1a726",
+   "input_tokens": 7410,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 3,
+   "f1": {
+    "FullKV": 22.2,
+    "snapkv": 22.2,
+    "pyramidkv": 22.2,
+    "adakv": 22.2,
+    "headkv": 22.2
+   }
+  },
+  {
+   "evaluation_order": 82,
+   "id": "8fbf0a6531d9250e6bcda0c7ba456441f6d4073bf08de826",
+   "input_tokens": 7489,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 50.0,
+    "snapkv": 50.0,
+    "pyramidkv": 50.0,
+    "adakv": 50.0,
+    "headkv": 50.0
+   }
+  },
+  {
+   "evaluation_order": 83,
+   "id": "9ac60cf60d4bae1dc93b09f374b74b3dec8b1b333397d7cd",
+   "input_tokens": 7572,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 48.3,
+    "snapkv": 0.0,
+    "pyramidkv": 25.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 84,
+   "id": "41e27260a12cc40a778f8c1ba8bf643ee655871a458e5e1c",
+   "input_tokens": 7580,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 11.1,
+    "snapkv": 33.3,
+    "pyramidkv": 20.7,
+    "adakv": 38.7,
+    "headkv": 26.1
+   }
+  },
+  {
+   "evaluation_order": 85,
+   "id": "8d72c6709ee1da38a65cdfb4f9d90e7348fd8e356c0a8165",
+   "input_tokens": 7666,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 3,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 13.3,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 86,
+   "id": "33bfe67a3d40e71a5e5351ea5db4ea55df61a018d071074b",
+   "input_tokens": 7706,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 66.7,
+    "snapkv": 28.6,
+    "pyramidkv": 21.1,
+    "adakv": 28.6,
+    "headkv": 9.1
+   }
+  },
+  {
+   "evaluation_order": 87,
+   "id": "60b19bbfd875f79ca168f6db761d192ab710f9b5f395de89",
+   "input_tokens": 7785,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 45.2,
+    "snapkv": 37.0,
+    "pyramidkv": 42.9,
+    "adakv": 51.9,
+    "headkv": 54.5
+   }
+  },
+  {
+   "evaluation_order": 88,
+   "id": "120cb783c796fbedbc76f04cf9be3318e54a63cd642c4401",
+   "input_tokens": 7899,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 26.7,
+    "pyramidkv": 26.7,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 89,
+   "id": "3c8e9fef2eae8f49aae38b7314a3425b99c3ca8b051e8293",
+   "input_tokens": 7968,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 3,
+   "f1": {
+    "FullKV": 0.0,
+    "snapkv": 0.0,
+    "pyramidkv": 0.0,
+    "adakv": 0.0,
+    "headkv": 0.0
+   }
+  },
+  {
+   "evaluation_order": 90,
+   "id": "4c7891d780eb3f45e8c4e5bf14fd9ed6c0bf898fb159b329",
+   "input_tokens": 7979,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 33.3,
+    "snapkv": 33.3,
+    "pyramidkv": 33.3,
+    "adakv": 33.3,
+    "headkv": 33.3
+   }
+  },
+  {
+   "evaluation_order": 91,
+   "id": "b5b0eb150f44a4d7641b9adf9267ca0c2492ea46626449b3",
+   "input_tokens": 7979,
+   "all_five_identical": false,
+   "compressed_identical_to_fullkv": 0,
+   "f1": {
+    "FullKV": 41.4,
+    "snapkv": 27.0,
+    "pyramidkv": 27.0,
+    "adakv": 27.0,
+    "headkv": 27.0
+   }
+  },
+  {
+   "evaluation_order": 92,
+   "id": "ddfed65e5495d0257b22a9537993c3453d8590cc94b8e0d6",
+   "input_tokens": 8079,
+   "all_five_identical": true,
+   "compressed_identical_to_fullkv": 4,
+   "f1": {
+    "FullKV": 9.1,
+    "snapkv": 9.1,
+    "pyramidkv": 9.1,
+    "adakv": 9.1,
+    "headkv": 9.1
+   }
+  }
+ ]
+}

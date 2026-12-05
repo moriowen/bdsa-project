@@ -1,0 +1,236 @@
+{
+  "capacity_precheck_note": "Static logical-size feasibility only; every actual prefill must pass logical AND unique-storage byte checks.",
+  "chat_template_sha256": "ba03a121d097859c7b5b9cd03af99aafe95275210d2876f642ad9929a150f122",
+  "config_sha256": "a19e2e4b2c11e375721899a94b2bdded09d93d7e372b53dcd270ffd503508349",
+  "input_count": 50,
+  "input_maps_manifest_sha256": "adfa539b2ac9b44da12137b3a795b33ab1b216edaa79a65cd78d926a9bb0c8c8",
+  "inputs_sha256": "e0b4901ba75dc3a5876145402c807fbf23f6ba27628afb9d9045d3c78f1585f2",
+  "model_metadata_file_sha256": {
+    "config.json": "61f3de03a16ca8046b05dc777bce72717022bc8522152eee61a69072272ef54b",
+    "generation_config.json": "d1af74d8ba49428ab2faa65f7948165cc6bf52b740e57e840f8af772587c894c",
+    "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+    "tokenizer.json": "e134af98b985517b4f068e3755ae90d4e9cd2d45d328325dc503f1c6b2d06cc7",
+    "tokenizer_config.json": "da0e3a7cce6e4d787e85eb1c24d548420e0d7fe2c7a214e192795c46e40d75bb"
+  },
+  "model_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+  "official_sources": {
+    "archive_sha256": "a61ac301f3d02920289219fa5e2db5cc957309a418277f0b809ca6f251d7d303",
+    "download_url": "https://codeload.github.com/THUDM/LongBench/tar.gz/2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+    "files": {
+      "LongBench/config/dataset2maxlen.json": "72966b3c0933e214591637fb085798c5e687ebff4ddaab5d99bbc31120532022",
+      "LongBench/config/dataset2prompt.json": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+      "LongBench/eval.py": "1a3acfc25d9b053e9bb75c479f7e385d0cb9989f0f7115346b7d632655967721",
+      "LongBench/metrics.py": "e22e2a2662e0f7e683137fa3541f64edb6a801e9138d16d2f3459a6ab9941323",
+      "LongBench/pred.py": "fdbb0ab2bb68c822fc35126ac050ec60110396bd14fb6d27bed1969f6361835c"
+    },
+    "max_new_tokens": 64,
+    "notes": [
+      "Snapshot from immutable official GitHub commit; no .git history.",
+      "Official v1 code lives under LongBench/.",
+      "Official eval uses max reference answer QA F1 per sample; average times 100, rounded to two decimals.",
+      "multifieldqa_en has no first-line-only trimming.",
+      "Official pred.py supports older model loaders, not Meta-Llama-3-8B-Instruct directly; use shared custom runner.",
+      "Official pred.py middle-truncates overlong input; this pilot excludes instead and is not exact official benchmark reproduction."
+    ],
+    "prompt": "Read the following text and answer briefly.\n\n{context}\n\nNow, answer the following question based on the above text, only give me the answer and do not output any other words.\n\nQuestion: {input}\nAnswer:",
+    "repository": "https://github.com/THUDM/LongBench",
+    "revision": "2e00731f8d0bff23dc4325161044d0ed8af94c1e"
+  },
+  "run_id": "expA_128_20261125_v1",
+  "schema_version": 1,
+  "script_sha256": "2d923e1db436d4e02ced353f6731f0a91036bbf0ddedd64da96b70059e89ce3d",
+  "selected_ids": [
+    "multifieldqa_en__c29e95ab6195406aceecf3874186150cb1b8b26db5bcd0e4",
+    "multifieldqa_en__8e79ff617e6cfd373020194ce4cb84531a6aec6ab7e6cfc2",
+    "multifieldqa_en__b619fa683cbbeb8db3d575fc2e261940701a530452b14eef",
+    "multifieldqa_en__92bf77fcae3c753b768f1289eeb1e899fc8e75a14509a5f9",
+    "multifieldqa_en__67dd297408f3d52f22ede88df0b62644dac86da77f009e71",
+    "multifieldqa_en__49d0334d26929f712de2cba070a74752f415313c08166f80",
+    "multifieldqa_en__0e9a32e0989483442381f0195e620fea8c5538e42f130bdb",
+    "multifieldqa_en__690d6407b1ef9f8d373370bbcb02f7ecf198379774101140",
+    "multifieldqa_en__60b19bbfd875f79ca168f6db761d192ab710f9b5f395de89",
+    "multifieldqa_en__9ac60cf60d4bae1dc93b09f374b74b3dec8b1b333397d7cd",
+    "hotpotqa__d7d92c85b8becc33e60fc03507933f8eaf53b5e1067286de",
+    "hotpotqa__3dd1ade26fd583844dd2af051d61eb20856ccc8e23abae59",
+    "hotpotqa__d3b197d5b4da1198fc9c232524faced0f528b89f919b8061",
+    "hotpotqa__4d6aafffd109cb61fd543f44bda770fda0cf1e1c3798548b",
+    "hotpotqa__b6352c61b4a748448ce38882861cd5ae5f7f2869a81e92a1",
+    "hotpotqa__c5f1f53de09eb82eae93ae68a9581141a8cc8f3df6851926",
+    "hotpotqa__5da42038bb9d29bb30e4094504ad06dc2d43afa373568686",
+    "hotpotqa__480b33cc38878ea4fe81b796d09ba2d10cca554611e323ec",
+    "hotpotqa__3acb0cc0a04a3f71078ee120e1b7ca4f089548b7cc8a8056",
+    "hotpotqa__ab016faac478c4acc6e9ed3ed87f9e29dbed47fd946be244",
+    "qasper__7fb2af0c4759875dc623bdfa5024e13f06a9288f1930470a",
+    "qasper__d25cf05e9fda9bdadb01c26a57122079766a565269fac749",
+    "qasper__c6464e3b2dbf1c8412496fdef56cafcccd0ccb9dd1937886",
+    "qasper__06baf6c4ae0f97a3131aa06bfa2b4878bd99ef96659cbf9c",
+    "qasper__9694f6b846301d401e87c4d0456a400913361db16c05503c",
+    "qasper__a3aadf47eb153a70559416ba375c57883aec1538a2b17fb5",
+    "qasper__ea58638e132307bb3f2c24abeb0e2d07eaf162e3e1d12b57",
+    "qasper__c509e3bda123ac08967781ad78a55a157b876e9d0aa97adc",
+    "qasper__0012658ce252037bf12bb47de21ea785b1ee2731e5bd809f",
+    "qasper__2589b46ee58a7600e17fa89a0d4fffd9a0faf1df49b3c035",
+    "multi_news__3c382dfa0b8fe302ceead369a782680ad9e36897e99ee903",
+    "multi_news__e5a4b2ff98489f486be435f2362f21d5f6b94f4ed1a81add",
+    "multi_news__6b8491517bafcca99ef3f76092c43d19d5d36405219ef6f4",
+    "multi_news__cb7da78da0b824d72fa0aad8d6d586da50252635c871518f",
+    "multi_news__11612bf9150914c57c3107b73b864d6311c010bcfdc458f0",
+    "multi_news__06b3fb0b25173880e23af5143d315de2600756441e18d3e8",
+    "multi_news__1d2336536bfc7b2330bd0415195b17da5eef58e6d2f7107f",
+    "multi_news__c41f1472a8b70be78713deaa0e3248b28a9931fd049c6fd7",
+    "multi_news__b291e27b2c82d5b18bd19a93bfa5571ab5284fc5f3c6d107",
+    "multi_news__dba05d25c7e79c2cefd12cace82ee857172e43eaeb2b2cf4",
+    "lcc__944fd1f9c7ec90cdc70498975f2faf06111d7dfe2ae05e81",
+    "lcc__ca3ae6a5d8c6865655de823a63f15080b5c10cc5843037df",
+    "lcc__79cd419a6f2198575f4b878105dcc71a5fbd4737594a98a5",
+    "lcc__cb8ef7b164c1f9b4d27225f6b8e45ea33c8096c073d82e27",
+    "lcc__d6b0b1ba478697a4988f5e3a441475444dd822738a3d6461",
+    "lcc__87167f35efb4266c3e3919ffabd45083b35092d703ea2b45",
+    "lcc__93191c3c840c04430c2e0222e3643013a8af4e2b709e6f95",
+    "lcc__ae83375fd17d59ade51acb7d21f140c348517cad10d87283",
+    "lcc__39981401e38829b7087717c9452de413a3ec15cf21ca091f",
+    "lcc__c4b5d72178219c00e3466b9a8a3483f56036128b3ffe4348"
+  ],
+  "selection_salt": "resubmission_20261125/A/",
+  "sources": {
+    "archive_sha256": "cb45b11a4133c6bc1d6a44b0f8e701335ff1e543195db1103472e575857f7f64",
+    "dataset_repository": "zai-org/LongBench",
+    "dataset_revision": "5e628be450b7e67fb7ae6e201bd6d8f7056f7672",
+    "task_files": {
+      "hotpotqa": {
+        "archive_member": "data/hotpotqa.jsonl",
+        "filename": "hotpotqa.jsonl",
+        "sha256": "a0005ab2a1bc2ac3a70352dccbf96cccc4e0aac6bb677f6a55180fa51b92ef6f"
+      },
+      "lcc": {
+        "archive_member": "data/lcc.jsonl",
+        "filename": "lcc.jsonl",
+        "sha256": "a35809a88d899f61c116690b12f9e96d443238852cedc1a9fe48d85bff6f7aa1"
+      },
+      "multi_news": {
+        "archive_member": "data/multi_news.jsonl",
+        "filename": "multi_news.jsonl",
+        "sha256": "f8817c00af317c2d7f81128f334bcfe5780c6c2a515d5c96811aa0ddf8b5ee6b"
+      },
+      "multifieldqa_en": {
+        "archive_member": "data/multifieldqa_en.jsonl",
+        "filename": "multifieldqa_en.jsonl",
+        "sha256": "0aac182fd317dcf6d74f8e1e0f3e61029407435346c2e0b3ff9fb45ae49c5c3f"
+      },
+      "qasper": {
+        "archive_member": "data/qasper.jsonl",
+        "filename": "qasper.jsonl",
+        "sha256": "29aa07d2a63f36f4fb8e8cd200a3428ee3126d750bde6af1c8f9bc41c2366854"
+      }
+    }
+  },
+  "status": "passed",
+  "task_prompt_sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+  "tasks": {
+    "hotpotqa": {
+      "eligible_count": 29,
+      "exclusion_reason_counts": {
+        "input_plus_max_output_exceeds_8192": 171
+      },
+      "raw_count": 200,
+      "selected_count": 10,
+      "selected_input_lengths": [
+        5003,
+        2256,
+        5347,
+        4485,
+        3113,
+        7169,
+        6343,
+        7833,
+        6201,
+        6194
+      ]
+    },
+    "lcc": {
+      "eligible_count": 478,
+      "exclusion_reason_counts": {
+        "input_plus_max_output_exceeds_8192": 22
+      },
+      "raw_count": 500,
+      "selected_count": 10,
+      "selected_input_lengths": [
+        1806,
+        2130,
+        1629,
+        1946,
+        2186,
+        5726,
+        2225,
+        2367,
+        2344,
+        3063
+      ]
+    },
+    "multi_news": {
+      "eligible_count": 186,
+      "exclusion_reason_counts": {
+        "input_plus_max_output_exceeds_8192": 5,
+        "insufficient_common_budget:headkv": 9,
+        "insufficient_common_budget:pyramidkv": 2
+      },
+      "raw_count": 200,
+      "selected_count": 10,
+      "selected_input_lengths": [
+        1404,
+        1943,
+        1981,
+        1835,
+        1578,
+        2142,
+        2229,
+        5185,
+        2539,
+        3874
+      ]
+    },
+    "multifieldqa_en": {
+      "eligible_count": 92,
+      "exclusion_reason_counts": {
+        "input_plus_max_output_exceeds_8192": 58
+      },
+      "raw_count": 150,
+      "selected_count": 10,
+      "selected_input_lengths": [
+        1539,
+        1542,
+        4166,
+        3060,
+        4716,
+        5954,
+        6894,
+        7007,
+        7785,
+        7572
+      ]
+    },
+    "qasper": {
+      "eligible_count": 186,
+      "exclusion_reason_counts": {
+        "input_plus_max_output_exceeds_8192": 14
+      },
+      "raw_count": 200,
+      "selected_count": 10,
+      "selected_input_lengths": [
+        2470,
+        2558,
+        2972,
+        3387,
+        2936,
+        4804,
+        5160,
+        5631,
+        4679,
+        6623
+      ]
+    }
+  },
+  "tokenizer_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+  "derived_from_run": "expA_128_20261125_v1",
+  "derived_note": "Same frozen inputs and token IDs as Experiment A; only budget and capacities differ"
+}

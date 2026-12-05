@@ -1,0 +1,55 @@
+<section id="a1">
+<div class="head">
+<p class="eyebrow">Atharva · 1 / 5 · Existing research and my method</p>
+<h2>What the papers evaluated, and what I investigated beyond it</h2>
+</div>
+<table>
+<tr><th style="width:15%">Method</th><th style="width:25%">Core idea</th><th style="width:28%">Paper evaluated → found</th><th style="width:32%">I tested (result · experiment)</th></tr>
+<tr><td>SnapKV<br><span class="cite">arXiv 2404.14469</span></td><td>Last prompt tokens vote; keep top positions per head</td><td>LongBench, Needle; 1–4K budget → near FullKV. Question position: hit rate only</td><td>16–32 facts at 1–2.5%: recall <b>≤16%</b> vs FullKV 64–75% <span class="ex">Exp 3</span></td></tr>
+<tr class="band"><td>PyramidKV<br><span class="cite">arXiv 2406.02069</span></td><td>Same vote; fewer slots in deeper layers</td><td>LongBench, Needle; 64–2048 → FullKV level at 12% of cache; best at small budgets</td><td>At 4 MiB its layer schedule rounds away: <b>same tokens as SnapKV, 50/50</b> <span class="ex">N1</span></td></tr>
+<tr><td>Ada-SnapKV<br><span class="cite">arXiv 2407.11550</span></td><td>Same vote; uneven split across heads</td><td>LongBench, Ruler; 10–40% → improves on uniform-budget methods; question-agnostic too</td><td>Equal-split control: <b>551/552</b> answers = SnapKV; adaptive split not significantly better on MFQA <span class="ex">Exp 9</span></td></tr>
+<tr class="band"><td>HeadKV-R2<br><span class="cite">arXiv 2410.19258</span></td><td>Head budgets from retrieval + reasoning scores</td><td>LongBench QA, LooGLE, Needle; 64–1024 → ~97% of FullKV at 1.5% of cache (QA)</td><td>Shuffled-head control: <b>−4 to −17</b> points, so its head scores matter <span class="ex">Exp 9</span></td></tr>
+</table>
+<div class="row" style="gap:18px">
+<div class="card grow"><p class="tag">OUR INVESTIGATION · 1</p><p class="txt">Put dropped evidence back: does the answer recover? <span class="hl">14 / 20 beat random</span> <span class="ex">Exp 4</span></p></div>
+<div class="card grow"><p class="tag">OUR INVESTIGATION · 2</p><p class="txt">Vary the number of facts (1 → 32) at one budget: <span class="hl">≤16% recall</span> for 3 of 4 methods <span class="ex">Exp 3</span></p></div>
+<div class="card grow"><p class="tag">OUR INVESTIGATION · 3</p><p class="txt">A new question after compression: SnapKV <span class="hl">96% → 24–34%</span>, FullKV 92–98% <span class="ex">Exp 10</span></p></div>
+</div>
+<div class="pipe">
+<div class="stage"><p class="k">5 TASKS</p><p class="v">MultiFieldQA, HotpotQA, Qasper, MultiNews, LCC</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">10 SAME INPUTS</p><p class="v">5 short + 5 long; easy / hard label</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">5 METHODS</p><p class="v">FullKV + 4, Llama-3-8B-Instruct</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage"><p class="k">3 BUDGETS</p><p class="v">4 · 16 · 64 MiB K/V, ±0.5%</p></div>
+<div class="arrow"><p>→</p></div>
+<div class="stage on"><p class="k">MEASURE</p><p class="v">Score, K/V MiB, time</p></div>
+</div>
+<div class="strip"><p><span class="n">10</span> per dataset = the deep-analysis set. Beyond it I ran <span class="n">792</span> real LongBench questions and <span class="n">950</span> synthetic prompts: <span class="n">37,398</span> answers (last slide)</p></div>
+<div class="foot"><p></p><p class="pg"></p></div>
+<aside>Paper column checked against the arXiv abstracts (2026-11-29): SnapKV "comparable performance to the baseline models across 16 long sequence datasets"; PyramidKV "matches the performance of models with a full KV cache while retaining only 12% of the KV cache" and leads at 0.7%; Ada-KV "substantial quality improvements over existing methods" that "allocate compression budgets uniformly", "under both question-aware and question-agnostic scenarios"; HeadKV "retains just 1.5% of the KV cache while achieving 97% of the performance of the full KV cache" on contextual QA.
+
+Bottom strip (professor: "you did not run enough examples"): the 10 per dataset (50 total, the team set) are for deep, same-example analysis. Beyond them, unique inputs counted from the run files: real LongBench questions = MultiFieldQA 92 (Exp 2, 4, 6, 9) + Exp 7: HotpotQA 200, LCC 200, passage retrieval 200, GovReport 100 = 792. Synthetic prompts = Exp 3 600 (12 cells × 50; v2 re-ran 6 cells on the same inputs) + Exp 8 300 + Exp 10 50 = 950. Some Exp 7 HotpotQA/LCC items may overlap with the 50; not checked. 37,398 answers in all, broken down on the last slide.
+
+Last column: every cell = measured result + experiment number from the inventory slide. Sources: Exp 3 old/docs/RESULTS.md (recall at 1% and 2.5% with 16 or 32 facts, SnapKV/PyramidKV/Ada); N1 atharva/expB_results (PyramidKV 4 MiB tokens identical to SnapKV on 50 of 50; Factory step (24−0)//32 = 0); Exp 9 old/experiments/exp6_9_extensions/RESULTS.md (Ada floor_ratio 1.0 gives SnapKV tokens in 551 of 552; HeadKV shuffled budgets cost 4–17 points from 10% down, MultiFieldQA); Exp 10 atharva/exp10_results/analysis/summary.json (SnapKV turn 1 96%, new-fact follow-ups 24–34%; FullKV 92–98%).
+
+Source line (was the footer): Paper column: experiments sections of arXiv 2404.14469, 2406.02069, 2407.11550, 2410.19258
+
+Professor: “When you read a KV cache paper, give me the experiment comparison they have done, then tell me what you have done different.”
+
+Say: Each paper already tests on LongBench and a needle test and compares against earlier methods. What they do not do is change one thing at a time to find out why a method fails. That is my column: I move the question before the text, add more facts at the same budget, put dropped evidence back by hand, and run two controls on how the budget is split across heads.
+
+The three cards: none of the four papers restores evicted tokens, varies the number of facts at a fixed budget, or asks a follow-up question about a fact the first question did not point to (checked against their experiments sections). Each card names my experiment that does it.
+
+Below is the common setup. All five of us use the same 50 inputs: five tasks, ten inputs each, five short and five long, run through FullKV and all four methods, at the same K/V bytes after prefill.
+
+Filled: 250 answers at 16 MiB come from the team’s Experiment A. 400 = 50 inputs × 4 methods × 2 new budgets (job 7410457; FullKV does not change with the budget). 150 = CoverKV, 3 modes × 50 inputs (job 7410509). 37,398 = everything I ran, broken down on slide 5.
+
+Checked 2026-11-29 against the experiments sections:
+SnapKV (2404.14469): LongBench 16 tasks, Needle, LongEval; LWM, Mistral, Command-R; budgets 1024–4096; baselines FullKV and H2O. Section 4.2.2 tests instructions before vs after the context, but on hit rate, not answer quality. So say: they showed the attention pattern holds; we measured whether the answers hold.
+PyramidKV (2406.02069): LongBench, Needle; Llama-3-8B/70B, Mistral; budgets 64–2048; vs SnapKV, H2O, StreamingLLM.
+Ada-KV (2407.11550, v5): Ruler and LongBench; Llama-3.1, Mistral; 10–40% and 128–2048; vs SnapKV, Pyramid, StreamingLLM and later HeadKV and others. It reports question-aware AND question-agnostic compression. So question-agnostic compression is not new; our Exp 10 adds the follow-up-question test at a fixed budget.
+HeadKV (2410.19258): LongBench QA, LooGLE, Needle, Reasoning-in-a-Haystack (several needles); Llama-3-8B, Mistral; 64–1024; vs SnapKV, PyramidKV, Ada.
+None of the four restores evicted tokens or varies the number of facts at a fixed budget.</aside>
+</section>

@@ -1,0 +1,49 @@
+<section id="a3">
+<div class="head">
+<p class="eyebrow">Atharva · 3 / 5 · Why it fails, tested by hand</p>
+<h2>Answers fail when the evidence leaves the cache; putting it back repairs many</h2>
+</div>
+<div class="row" style="gap:26px">
+<div class="col" style="width:960px; flex-shrink:0; gap:10px">
+<div class="qbox"><p><b>Qasper · 2,936 tokens · all caches 16 MiB</b> · Q: “Which sports clubs are the targets?” · Expected: <b>Galatasaray, Fenerbahçe</b></p></div>
+<div class="quote"><p>Evidence in the paper: “…our targets as Galatasaray (namely Target-1) and Fenerbahçe (namely, Target-2), two of the most popular football clubs in Turkey.”</p></div>
+<table class="roomy">
+<tr><th style="width:18%">Method</th><th style="width:54%">Answer</th><th style="width:9%">F1</th><th style="width:19%">Kept *</th></tr>
+<tr><td>FullKV</td><td>Galatasaray and Fenerbahçe.</td><td>80</td><td>100%</td></tr>
+<tr class="band"><td>SnapKV</td><td>Galatasaray (unanswerable)</td><td>50</td><td>15%</td></tr>
+<tr><td>PyramidKV</td><td>Galatasaray (no, Galatasaray is not mentioned…)</td><td>20</td><td>12%</td></tr>
+<tr class="band"><td>Ada-SnapKV</td><td>Galatasaray (namely Target-1) and Fenerbahçe…</td><td>44</td><td>17%</td></tr>
+<tr><td>HeadKV-R2</td><td>Galatasaray and Fenerbahçe.</td><td>80</td><td>23%</td></tr>
+</table>
+<div class="card obs"><p class="tag">WHAT HAPPENED INSIDE</p><p class="txt">The 8 tokens that vote are “? Answer:” plus 5 chat-template tokens: <span class="hl">no word of the question</span>. Every method keeps less of the “Fenerbahçe” half (12–24%) than the “Galatasaray” half (20–29%). <span class="hl">More evidence kept, higher score</span>: HeadKV most, PyramidKV least.</p></div>
+</div>
+<div class="col grow" style="gap:10px">
+<div class="card fix anim" style="--i:0"><p class="tag">MY TEST: EVIDENCE SWAP</p><p class="txt">1 · Take a failed answer. 2 · Find the evidence tokens the method dropped. 3 · Put them back in place of its weakest kept tokens: <span class="hl">same cache size</span>. 4 · Control: put back <span class="hl">random</span> tokens instead, 5 times.</p></div>
+<table class="roomy">
+<tr><th style="width:34%">Task</th><th style="width:22%">Cases</th><th style="width:44%">Beats random</th></tr>
+<tr><td>MultiFieldQA</td><td>20</td><td><b>14 / 20</b></td></tr>
+<tr class="band"><td>Qasper</td><td class="ph">X1</td><td class="ph">X2</td></tr>
+<tr><td>HotpotQA</td><td class="ph">X3</td><td class="ph">X4</td></tr>
+<tr class="band"><td>MultiNews</td><td>n/a</td><td>no single evidence span</td></tr>
+<tr><td>LCC</td><td>n/a</td><td>no single evidence span</td></tr>
+</table>
+<div class="card ours anim" style="--i:1"><p class="tag">RESULT</p><p class="txt">Evidence back: FullKV’s score in <span class="hl">6 / 20</span>. Random back: <span class="hl">0 / 20</span>. So lost evidence causes many of these failures. A diagnostic: a real system cannot know the evidence.</p></div>
+</div>
+</div>
+<div class="foot"><p></p><p class="pg"></p></div>
+<aside>Source line (was the footer): Example: Experiment A, case 25. Swap: my Exp 4 on the team’s 20 failure cases (MultiFieldQA). Long-input case: backup, case 28
+
+Professor: run the same example, explain what is going on, not just numbers. Observe something and try to improve it, even by hand.
+
+Say, the example: One of the 50 common inputs. The answer is in one sentence of the paper: Galatasaray and Fenerbahçe. FullKV and HeadKV give both. SnapKV and PyramidKV give only Galatasaray and then claim the answer is not there. All five caches are the same size, so the difference is only which tokens each one kept. Ada repeats the words “namely Target-1” from the evidence sentence, so that sentence was in its cache. The last column shows how much of the sentence each method kept.
+
+Say, the test: If losing evidence causes the failure, then putting the evidence back should fix it. So I take a failed answer, find the evidence tokens the method dropped, and put them back into the cache in place of the tokens it ranked lowest. The cache stays the same size. As a control, I put back random tokens instead, five times. Evidence beats all five random swaps in 14 of 20 cases and gives FullKV’s score in 6. Random swaps never do. This is a diagnostic: it needs the answer location, which a real system does not have. That is why slide 4 exists.
+
+Filled: case 25 answers, F1 and evidence sentence (experiment_a/cases/25_qasper.md). 14/20, 6/20, 0 from old/experiments/exp4_evidence_swap.
+
+* Evidence kept = share of the evidence sentence’s 43 tokens kept by a head, mean over all 256 layer–head pairs, from the Experiment A trace of case 25 (atharva/analysis/case_retention.py). Galatasaray phrase: SnapKV 23.5%, PyramidKV 19.9%, Ada 25.9%, HeadKV 28.7%. Fenerbahçe phrase: 13.4%, 11.9%, 16.6%, 23.8%. The last 8 prompt tokens are “?\n\n”, “Answer”, “:”, <|eot_id|>, <|start_header_id|>, “assistant”, <|end_header_id|>, “\n\n”. This is one case: the order matching the scores is an observation, not proof.
+
+Placeholders: X1–X4 = new swap at 4 MiB on Qasper and HotpotQA, with human evidence from the original Qasper and HotpotQA datasets. Long-input backup: case 28 (Qasper, 5,631 tokens), the long QA input with the largest spread: FullKV 40, SnapKV 11, PyramidKV 38, Ada 11, HeadKV 59.
+
+Caution: the 20 MultiFieldQA evidence quotes were chosen by AI, not checked by a person. The Qasper and HotpotQA swaps will use the datasets’ own human evidence.</aside>
+</section>

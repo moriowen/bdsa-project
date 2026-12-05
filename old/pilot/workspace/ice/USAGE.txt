@@ -1,0 +1,30 @@
+Historical ICE pilot source package
+
+This folder preserves the historical nominal-128 pilot implementation and inputs.
+The pilot predictions, scores, logs, audits, and deployment records have been
+withdrawn from the shared repository and are retained only in the local archive.
+This source package is not the active retained-position main experiment.
+
+For the complete English source verification and reproduction procedure, read
+pilot/REPRODUCE.md from the repository root. Required runtime locks and wheel
+hashes are included inside pilot/workspace/ice so this historical package is
+self-contained. Download model weights only with your own authorized access in
+a separate reproduction workspace. No weights or credentials are included here.
+
+Historical procedure:
+- Use FullKV, SnapKV, PyramidKV, Factory Ada-SnapKV, and Factory HeadKV-R2.
+- Validate CUDA kernels and one shortest question per method.
+- Run the fixed ten-question pilot, then three representative repeats per method.
+- Run the official scorer, retain generated token IDs and termination information,
+  and measure K/V tensor storage. This runner does not record original retained
+  token positions; use the new main pipeline for that diagnostic purpose.
+- The historical compressed-method setting was nominal capacity 128, which does
+  not imply equal measured bytes across methods. It is separate from the matched
+  16 MiB main condition.
+
+For a new historical reproduction, use a separate ICE workspace and a fresh run
+ID. Enforce the pinned runtime and A100 80GB PCIe identity, including scheduler
+features that exclude the 40GB model. Preserve the new Slurm logs and run folder.
+Check Slurm accounting and the run status together; do not submit a duplicate
+while an existing job is pending or running. Human answer correctness and causal
+failure analysis remain separate from automatic execution/scoring checks.

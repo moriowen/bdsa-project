@@ -1,0 +1,66 @@
+{
+  "4mib": {
+    "target_bytes": 4194304,
+    "nominal_positions_per_head": 32,
+    "methods": {
+      "snapkv": {
+        "max_capacity_prompt": 32,
+        "feasible_range": [
+          32,
+          32
+        ]
+      },
+      "pyramidkv": {
+        "max_capacity_prompt": 20,
+        "feasible_range": [
+          20,
+          20
+        ]
+      },
+      "adakv": {
+        "max_capacity_prompt": 32,
+        "design_bytes": 4089344,
+        "relative_to_common_target": -0.025
+      },
+      "headkv": {
+        "max_capacity_prompt": 24,
+        "feasible_range": [
+          24,
+          24
+        ]
+      }
+    }
+  },
+  "64mib": {
+    "target_bytes": 67108864,
+    "nominal_positions_per_head": 512,
+    "methods": {
+      "snapkv": {
+        "max_capacity_prompt": 512,
+        "feasible_range": [
+          510,
+          514
+        ]
+      },
+      "pyramidkv": {
+        "max_capacity_prompt": 514,
+        "feasible_range": [
+          496,
+          514
+        ]
+      },
+      "adakv": {
+        "max_capacity_prompt": 512,
+        "feasible_range": [
+          511,
+          514
+        ]
+      },
+      "headkv": {
+        "max_capacity_prompt": 506,
+        "gate": "upper_bound",
+        "lowest_predicted_fraction_of_target": 0.8293
+      }
+    }
+  }
+}

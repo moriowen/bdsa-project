@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>G7.FinalReport</title>
+<style>
+@page { size: Letter; margin: 0.5in 0.55in 0.55in 0.55in; }
+:root { --ink:#1b2a2f; --mute:#5b6b70; --own:#1f7a6c; --ownbg:#e4f2ef; --oss:#6f7679; --ossbg:#eeeff0; --ext:#b8620f; --extbg:#fbeedf; --line:#c9d2d4; --head:#0f4c45; }
+* { box-sizing: border-box; }
+html { background:#fff; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 9.4pt; line-height: 1.34; margin: 0; background:#fff; }
+h1 { font-size: 24pt; margin: 0 0 6pt; color: var(--head); line-height:1.15; }
+h2 { font-size: 14pt; color: var(--head); margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 2px solid var(--head); break-after: avoid; }
+h3 { font-size: 11pt; margin: 10pt 0 4pt; color: var(--head); break-after: avoid; }
+h4 { font-size: 10pt; margin: 10pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt 16pt; padding: 0; }
+li { margin: 0 0 2pt; }
+a { color: var(--own); text-decoration: none; }
+code, pre { font-family: Menlo, "SF Mono", Consolas, monospace; font-size: 8pt; }
+code { background:#f1f4f4; padding: 0 2px; border-radius: 2px; }
+pre { background:#f5f7f7; border:1px solid var(--line); border-radius: 4px; padding: 6pt 8pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 8pt; break-inside: avoid; }
+pre.term { background:#14211f; color:#d9efe9; border-color:#14211f; }
+pre.term .p { color:#8fd6c4; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0 7pt; font-size: 8.4pt; break-inside: auto; }
+th, td { border: 1px solid var(--line); padding: 2pt 4pt; vertical-align: top; text-align: left; }
+th { background: #e8eeee; font-weight: 600; }
+tr { break-inside: avoid; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.ok { color:#11733f; font-weight:600; }
+.bad { color:#b3261e; font-weight:600; }
+.cap { font-size: 8.4pt; color: var(--mute); margin: 2pt 0 10pt; }
+figure { margin: 6pt 0 8pt; break-after: avoid; break-inside: avoid; text-align:center; }
+figure img { max-width: 100%; border: 1px solid #e3e7e8; }
+.tag { display:inline-block; font-size: 7.5pt; font-weight:700; padding: 0 4px; border-radius: 3px; vertical-align: 1px; }
+.t-own { background: var(--ownbg); color: var(--own); border:1px solid var(--own); }
+.t-oss { background: var(--ossbg); color: var(--oss); border:1px solid var(--oss); }
+.t-ext { background: var(--extbg); color: var(--ext); border:1px solid var(--ext); }
+.box { border:1px solid var(--line); border-left: 4px solid var(--own); background:#f7fbfa; padding: 6pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+.box.warn { border-left-color: var(--ext); background:#fdf8f2; }
+.ex { break-inside: auto; }
+.exhead { break-after: avoid; background: var(--head); color:#fff; padding: 3pt 8pt; border-radius: 3px; font-weight: 600; margin: 12pt 0 4pt; font-size: 10pt; }
+p.why { margin: 5pt 0 1pt; break-after: avoid; color: var(--head); }
+ul.why { margin-bottom: 4pt; }
+ul.why li { margin-bottom: 1pt; }
+table.ans { break-inside: avoid; }
+table.ans td:first-child { white-space: nowrap; }
+ol.concl > li { margin-bottom: 4pt; }
+.small { font-size: 8.6pt; }
+.cover { display:block; }
+.cover .kicker { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: var(--own); font-weight:700; }
+.cover .sub { font-size: 13pt; color: var(--mute); margin-top: 6pt; }
+.cover table { width: auto; font-size: 10pt; }
+.cover td { border: none; padding: 2pt 14pt 2pt 0; }
+.toc { columns: 1; font-size: 10pt; }
+.toc li { margin-bottom: 3pt; }
+.two { display:grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.lbl { font-size: 7.6pt; font-weight:700; letter-spacing:.04em; color: var(--mute); text-transform: uppercase; }
+.legend span { margin-right: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div>
+    <div class="kicker">CS 6220 Big Data Systems · Project Final Report · Group 7</div>
+    <h1 style="font-size:28pt;margin-top:10pt">Lost in Compression</h1>
+    <div class="sub">How four KV-cache compression mechanisms answer, and fail, on nine concrete long-context questions</div>
+    <p style="margin-top:12pt">I ran LongBench MultiFieldQA questions through Llama-3-8B-Instruct with an uncompressed cache (FullKV) and with four published KV-cache compression methods (SnapKV, PyramidKV, Ada-SnapKV, HeadKV-R2) at the same 16 MiB cache budget. I then picked three easy, three medium and three hard questions, documented every method's exact answer, and used the saved per-head retention traces and an evidence-restoration experiment to explain why each method succeeded or failed.</p>
+  </div>
+  <div>
+    <table>
+      <tr><td class="lbl">Author</td><td>Atharva Mohite (Group 7)</td></tr>
+      <tr><td class="lbl">Instructor</td><td>Prof. Ling Liu</td></tr>
+      <tr><td class="lbl">Model</td><td>Meta-Llama-3-8B-Instruct, BF16, one NVIDIA A100 80GB (Georgia Tech PACE ICE)</td></tr>
+      <tr><td class="lbl">Benchmark</td><td>LongBench v1, MultiFieldQA (English)</td></tr>
+      <tr><td class="lbl">Code</td><td>Repository <code>bdsa-project</code>, directory <code>example_level_analysis/</code></td></tr>
+      <tr><td class="lbl">Date</td><td>December 2026</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================ CONTENTS ============================ -->
+<h2>Contents</h2>
+<ol class="toc">
+  <li><b>Response to the workshop and demo feedback</b></li>
+  <li><b>System architecture and components</b> (rubric item 1)</li>
+  <li><b>Datasets and data structures</b> (rubric item 2)</li>
+  <li><b>Experimental results</b> (rubric item 3): five measurements and the nine examples, with a failure analysis for each method</li>
+  <li><b>Screenshots: pipeline in use, data, example outputs, code highlights</b> (rubric item 4)</li>
+  <li><b>Summary: good points, lessons learned, future improvements</b> (rubric item 5)</li>
+  <li><b>Outline of the README of the code deliverable</b> (rubric item 6)</li>
+  <li><b>Comparison across the nine examples and conclusions</b></li>
+</ol>
+<div class="box">
+<b>Main findings in one paragraph.</b> All four compressed methods score every prompt token in exactly the same way; they differ mainly in how many tokens each layer and attention head may keep. Easy questions (a unique answer that the question points to word for word) survive every allocation. Medium questions fail by list corruption or a fragile one-word choice. Hard questions put low-scoring evidence among many look-alike entries. In the question where all four compressed methods failed, every method invented a paper title that is not in the document; restoring the evicted evidence made all four answer correctly, and restoring random tokens did not. HeadKV-R2's head-specific budget kept the answer-critical words in the most heads in all six medium and hard examples, and PyramidKV's small late-layer budget kept them in the fewest.
+</div>
+<div class="box"><b>Supplementary documents.</b> This report answers the request for an example-level analysis on one benchmark. My other project work is in two supplements:<ul style="margin-top:3pt;margin-bottom:0"><li><b>Supplement 1, CoverKV and the supporting experiments:</b> my proposed method CoverKV (coverage-gated delete-or-demote KV cache) in detail, with its evaluation on five LongBench datasets, plus a short summary of the twelve other experiments (37,398 generated answers). <a href="https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement1.CoverKV.pdf">https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement1.CoverKV.pdf</a></li><li><b>Supplement 2, the same example-level analysis on four more benchmarks:</b> HotpotQA, Qasper, MultiNews and LCC, nine examples each, with a literature survey and a conclusion across all five benchmarks. Across the 24 medium and hard examples of the five benchmarks, HeadKV-R2 is correct in 17 and the other three methods in 5 to 7; putting the evicted evidence back fixes 38 of the 46 failing cases. <a href="https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement2.Benchmarks.pdf">https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement2.Benchmarks.pdf</a></li></ul></div>
+<p class="small">How statements are marked in this report: <b>Observed</b> = read directly from the generated text or the retention traces. <b>Supported</b> = backed by an intervention that changed the cache and re-ran the model. <b>Hypothesis</b> = a plausible explanation that I did not test.</p>
+
+<!-- ============================ 1. FEEDBACK ============================ -->
+<h2>1. Response to the workshop and demo feedback</h2>
+<p>At the final demo, the feedback was that aggregate benchmark averages and a new compression method did not show an understanding of how the existing KV-cache mechanisms behave. The request was for a concrete, example-level analysis. This report is built around that request.</p>
+<table>
+<tr><th style="width:38%">What was asked</th><th>Where and how this report answers it</th></tr>
+<tr><td>Pick three easy, three medium and three difficult questions from a benchmark</td><td>§4.2. Difficulty is defined by the number of the four compressed methods that answer correctly (4/4 easy, 2-3/4 medium, 0-1/4 hard). One hard question has zero correct compressed answers while FullKV is correct.</td></tr>
+<tr><td>Run each question through all existing KV-cache mechanisms</td><td>FullKV, SnapKV, PyramidKV, Ada-SnapKV and HeadKV-R2, same input tokens, same prompt, same decoding, same 16 MiB budget (§2, §4.1).</td></tr>
+<tr><td>Document the questions and the generated answers</td><td>Every example lists the exact question, all reference answers, the evidence passage with its position, and all five answers verbatim (§4.6).</td></tr>
+<tr><td>Explain why some mechanisms answer and others do not</td><td>Per example, per method: what the method kept (from saved traces), how that relates to the answer, and, where available, what happened when the evidence was put back (§4.5-4.6).</td></tr>
+<tr><td>Use concrete examples to show understanding of the mechanisms</td><td>§4.4 shows how each method spends the same 16 MiB. §4.6 ties that to nine concrete answers. §8 compares the methods across the nine examples and draws the conclusions.</td></tr>
+</table>
+<p>I deliberately did not include the earlier aggregate comparisons or the new compression method in this report, so that it answers the request directly.</p>
+
+<!-- ============================ 2. ARCHITECTURE ============================ -->
+<h2>2. System architecture and components</h2>
+<p>The system is an offline evaluation and analysis pipeline. It prepares fixed model inputs, runs one long-context model with five cache policies on a GPU cluster, records what each policy keeps, scores the answers, and analyses individual examples. The figure shows data flow (solid arrows) and control flow (dashed arrows).</p>
+
+<figure>
+<svg viewBox="0 0 900 470" width="88%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#33464a"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a5a1c"/></marker>
+ </defs>
+ <style>
+  .own{fill:#e4f2ef;stroke:#1f7a6c;stroke-width:1.5}
+  .oss{fill:#eeeff0;stroke:#6f7679;stroke-width:1.5}
+  .ext{fill:#fbeedf;stroke:#b8620f;stroke-width:1.5}
+  .grp{fill:#ffffff;stroke:#0f4c45;stroke-width:1.6;stroke-dasharray:0}
+  .t{font-size:11.5px;fill:#1b2a2f}
+  .tb{font-size:11.5px;font-weight:700;fill:#1b2a2f}
+  .ts{font-size:10px;fill:#44555a}
+  .d{stroke:#33464a;stroke-width:1.6;fill:none;marker-end:url(#a)}
+  .c{stroke:#8a5a1c;stroke-width:1.5;fill:none;stroke-dasharray:5 4;marker-end:url(#b)}
+  .al{font-size:9.5px;fill:#33464a;font-style:italic}
+ </style>
+ <!-- A dataset -->
+ <rect x="8" y="22" width="150" height="88" rx="6" class="oss"/>
+ <text x="83" y="45" text-anchor="middle" class="tb">LongBench</text>
+ <text x="83" y="61" text-anchor="middle" class="t">MultiFieldQA-en</text>
+ <text x="83" y="77" text-anchor="middle" class="ts">150 questions + documents</text>
+ <text x="83" y="92" text-anchor="middle" class="ts">official prompt and metric</text>
+ <!-- B prep -->
+ <rect x="182" y="22" width="172" height="88" rx="6" class="own"/>
+ <text x="268" y="42" text-anchor="middle" class="tb">Input preparation</text>
+ <text x="268" y="58" text-anchor="middle" class="ts">prompt + Llama-3 chat template</text>
+ <text x="268" y="72" text-anchor="middle" class="ts">tokenize; keep inputs ≤ 8,128 tokens</text>
+ <text x="268" y="86" text-anchor="middle" class="ts">→ 92 frozen inputs (token IDs,</text>
+ <text x="268" y="99" text-anchor="middle" class="ts">SHA-256 hashes)</text>
+ <!-- C runner group -->
+ <rect x="378" y="8" width="304" height="262" rx="8" class="grp"/>
+ <text x="530" y="27" text-anchor="middle" class="tb">Frozen inference runner · PACE ICE A100</text>
+ <rect x="392" y="38" width="276" height="44" rx="5" class="oss"/>
+ <text x="530" y="56" text-anchor="middle" class="t">Llama-3-8B-Instruct (BF16)</text>
+ <text x="530" y="71" text-anchor="middle" class="ts">HF Transformers 4.44.2 · PyTorch 2.4.1 · FlashAttention 2.6.3</text>
+ <rect x="392" y="90" width="276" height="54" rx="5" class="oss"/>
+ <text x="530" y="108" text-anchor="middle" class="t">KVCache-Factory (commit 94255b6)</text>
+ <text x="530" y="123" text-anchor="middle" class="ts">SnapKV · PyramidKV · Ada-SnapKV · HeadKV-R2</text>
+ <text x="530" y="136" text-anchor="middle" class="ts">(+ HeadKV head-importance table)</text>
+ <rect x="392" y="152" width="134" height="50" rx="5" class="own"/>
+ <text x="459" y="172" text-anchor="middle" class="t">Budget check</text>
+ <text x="459" y="187" text-anchor="middle" class="ts">16 MiB ±0.5% K/V</text>
+ <rect x="534" y="152" width="134" height="50" rx="5" class="ext"/>
+ <text x="601" y="172" text-anchor="middle" class="t">Trace recorder</text>
+ <text x="601" y="187" text-anchor="middle" class="ts">kept positions + scores</text>
+ <rect x="392" y="210" width="276" height="48" rx="5" class="own"/>
+ <text x="530" y="229" text-anchor="middle" class="t">Runner: greedy decoding, ≤ 64 tokens,</text>
+ <text x="530" y="244" text-anchor="middle" class="ts">memory/time records, resumable, per-method protocol</text>
+ <!-- D outputs -->
+ <rect x="706" y="22" width="186" height="88" rx="6" class="own"/>
+ <text x="799" y="42" text-anchor="middle" class="tb">Run outputs</text>
+ <text x="799" y="58" text-anchor="middle" class="ts">answers (JSONL, 92 × 5)</text>
+ <text x="799" y="72" text-anchor="middle" class="ts">traces (256 heads × positions,</text>
+ <text x="799" y="86" text-anchor="middle" class="ts">scores) · input maps</text>
+ <text x="799" y="100" text-anchor="middle" class="ts">~1.18 GB</text>
+ <!-- E scoring -->
+ <rect x="706" y="134" width="186" height="66" rx="6" class="own"/>
+ <text x="799" y="154" text-anchor="middle" class="tb">Scoring</text>
+ <text x="799" y="170" text-anchor="middle" class="ts">official LongBench QA-F1</text>
+ <text x="799" y="184" text-anchor="middle" class="ts">(metric code is open source)</text>
+ <!-- F swap -->
+ <rect x="706" y="226" width="186" height="80" rx="6" class="ext"/>
+ <text x="799" y="246" text-anchor="middle" class="tb">Evidence-swap runner</text>
+ <text x="799" y="262" text-anchor="middle" class="ts">restores evicted evidence (or</text>
+ <text x="799" y="276" text-anchor="middle" class="ts">random tokens) inside the</text>
+ <text x="799" y="290" text-anchor="middle" class="ts">method's own cache; re-runs</text>
+ <!-- G analysis -->
+ <rect x="378" y="300" width="304" height="120" rx="8" class="own"/>
+ <text x="530" y="320" text-anchor="middle" class="tb">Example-level analysis (this report)</text>
+ <text x="530" y="338" text-anchor="middle" class="ts">build_candidates.py → join questions, references, 5 answers</text>
+ <text x="530" y="354" text-anchor="middle" class="ts">examples_config.json → correctness labels, evidence quotes</text>
+ <text x="530" y="370" text-anchor="middle" class="ts">analyze_retention.py → per layer/head retention, ranks, figures</text>
+ <text x="530" y="386" text-anchor="middle" class="ts">plot_allocation.py → budget allocation figure</text>
+ <text x="530" y="402" text-anchor="middle" class="ts">select_examples.py → summary.csv, selected_examples.json</text>
+ <!-- H report -->
+ <rect x="706" y="340" width="186" height="66" rx="6" class="own"/>
+ <text x="799" y="362" text-anchor="middle" class="tb">Report + artifacts</text>
+ <text x="799" y="378" text-anchor="middle" class="ts">report, CSV, JSON, figures,</text>
+ <text x="799" y="392" text-anchor="middle" class="ts">compact traces</text>
+ <!-- control boxes -->
+ <rect x="8" y="160" width="150" height="62" rx="6" class="oss"/>
+ <text x="83" y="182" text-anchor="middle" class="tb">Slurm (PACE ICE)</text>
+ <text x="83" y="198" text-anchor="middle" class="ts">sbatch job, A100 node,</text>
+ <text x="83" y="211" text-anchor="middle" class="ts">offline model cache</text>
+ <rect x="182" y="160" width="172" height="62" rx="6" class="own"/>
+ <text x="268" y="182" text-anchor="middle" class="tb">Audits + calibration gate</text>
+ <text x="268" y="198" text-anchor="middle" class="ts">budget, cache shape, trace</text>
+ <text x="268" y="211" text-anchor="middle" class="ts">validity, hashes → accept run</text>
+ <rect x="182" y="318" width="172" height="84" rx="6" class="own"/>
+ <text x="268" y="338" text-anchor="middle" class="tb">Correctness rule</text>
+ <text x="268" y="354" text-anchor="middle" class="ts">fixed before selection;</text>
+ <text x="268" y="368" text-anchor="middle" class="ts">manual labels for every</text>
+ <text x="268" y="382" text-anchor="middle" class="ts">candidate answer</text>
+ <!-- data arrows -->
+ <path class="d" d="M158,66 L180,66"/>
+ <path class="d" d="M354,66 L376,66"/>
+ <path class="d" d="M682,66 L704,66"/>
+ <path class="d" d="M799,110 L799,132"/>
+ <path class="d" d="M799,200 L799,224"/>
+ <text x="806" y="216" class="al">failure cases</text>
+ <path class="d" d="M706,170 L694,170 L694,318 L684,318"/>
+ <text x="652" y="165" class="al" text-anchor="end"></text>
+ <path class="d" d="M706,296 L700,296 L700,350 L684,350"/>
+ <path class="d" d="M682,373 L704,373"/>
+ <!-- control arrows -->
+ <path class="c" d="M158,191 L180,191"/>
+ <path class="c" d="M354,191 L376,191"/>
+ <text x="365" y="183" class="al" text-anchor="middle"></text>
+ <path class="c" d="M354,360 L376,360"/>
+ <path class="c" d="M83,222 L83,250 L376,250"/>
+ <text x="230" y="245" class="al" text-anchor="middle">launch / resume job</text>
+ <!-- legend -->
+ <rect x="8" y="430" width="16" height="12" class="own"/><text x="30" y="441" class="t">own component</text>
+ <rect x="150" y="430" width="16" height="12" class="oss"/><text x="172" y="441" class="t">open source</text>
+ <rect x="275" y="430" width="16" height="12" class="ext"/><text x="297" y="441" class="t">extension of open source</text>
+ <path class="d" d="M480,436 L515,436"/><text x="521" y="441" class="t">data flow</text>
+ <path class="c" d="M590,436 L625,436"/><text x="631" y="441" class="t">control flow</text>
+</svg>
+</figure>
+<p class="cap">Figure 2.1. System architecture. The five cache policies run inside one frozen runner; only the cache policy changes between runs.</p>
+
+<h3>2.1 Data flow</h3>
+<ol>
+<li><b>Input preparation.</b> Each LongBench record (document + question) is inserted into the official LongBench prompt, wrapped in the Llama-3 chat template and tokenized. Inputs longer than 8,128 tokens are excluded rather than truncated (92 of 150 remain). Token IDs and hashes are frozen so every method sees identical input.</li>
+<li><b>Prefill and compression.</b> The model processes the whole prompt once. Right after each layer's attention, the selected compression method decides which key/value positions each KV head keeps. The trace recorder copies the kept positions and every candidate's score.</li>
+<li><b>Decoding.</b> The model generates greedily from the compressed cache (no further eviction), up to 64 tokens.</li>
+<li><b>Outputs.</b> Answers with generated token IDs, cache measurements, traces and input maps (token → character position in the document).</li>
+<li><b>Scoring and analysis.</b> The official F1 is computed. The analysis scripts join answers with references, apply the manual correctness labels, measure what each method kept around the evidence, and build the tables and figures.</li>
+<li><b>Intervention.</b> For selected failures, the evidence-swap runner re-runs a method with the evicted evidence restored (or random positions as a control) and records the new answer.</li>
+</ol>
+<h3>2.2 Control flow</h3>
+<p>A Slurm job on PACE ICE starts the runner on one A100 node with an offline model cache. The runner processes methods in a fixed order and can resume after interruption; it refuses to start if the protocol, weights or inputs do not match their recorded hashes. After prefill, it checks that the compressed cache is 16 MiB ±0.5% and that its shape matches the expected per-head lengths. A calibration gate and two audits (results and traces) must pass before a run is accepted. The analysis stage is driven by one configuration file that holds the correctness rule, the manual labels and the evidence quotes.</p>
+
+<h3>2.3 Components</h3>
+<table>
+<tr><th style="width:20%">Component</th><th style="width:9%">Type</th><th>What it does</th><th style="width:22%">Source</th></tr>
+<tr><td>Llama-3-8B-Instruct</td><td><span class="tag t-oss">open source</span></td><td>The language model (32 layers, 8 KV heads per layer, grouped-query attention)</td><td><a href="https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct">huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct</a></td></tr>
+<tr><td>KVCache-Factory</td><td><span class="tag t-oss">open source</span></td><td>Reference implementations of SnapKV, PyramidKV, Ada-SnapKV and HeadKV, including HeadKV's head-importance table</td><td><a href="https://github.com/Zefan-Cai/KVCache-Factory">github.com/Zefan-Cai/KVCache-Factory</a> (commit 94255b6)</td></tr>
+<tr><td>LongBench</td><td><span class="tag t-oss">open source</span></td><td>Dataset, official prompts and the QA-F1 metric</td><td><a href="https://github.com/THUDM/LongBench">github.com/THUDM/LongBench</a> (commit 2e00731); data <a href="https://huggingface.co/datasets/zai-org/LongBench">zai-org/LongBench</a></td></tr>
+<tr><td>Transformers, PyTorch, FlashAttention</td><td><span class="tag t-oss">open source</span></td><td>Model execution</td><td><a href="https://github.com/huggingface/transformers">huggingface/transformers</a> 4.44.2, <a href="https://pytorch.org">pytorch.org</a> 2.4.1, <a href="https://github.com/Dao-AILab/flash-attention">Dao-AILab/flash-attention</a> 2.6.3</td></tr>
+<tr><td>Method papers</td><td><span class="tag t-oss">reference</span></td><td>SnapKV, PyramidKV, Ada-KV, HeadKV</td><td>arXiv 2404.14469, 2406.02069, 2407.11550, 2410.19258</td></tr>
+<tr><td>Input preparation</td><td><span class="tag t-own">own</span></td><td>Builds prompts, filters by length, freezes token IDs and hashes</td><td><code>prepare_main_inputs.py</code></td></tr>
+<tr><td>Frozen runner</td><td><span class="tag t-own">own</span></td><td>Runs all five methods with identical settings; enforces the equal 16 MiB budget; records answers, memory and timing; checked resume</td><td><code>run_pilot.py</code>, <code>ice/experiment.sbatch</code></td></tr>
+<tr><td>Budget calibration</td><td><span class="tag t-own">own</span></td><td>Chooses each method's capacity setting so that all four store the same bytes (SnapKV 128, PyramidKV 117, Ada-SnapKV 128, HeadKV 120 positions as nominal setting)</td><td>calibration run + <code>calibration_gate.json</code></td></tr>
+<tr><td>Scoring and audits</td><td><span class="tag t-own">own</span></td><td>Wraps the official metric; verifies budgets, cache shapes, trace validity and file hashes</td><td><code>score_experiment.py</code>, <code>audit_experiment.py</code>, <code>audit_trace_experiment.py</code></td></tr>
+<tr><td>Trace recorder</td><td><span class="tag t-ext">extension</span></td><td>Observes the Factory selection functions (<code>_select_topk_kv</code>, <code>AdaKVCluster.update_kv</code>, <code>HeadKVCluster.update_kv</code>) and saves, per layer and KV head, the kept positions and all candidate scores, without changing the Factory math</td><td><code>kv_trace.py</code></td></tr>
+<tr><td>Evidence-swap runner</td><td><span class="tag t-ext">extension</span></td><td>Inside the method's own selection, replaces its lowest-scored kept rows with evicted evidence positions (or random positions); cache size and code path unchanged</td><td><code>swap_runner.py</code></td></tr>
+<tr><td>Example-level analysis</td><td><span class="tag t-own">own</span></td><td>Candidate table, correctness labels, token-level evidence alignment, retention by layer and head, figures, final tables</td><td><code>example_level_analysis/multifieldqa/scripts/</code></td></tr>
+</table>
+
+<!-- ============================ 3. DATASETS ============================ -->
+<h2>3. Datasets and data structures</h2>
+<h3>3.1 Dataset used</h3>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Dataset</td><td>LongBench v1, task <code>multifieldqa_en</code>: single-document question answering over long documents from several fields (Wikipedia, scientific papers, legal and technical documents, manuals, web pages)</td></tr>
+<tr><td>Total size</td><td>150 questions, each with its own document (file 4.5 MB; document length median 31,376 characters, maximum 64,118)</td></tr>
+<tr><td>Used</td><td>92 questions whose full prompt fits in 8,128 tokens (model limit 8,192 minus 64 output tokens); prompt length 1,345 to 8,079 tokens (median 4,726)</td></tr>
+<tr><td>Analysed in depth</td><td>9 questions (3 easy, 3 medium, 3 hard), selected as described in §4.2</td></tr>
+<tr><td>Training data</td><td><b>None.</b> This is an inference-only study: no model is trained or fine-tuned. The only learned inputs are the released model weights and HeadKV's released head-importance table (one score per layer and query head), which the HeadKV authors computed offline.</td></tr>
+</table>
+
+<h3>3.2 Data structure of one dataset record</h3>
+<pre>{
+  "_id":      "420ce59c7a0c084e938dd69dfacf59f61ac3ebbd237780c8",   // question ID used everywhere
+  "dataset":  "multifieldqa_en",   "language": "en",   "all_classes": null,
+  "input":    "What was the population of McPherson County according to the 2020 census?",
+  "context":  "McPherson County (standard abbreviation: MP) is a county located in the U.S. state of Kansas.
+               As of the 2020 census, the county population was 30,223. The largest city ... (full document)",
+  "answers":  ["30,223."],          // one or more reference answers
+  "length":   ...                   // LongBench word count of the context
+}</pre>
+<p>Model input = <code>&lt;|begin_of_text|&gt;&lt;|start_header_id|&gt;user&lt;|end_header_id|&gt;</code> "Read the following text and answer briefly. {context} Now, answer the following question based on the above text, only give me the answer and do not output any other words. Question: {input} Answer:" <code>&lt;|eot_id|&gt;&lt;|start_header_id|&gt;assistant&lt;|end_header_id|&gt;</code></p>
+
+<h3>3.3 Five example test queries</h3>
+<table>
+<tr><th class="n">#</th><th>Question (input)</th><th>Reference answer(s)</th><th class="n">Prompt tokens</th><th>Document type</th></tr>
+<tr><td class="n">29</td><td>What was the population of McPherson County according to the 2020 census?</td><td>30,223.</td><td class="n">3,071</td><td>Wikipedia article</td></tr>
+<tr><td class="n">30</td><td>What models were used for dialect identification?</td><td>BERT, RoBERTa, ELECTRA, GPT-2, and XLM-RoBERTa.</td><td class="n">3,181</td><td>Shared-task paper</td></tr>
+<tr><td class="n">40</td><td>How does the framework capture the reduced-order dynamics?</td><td>By using a propagator in the latent space.</td><td class="n">3,871</td><td>Machine-learning paper</td></tr>
+<tr><td class="n">50</td><td>What are the titles of one of Kam W. Leong's publications in Journal of Controlled Release?</td><td>Sustained viral gene delivery through core-shell fibers and Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles.</td><td class="n">4,823</td><td>Publication list</td></tr>
+<tr><td class="n">70</td><td>Who was Ralph Rokebye's brother?</td><td>Sir Richard.</td><td class="n">6,618</td><td>Alumni register</td></tr>
+</table>
+<p class="small">Training examples cannot be listed because there is no training data (§3.1).</p>
+
+<h3>3.4 Data structures produced by the system</h3>
+<div class="two">
+<div>
+<p class="lbl">Answer record (one per question and method)</p>
+<pre>{
+ "method": "headkv",
+ "id": "47b9dbb6...913f21b6a",
+ "status": "ok",
+ "prediction": "By using a propagator in the latent
+   space, which is a continuous ODE in the complex plane.",
+ "input_token_count": 3871,
+ "generated_token_ids": [...],
+ "generated_token_count": 22,
+ "termination_reason": "eos",
+ "kv": {"prefill": {per-layer K/V shapes and bytes}},
+ "gpu_memory": {...},
+ "slurm_job_id": "6788672"
+}</pre>
+</div>
+<div>
+<p class="lbl">Retention trace (one per question and compressed method)</p>
+<pre>{
+ "method": "headkv", "input_token_count": 3871,
+ "layer_count": 32, "stored_head_count": 8,
+ "window_size": 8, "decode_eviction": false,
+ "layers": [ ... {
+   "layer_index": 14,
+   "allocation": {"mode": "fixed_importance_table",
+     "head_capacity_row...": [280,192,2,245,567,426,90,630]},
+   "heads": [ {
+     "kv_head": 0, "prefill_capacity": 288,
+     "historical_positions": [0,1,2,3,3848,...],  // 280
+     "recent_positions": [3863, ..., 3870],       // 8
+     "candidate_scores": [...]                    // 3,863
+   }, ... ] } ... ]
+}</pre>
+</div>
+</div>
+
+<!-- ============================ 4. RESULTS ============================ -->
+<h2>4. Experimental results</h2>
+<h3>4.1 Experimental setup</h3>
+<table>
+<tr><th style="width:25%">Item</th><th>Setting</th></tr>
+<tr><td>Hardware / software</td><td>One NVIDIA A100 80GB PCIe on PACE ICE; Python 3.11.9, PyTorch 2.4.1 + CUDA 12.1, Transformers 4.44.2, FlashAttention 2.6.3</td></tr>
+<tr><td>Model</td><td>Meta-Llama-3-8B-Instruct, revision 8afb486c, BF16, no quantization</td></tr>
+<tr><td>Decoding</td><td>Greedy, batch 1, at most 64 new tokens, stop at end-of-text tokens; fresh cache for every question</td></tr>
+<tr><td>Existing methods compared</td><td>FullKV (no compression, control) and four compression methods from KVCache-Factory: SnapKV, PyramidKV, Ada-SnapKV, HeadKV-R2</td></tr>
+<tr><td>Shared selection settings</td><td>Observation window 8 tokens, max-pool kernel 7, scores averaged over the 4 query heads of each KV head</td></tr>
+<tr><td>Budget</td><td>16 MiB (16,777,216 bytes ±0.5%) of key/value tensors after prefill for every compressed method, measured on the real tensors. This equals 128 positions per KV head on average (120 chosen + 8 most recent). FullKV for these prompts is 168 to 1,010 MiB, so the compressed caches hold about 1.6% to 9.5% of each prompt.</td></tr>
+<tr><td>Metric</td><td>Official LongBench QA-F1 (word overlap, best over references), plus a manual correctness label (§4.2)</td></tr>
+<tr><td>Run</td><td><code>main_16mib_trace_20261103</code>, Slurm job 6788672: 92 questions × 5 methods = 460 answers, 368 compressed traces; all audits passed</td></tr>
+</table>
+
+<h3>4.2 Correctness rule and selection of the nine examples</h3>
+<p>The rule was fixed before selection. <b>Correct</b>: the answer states every element the reference requires (or a valid paraphrase or format), names the same entity or value, and adds nothing that contradicts the reference or the document. <b>Partial</b>: some but not all required elements. <b>Incorrect</b>: a different entity, value or relation, or the required element missing. Only "correct" counts as a success. F1 is reported but not used as a threshold, because it misjudges short or reformatted answers: a fully correct <code>V -, V 0, V +</code> scores 25, and a wrong person, <code>Sir Richard Rolle</code>, scores 80.</p>
+<p>Difficulty = number of correct answers among the four compressed methods: easy 4/4, medium 2-3/4, hard 0-1/4. FullKV does not count but is correct on all nine. I read all 92 questions with their five answers, excluded those where all five answers are identical (41) and those where FullKV is wrong or partial, labelled the remaining candidates, and chose for diversity: easy examples at different evidence positions; medium examples with different failing methods and one 2/2 split; hard examples with one 0/4 example and two 1/4 examples won by different methods. Unselected candidates and the reasons are listed in <code>selection_manifest.json</code>.</p>
+
+<h3>4.3 Measurement 1: answer quality on all 92 questions (context for the selection)</h3>
+<table>
+<tr><th>Method</th><th class="n">Mean QA-F1 (92 questions)</th><th class="n">Answers token-identical to FullKV</th></tr>
+<tr><td>FullKV</td><td class="n">47.18</td><td class="n">92 / 92</td></tr>
+<tr><td>SnapKV</td><td class="n">46.21</td><td class="n">49 / 92</td></tr>
+<tr><td>PyramidKV</td><td class="n">44.39</td><td class="n">49 / 92</td></tr>
+<tr><td>Ada-SnapKV</td><td class="n">46.39</td><td class="n">46 / 92</td></tr>
+<tr><td>HeadKV-R2</td><td class="n">46.00</td><td class="n">51 / 92</td></tr>
+</table>
+<p>The averages are within 3 F1 points of FullKV, yet roughly half of all answers change under compression. Averages hide which questions break and why. That is the reason for the example-level analysis.</p>
+
+<h3>4.4 Measurement 2: how each method spends the same 16 MiB</h3>
+<figure><img src="../multifieldqa/figures/allocation_by_method.png" style="width:100%"></figure>
+<p class="cap">Figure 4.1. Kept positions per (layer, KV head), log scale, for one input (M3). HeadKV's pattern is identical for every input; Ada-SnapKV's changes slightly per input.</p>
+<table>
+<tr><th>Method</th><th>Allocation rule</th><th class="n">Slots per head</th><th class="n">Question tokens kept (share of 256 heads)</th><th class="n">Slots spent on last 5% of prompt</th></tr>
+<tr><td>SnapKV</td><td>Same 120 positions for every head in every layer</td><td class="n">120</td><td class="n">91-97%</td><td class="n">40-57%</td></tr>
+<tr><td>PyramidKV</td><td>Linear layer schedule: 213 per head in layer 0 down to 27 in layer 31</td><td class="n">27-213</td><td class="n">84-95%</td><td class="n">41-60%</td></tr>
+<tr><td>Ada-SnapKV</td><td>About 960 slots per layer; the 8 heads compete for them by score on this input (floor 24 per head)</td><td class="n">27-360</td><td class="n">91-98%</td><td class="n">37-53%</td></tr>
+<tr><td>HeadKV-R2</td><td>Fixed per-head budgets from a precomputed retrieval/reasoning importance table</td><td class="n">2-728</td><td class="n">49-62%</td><td class="n">19-28%</td></tr>
+</table>
+<div class="box"><b>Observed: all four methods rank tokens identically.</b> For every evidence passage in this report, the rank of its best-scored token within a head is the same for all four methods. Prefill attention is computed on the full prompt before eviction, so the scores are shared, and <b>the main difference between the methods is the budget allocation</b>. Ada-SnapKV and HeadKV-R2 also run through a different cache code path in the Factory code. For Ada-SnapKV, an equal-split control gave SnapKV's answers in 551 of 552 cases, so its code path does not change the answers. For HeadKV-R2, I did not test this separately. The 8-token observation window is <code>?\nAnswer:&lt;|eot_id|&gt;&lt;|start_header_id|&gt;assistant&lt;|end_header_id|&gt;\n\n</code>: it contains no content word of the question.</div>
+
+<h3>4.5 Measurements 3 and 4: correctness, evidence retention and interventions</h3>
+<table>
+<tr><th></th><th class="n">#</th><th>Question (short)</th><th class="n">Tokens</th><th>Evidence at</th><th>FullKV</th><th>SnapKV</th><th>PyramidKV</th><th>Ada-SnapKV</th><th>HeadKV-R2</th><th>Correct</th></tr>
+<tr><td>E1</td><td class="n">29</td><td>2020 population of McPherson County</td><td class="n">3,071</td><td>1%</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>4/4</td></tr>
+<tr><td>E2</td><td class="n">54</td><td>Effect of sunlight on VR lenses</td><td class="n">5,289</td><td>62%</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>4/4</td></tr>
+<tr><td>E3</td><td class="n">82</td><td>What basing water rates on usage reflected</td><td class="n">7,489</td><td>91%</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>4/4</td></tr>
+<tr><td>M1</td><td class="n">63</td><td>Max velocity vs. blob amplitude</td><td class="n">6,298</td><td>45%</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td>3/4</td></tr>
+<tr><td>M2</td><td class="n">56</td><td>Three subsets of parameter space V</td><td class="n">5,466</td><td>75%</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td>3/4</td></tr>
+<tr><td>M3</td><td class="n">30</td><td>Models used for dialect identification</td><td class="n">3,181</td><td>46%, 49%</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td>2/4</td></tr>
+<tr><td>H1</td><td class="n">50</td><td>A Journal of Controlled Release paper</td><td class="n">4,823</td><td>32%, 42%</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td><b>0/4</b></td></tr>
+<tr><td>H2</td><td class="n">40</td><td>How reduced-order dynamics are captured</td><td class="n">3,871</td><td>35%</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="ok">✓</td><td>1/4</td></tr>
+<tr><td>H3</td><td class="n">70</td><td>Ralph Rokebye's brother</td><td class="n">6,618</td><td>1-2%</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td>1/4</td></tr>
+</table>
+<p class="cap">Table 4.1 (measurement 3). Correctness of all five methods on the nine examples. "Evidence at" = position of the answer passage as a share of the prompt.</p>
+
+<table>
+<tr><th>Ex.</th><th>Answer-critical words</th><th class="n">SnapKV</th><th class="n">PyramidKV</th><th class="n">Ada-SnapKV</th><th class="n">HeadKV-R2</th><th class="n">Score rank</th></tr>
+<tr><td>E1</td><td>"30,223"</td><td class="n">39%</td><td class="n">35%</td><td class="n">38%</td><td class="n">36%</td><td class="n">328</td></tr>
+<tr><td>E2</td><td>"yellow spot damage"</td><td class="n">38%</td><td class="n">38%</td><td class="n">38%</td><td class="n">37%</td><td class="n">973</td></tr>
+<tr><td>E3</td><td>"fairness"</td><td class="n">39%</td><td class="n">35%</td><td class="n">37%</td><td class="n">35%</td><td class="n">333</td></tr>
+<tr><td>M1</td><td>"square root"</td><td class="n">9%</td><td class="n bad">7%</td><td class="n">11%</td><td class="n">13%</td><td class="n">1,940</td></tr>
+<tr><td>M2</td><td>"V +" / "V −"</td><td class="n bad">28 / 19%</td><td class="n">26 / 17%</td><td class="n">29 / 21%</td><td class="n">29 / 24%</td><td class="n">916 / 1,039</td></tr>
+<tr><td>M3</td><td>"GPT-2"</td><td class="n bad">18%</td><td class="n">14%</td><td class="n bad">21%</td><td class="n">26%</td><td class="n">385</td></tr>
+<tr><td>H1</td><td>title "Gene transfer to hemophilia A mice"</td><td class="n bad">10%</td><td class="n bad">9%</td><td class="n bad">12%</td><td class="n bad">15%</td><td class="n">1,277</td></tr>
+<tr><td>H2</td><td>"latent space" (distractor "complex plane")</td><td class="n bad">20% (24%)</td><td class="n bad">19% (20%)</td><td class="n bad">21% (23%)</td><td class="n">23% (25%)</td><td class="n">1,943</td></tr>
+<tr><td>H3</td><td>"brother of Sir Richard" (distractor "(Sir) Henry")</td><td class="n">25% (17%)</td><td class="n bad">21% (16%)</td><td class="n bad">25% (20%)</td><td class="n bad">27% (20%)</td><td class="n">828</td></tr>
+</table>
+<p class="cap">Table 4.2 (measurement 4). Share of the 256 (layer, KV head) pairs that keep at least one token of the answer-critical words; red = that method answered incorrectly. Score rank = median over heads of the best rank of those words under the shared score (1 = highest), to compare with about 120 slots per head.</p>
+<figure><img src="../multifieldqa/figures/summary_evidence_retention.png" style="width:48%"></figure>
+<p class="cap">Figure 4.2. Share of heads keeping any token of the main evidence sentence. Correct (✓) and incorrect (✗) values overlap: <b>this coarse count does not separate success from failure</b>, so the per-example analysis also looks at which layers keep the words and at the intervention results.</p>
+
+<table>
+<tr><th>Ex.</th><th>Method</th><th>Unchanged answer</th><th>Evidence restored</th><th>Random restored (5 seeds)</th></tr>
+<tr><td>M1</td><td>PyramidKV</td><td>…proportional to the amplitude of the blob or depletion.</td><td class="ok">The square root of the amplitude.</td><td>4 of 5 also give the correct answer</td></tr>
+<tr><td>M2</td><td>SnapKV</td><td>V -, V 0, V -</td><td class="ok">V + , V 0 , V −</td><td>5 of 5 stay wrong</td></tr>
+<tr><td>M3</td><td>SnapKV</td><td>XLM-RoBERTa, BERT, RoBERTa, XLM-RoBERTa, ELECTRA</td><td class="ok">XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa.</td><td>5 of 5 wrong (repetition loops)</td></tr>
+<tr><td>M3</td><td>Ada-SnapKV</td><td>… ELECTRA, GPT-3, GPT-4, GPT-5</td><td class="ok">XLM-RoBERTa, BERT, ELECTRA, RoBERTa, GPT-2</td><td>5 of 5 wrong</td></tr>
+<tr><td>H1</td><td>all four</td><td>invented titles</td><td class="ok">correct title in all four</td><td>20 of 20 wrong</td></tr>
+</table>
+<p class="cap">Table 4.3 (measurement 5). Evidence-swap intervention (same run settings): the evicted evidence, or the same number of random positions, replaces the method's lowest-scored kept rows; the cache size stays the same. The unchanged re-run reproduced every stored answer token for token.</p>
+
+<!-- ============================ 4.6 EXAMPLES ============================ -->
+<h3>4.6 The nine examples</h3>
+<p class="small">Each example has the question, the reference answer, the evidence passage and one table with one row per method. The "Key words kept" column comes from the saved traces. It gives the share of all 256 (layer, KV head) pairs that keep at least one token of the answer-critical words. The three numbers in brackets give the number of heads that keep them in the early layers 0-9 (80 heads), the middle layers 10-21 (96 heads) and the late layers 22-31 (80 heads). FullKV keeps everything, so it has no number. Each head of a compressed method keeps about 120 prompt tokens on average. "Rank" is the median position of the key words in the shared selection score (1 = highest). Full documents, token IDs and per-head data are in <code>selected_examples.json</code> and <code>traces/</code>.</p>
+
+<!-- E1 -->
+<div class="exhead">E1 · Easy (4 of 4 correct) · #29 · 3,071 tokens · ID 420ce59c…237780c8</div>
+<p><b>Question:</b> What was the population of McPherson County according to the 2020 census? <b>Reference:</b> "30,223."<br><b>Evidence</b> (tokens 37-53, at 1% of the prompt): "As of the 2020 census, the county population was 30,223." <b>Key words:</b> "30,223" (rank 328).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>Key words kept</th></tr>
+<tr><td>FullKV</td><td>30,223</td><td class="n">100</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>30,223</td><td class="n">100</td><td class="ok">Correct</td><td>39% (5 / 56 / 39)</td></tr>
+<tr><td>PyramidKV</td><td>30,223</td><td class="n">100</td><td class="ok">Correct</td><td>35% (7 / 56 / 27)</td></tr>
+<tr><td>Ada-SnapKV</td><td>30,223</td><td class="n">100</td><td class="ok">Correct</td><td>38% (5 / 55 / 36)</td></tr>
+<tr><td>HeadKV-R2</td><td>30,223</td><td class="n">100</td><td class="ok">Correct</td><td>36% (7 / 51 / 33)</td></tr></table>
+<p class="why"><b>Why every method succeeds</b></p>
+<ul class="why">
+<li>The answer is one number. The document states it once, in its first sentence.</li>
+<li>The question repeats the words of the evidence ("2020 census", "population").</li>
+<li>Every method keeps "30,223" in about 90 of the 256 heads. The allocation differences change this by only a few heads, so all five answers are identical.</li>
+<li>A position at the very start of a 3,071-token prompt does not hurt.</li>
+</ul>
+
+<!-- E2 -->
+<div class="exhead">E2 · Easy (4 of 4 correct) · #54 · 5,289 tokens · ID 45e06726…2f346e33</div>
+<p><b>Question:</b> What may happen if the VR headset lenses are exposed to sunlight or strong light? <b>Reference:</b> "Exposure to sunlight or strong light may cause permanent yellow spot damage on the screen."<br><b>Evidence</b> (tokens 3,257-3,271, at 62%, safety section of a manual): "Exposure to directsunlight may cause permanent yellow spot damage on the screen." A similar warning at 65% talks about damage from strong light without the yellow spot. <b>Key words:</b> "yellow spot damage" (rank 973).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>Key words kept</th></tr>
+<tr><td>FullKV</td><td>Permanent yellow spot damage on the screen.</td><td class="n">60</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>Permanent yellow spot damage on the screen.</td><td class="n">60</td><td class="ok">Correct</td><td>38% (6 / 60 / 32)</td></tr>
+<tr><td>PyramidKV</td><td>Permanent yellow spot damage on the screen.</td><td class="n">60</td><td class="ok">Correct</td><td>38% (7 / 61 / 29)</td></tr>
+<tr><td>Ada-SnapKV</td><td>Permanent yellow spot damage on the screen.</td><td class="n">60</td><td class="ok">Correct</td><td>38% (7 / 57 / 34)</td></tr>
+<tr><td>HeadKV-R2</td><td>Permanent yellow spot damage on the screen.</td><td class="n">60</td><td class="ok">Correct</td><td>37% (7 / 55 / 32)</td></tr></table>
+<p class="why"><b>Why every method succeeds</b></p>
+<ul class="why">
+<li>"yellow spot damage" is a distinctive phrase. It occurs only in the evidence sentence.</li>
+<li>All four methods keep it in 37-38% of heads. Their middle-layer counts (55-61 of 96 heads) are almost equal.</li>
+<li>The similar warning at 65% is kept by 9-21% of heads. It does not change any answer, because it does not contain the answer.</li>
+<li>F1 is only 60 because the answer leaves out the condition that the question already gives. The answer is correct.</li>
+</ul>
+
+<!-- E3 -->
+<div class="exhead">E3 · Easy (4 of 4 correct) · #82 · 7,489 tokens · ID 8fbf0a65…f08de826</div>
+<p><b>Question:</b> What did the decision to base the water rates on usage reflect? <b>Reference:</b> "Fairness."<br><b>Evidence</b> (tokens 6,824-6,840, at 91%): "I think the decision that was made to base it on usage was out of fairness." <b>Key words:</b> "fairness" (rank 333).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>Key words kept</th></tr>
+<tr><td>FullKV</td><td>Out of fairness.</td><td class="n">50</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>Out of fairness.</td><td class="n">50</td><td class="ok">Correct</td><td>39% (7 / 59 / 33)</td></tr>
+<tr><td>PyramidKV</td><td>Out of fairness.</td><td class="n">50</td><td class="ok">Correct</td><td>35% (8 / 60 / 22)</td></tr>
+<tr><td>Ada-SnapKV</td><td>Out of fairness.</td><td class="n">50</td><td class="ok">Correct</td><td>37% (7 / 58 / 29)</td></tr>
+<tr><td>HeadKV-R2</td><td>Out of fairness.</td><td class="n">50</td><td class="ok">Correct</td><td>35% (7 / 55 / 28)</td></tr></table>
+<p class="why"><b>Why every method succeeds</b></p>
+<ul class="why">
+<li>This is the longest of the nine prompts. The compressed caches keep only 1.7% of its tokens. Length alone does not make a question hard.</li>
+<li>The answer is one word in one sentence, about 630 tokens before the question.</li>
+<li>HeadKV spends only 25% of its slots on the last 5% of the prompt (the others spend 47-55%). The evidence is not in that region, so HeadKV still keeps "fairness" as often as the others.</li>
+</ul>
+
+<!-- M1 -->
+<div class="exhead">M1 · Medium (3 of 4 correct; PyramidKV fails) · #63 · 6,298 tokens · ID 7a503a81…3326f3</div>
+<p><b>Question:</b> What is the relationship between the maximum velocity and the amplitude of the blob or depletion? <b>Reference:</b> "The maximum velocity scales with the square root of the amplitude."<br><b>Evidence</b> (tokens 2,866-2,884, at 45%): "This equation predicts a square root dependence of the center of mass velocity on amplitude and size." <b>Competing text</b> (at 47%): the paper also discusses a <i>linear</i> scaling for compressible flows. <b>Key words:</b> "square root" (rank 1,940); competing "linear scaling" (rank 2,017).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>"square root" kept</th></tr>
+<tr><td>FullKV</td><td>The maximum velocity is proportional to the square root of the amplitude for large amplitudes, and is linearly proportional to the amplitude for small amplitudes.</td><td class="n">41.4</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>The maximum velocity is proportional to the square root of the amplitude.</td><td class="n">70.6</td><td class="ok">Correct</td><td>9% (0 / 15 / 9)</td></tr>
+<tr><td>PyramidKV</td><td>The maximum velocity is proportional to the amplitude of the blob or depletion.</td><td class="n">44.4</td><td class="bad">Incorrect</td><td class="bad">7% (0 / 13 / 6)</td></tr>
+<tr><td>Ada-SnapKV</td><td>The maximum velocity is proportional to the square root of the amplitude.</td><td class="n">70.6</td><td class="ok">Correct</td><td>11% (0 / 17 / 11)</td></tr>
+<tr><td>HeadKV-R2</td><td>The maximum velocity is proportional to the square root of the amplitude.</td><td class="n">70.6</td><td class="ok">Correct</td><td>13% (1 / 23 / 10)</td></tr></table>
+<p class="why"><b>Why PyramidKV fails</b></p>
+<ul class="why">
+<li>All five answers are the same up to "proportional to the". The next word decides the answer: "square" or "amplitude".</li>
+<li>The "square root" sentence has a low score. Its rank is 1,940, and a head keeps only about 120 tokens. So every compressed method keeps it in few heads (7-13%).</li>
+<li>PyramidKV keeps it in the fewest heads: 7% in total and only 6 of the 80 late-layer heads. The other methods keep it in 9-11 late-layer heads.</li>
+<li>This follows from PyramidKV's rule. It gives layers 22-31 only 27 to 81 slots per head, much less than the 120 of SnapKV.</li>
+<li>The competing "linear scaling" text is also weak in every cache (3-9% of heads). So neither relation is strong, and the choice is close.</li>
+<li><b>Test (Experiment 4):</b> I put the evicted evidence back into PyramidKV's cache. The answer becomes "The square root of the amplitude." (correct). But 4 of 5 random replacements of the same size also give the correct answer.</li>
+<li><b>Conclusion:</b> PyramidKV fails on a fragile near-tie. Almost any small change in the kept tokens flips it. The failure is real, but it is not caused only by the loss of this one sentence.</li>
+</ul>
+
+<!-- M2 -->
+<div class="exhead">M2 · Medium (3 of 4 correct; SnapKV fails) · #56 · 5,466 tokens · ID 60c66572…6406b</div>
+<p><b>Question:</b> What are the three subsets into which the parameter space V is divided? <b>Reference:</b> "The three subsets are V+, V0, and V-, determined by the Kullback-Leibler information distance."<br><b>Evidence</b> (tokens 4,102-4,132, at 75%): "Next we shall divide the parameter space V into three subsets V + , V 0 and V − by the Kullback-Leibler information distance." <b>Key words:</b> "V +" (rank 916) and "V −" (rank 1,039).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>"V +" kept / "V −" kept</th></tr>
+<tr><td>FullKV</td><td>V -, V 0, V +</td><td class="n">25.0</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>V -, V 0, V -</td><td class="n">25.0</td><td class="bad">Incorrect</td><td class="bad">28% (4 / 41 / 27) / 19% (2 / 39 / 8)</td></tr>
+<tr><td>PyramidKV</td><td>V -, V 0, V +</td><td class="n">25.0</td><td class="ok">Correct</td><td>26% (6 / 41 / 19) / 17% (4 / 36 / 3)</td></tr>
+<tr><td>Ada-SnapKV</td><td>V +, V 0, V -</td><td class="n">25.0</td><td class="ok">Correct</td><td>29% (5 / 39 / 29) / 21% (3 / 36 / 16)</td></tr>
+<tr><td>HeadKV-R2</td><td>V+, V0, V-</td><td class="n">40.0</td><td class="ok">Correct</td><td>29% (8 / 42 / 25) / 24% (4 / 43 / 15)</td></tr></table>
+<p class="why"><b>Why SnapKV fails</b></p>
+<ul class="why">
+<li>The answer is three short symbols. They differ only in one sign token: "+", "0" or "−". The model must copy each sign exactly.</li>
+<li>SnapKV writes "V −" twice and loses "V +". It does not invent a new symbol. It repeats one that it has.</li>
+<li>SnapKV keeps "V +" in 28% of heads. PyramidKV keeps it in fewer heads (26%) and still answers correctly. So the number of heads does not explain this failure.</li>
+<li><b>Test (Experiment 4):</b> I put SnapKV's evicted evidence positions back. The answer becomes "V + , V 0 , V −" (correct). All 5 random replacements of the same size still give "V -, V 0, V -".</li>
+<li><b>Conclusion:</b> SnapKV fails because it evicted evidence positions. The test restored them in all heads at once, so it does not show which heads matter.</li>
+<li><b>Hypothesis (not tested):</b> which heads hold the sign tokens matters more than how many. SnapKV gives every head the same 120 slots. The other three methods change the per-head budgets, so a different set of heads holds "+".</li>
+<li>F1 gives 25 to correct answers here. F1 cannot judge this question.</li>
+</ul>
+
+<!-- M3 -->
+<div class="exhead">M3 · Medium (2 of 4 correct; SnapKV and Ada-SnapKV fail) · #30 · 3,181 tokens · ID 635ad5e3…7f4a8466</div>
+<p><b>Question:</b> What models were used for dialect identification? <b>Reference:</b> "BERT, RoBERTa, ELECTRA, GPT-2, and XLM-RoBERTa."<br><b>Evidence:</b> two complete lists, at 46% ("…several pretrained models like XLM-RoBERTa, BERT, ELECTRA, GPT-2 and RoBERTa.") and at 49% ("…XLM-RoBERTa, BERT, ELECTRA, RoBERTa and GPT- 2."). <b>Competing text</b> (at 25%): "autoregressive models like GPT and GPT-2". <b>Key words:</b> "GPT-2" in the first list (rank 385).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>"GPT-2" kept</th></tr>
+<tr><td>FullKV</td><td>XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa</td><td class="n">100</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>XLM-RoBERTa, BERT, RoBERTa, XLM-RoBERTa, ELECTRA</td><td class="n">72.7</td><td class="bad">Incorrect</td><td class="bad">18% (0 / 18 / 28)</td></tr>
+<tr><td>PyramidKV</td><td>XLM-RoBERTa, BERT, RoBERTa, ELECTRA, GPT-2</td><td class="n">90.9</td><td class="ok">Correct</td><td>14% (1 / 18 / 17)</td></tr>
+<tr><td>Ada-SnapKV</td><td>XLM-RoBERTa, BERT, RoBERTa, ELECTRA, GPT-3, GPT-4, GPT-5</td><td class="n">61.5</td><td class="bad">Incorrect</td><td class="bad">21% (1 / 20 / 33)</td></tr>
+<tr><td>HeadKV-R2</td><td>XLM-RoBERTa, BERT, ELECTRA, GPT-2, RoBERTa</td><td class="n">90.9</td><td class="ok">Correct</td><td>26% (0 / 39 / 28)</td></tr></table>
+<p class="why"><b>Why SnapKV fails</b></p>
+<ul class="why">
+<li>The answer is a list of five names. SnapKV writes four correct names, then repeats "XLM-RoBERTa" in place of "GPT-2".</li>
+<li>SnapKV keeps "GPT-2" in only 18 of the 96 middle-layer heads. HeadKV keeps it in 39.</li>
+<li>The model does not stop at four names. It fills the fifth place with a name that it already has.</li>
+</ul>
+<p class="why"><b>Why Ada-SnapKV fails</b></p>
+<ul class="why">
+<li>Ada-SnapKV writes the four other names, then "GPT-3, GPT-4, GPT-5". These names are not in the document.</li>
+<li>It keeps "GPT-2" in 21% of heads, more than SnapKV. But the extra copies are in the late layers (33 of 80). In the middle layers it keeps only 20 of 96, about the same as SnapKV.</li>
+<li>The model has the pattern "GPT-" but not the exact item, so it continues the pattern with version numbers.</li>
+<li>The competing "GPT and GPT-2" text at 25% is kept by almost no head (0-6%). It is not the cause.</li>
+</ul>
+<p class="why"><b>Test and conclusion</b></p>
+<ul class="why">
+<li><b>Test (Experiment 4):</b> with the evicted evidence put back, both methods list all five models. SnapKV: "XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa." Ada-SnapKV: "XLM-RoBERTa, BERT, ELECTRA, RoBERTa, GPT-2". None of the 10 random replacements gives a correct list.</li>
+<li><b>Conclusion:</b> both failures come from evicted evidence. A list answer fails one item at a time. The lost item becomes a duplicate or an invented item.</li>
+<li><b>Not explained:</b> PyramidKV keeps "GPT-2" in the fewest heads (14%) and still answers correctly.</li>
+</ul>
+
+<!-- H1 -->
+<div class="exhead">H1 · Hard (0 of 4 correct; the required zero-success example) · #50 · 4,823 tokens · ID edbbdb97…b514770878</div>
+<p><b>Question:</b> What are the titles of one of Kam W. Leong's publications in Journal of Controlled Release? <b>Reference:</b> "Sustained viral gene delivery through core-shell fibers and Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles."<br><b>Evidence:</b> a long publication list ("Leong, K. W." occurs 52 times). Only two entries are in this journal: at 42% ("…Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release, vol. 132 no. 3 (2008)…") and at 32% ("…Sustained viral gene delivery through core-shell fibers, Journal of Controlled Release, vol. 139 no. 1 (2009)…"). <b>Key words:</b> the title "Gene transfer to hemophilia A mice" (rank 1,277) and the journal name in each entry.</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>Title kept / journal name kept (42% entry, 32% entry)</th></tr>
+<tr><td>FullKV</td><td>Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release, vol. 132 no. 3 (2008), pp. 252-259</td><td class="n">53.7</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>Gene Therapy and Gene Regulation</td><td class="n">25.0</td><td class="bad">Incorrect</td><td class="bad">10% (0 / 10 / 15) / 19%, 6%</td></tr>
+<tr><td>PyramidKV</td><td>Gene Therapy and Gene Regulation</td><td class="n">25.0</td><td class="bad">Incorrect</td><td class="bad">9% (0 / 7 / 15) / 16%, 5%</td></tr>
+<tr><td>Ada-SnapKV</td><td>Gene Therapy and Gene Regulation</td><td class="n">25.0</td><td class="bad">Incorrect</td><td class="bad">12% (0 / 11 / 20) / 20%, 7%</td></tr>
+<tr><td>HeadKV-R2</td><td>Gene transfer to hemophilia B mice using a self-inactivating retroviral vector.</td><td class="n">34.5</td><td class="bad">Incorrect</td><td class="bad">15% (0 / 22 / 16) / 23%, 12%</td></tr></table>
+<figure><img src="../multifieldqa/figures/H1_evidence_tokens.png" style="width:78%"></figure>
+<p class="cap">Figure 4.3. H1: share of the 256 heads that keep each token around the hemophilia entry (green = evidence).</p>
+<p class="why"><b>Why SnapKV, PyramidKV and Ada-SnapKV fail</b></p>
+<ul class="why">
+<li>The model must do two steps. First it must find the entries by their journal name, among dozens of entries with the same form. Then it must copy the title that comes before the journal name.</li>
+<li>The title has a low score (rank 1,277). It is not kept evenly. Its first words, "Gene transfer to hem", are kept by 7-11% of heads. The rest, "ophilia A mice via oral delivery of FVIII", is kept by only 1.1-1.6% of heads.</li>
+<li>The second entry (at 32%) is almost gone: its journal name is kept by only 5-7% of heads.</li>
+<li>All three methods give the same answer: "Gene Therapy and Gene Regulation". This title is not in the document. The only "Gene Therapy" text in the document is the journal "Cancer Gene Therapy", and no head of these three methods keeps it. So the model does not copy this title. It invents it.</li>
+<li>SnapKV and Ada-SnapKV score tokens in the same way. Here they also make the same final choice.</li>
+</ul>
+<p class="why"><b>Why HeadKV-R2 fails, but comes closer</b></p>
+<ul class="why">
+<li>HeadKV keeps the most of the title: 22 of 96 middle-layer heads (the others 7-11), and 4.6% per token for the second part of the title (the others 1.1-1.6%).</li>
+<li>It is the only method that starts with the correct words: "Gene transfer to hemophilia". Then it writes "B" in place of "A" and invents the rest.</li>
+<li>So more kept title tokens give a longer correct start, but not the full title.</li>
+</ul>
+<p class="why"><b>Test and conclusion</b></p>
+<ul class="why">
+<li><b>Test (Experiment 4):</b> with the evicted evidence put back, all four methods give the correct title, for example "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles" (SnapKV). 20 random replacements (5 per method) give no correct title.</li>
+<li><b>Conclusion:</b> here the failure is caused by eviction. When the evidence is gone, the model does not say that it does not know. It writes a title that looks correct.</li>
+</ul>
+
+<!-- H2 -->
+<div class="exhead">H2 · Hard (1 of 4 correct; only HeadKV-R2 correct) · #40 · 3,871 tokens · ID 47b9dbb6…913f21b6a</div>
+<p><b>Question:</b> How does the framework capture the reduced-order dynamics? <b>Reference:</b> "By using a propagator in the latent space."<br><b>Evidence</b> (tokens 1,370-1,388, at 35%): "We employ a propagator in the latent space to capture the reduced-order dynamics of the system." <b>Competing text</b> (at 38%, about 100 tokens later): "…we are using the following continuous ODE in the complex plane". <b>Key words:</b> "latent space" (rank 1,943); competing "complex plane" (rank 748).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>"latent space" / "complex plane" kept</th></tr>
+<tr><td>FullKV</td><td>By employing a propagator in the latent space to capture the reduced-order dynamics of the system.</td><td class="n">55.6</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>By employing a propagator in the complex plane, which is a continuous ODE in the complex plane.</td><td class="n">31.6</td><td class="bad">Incorrect</td><td class="bad">20% (0 / 38 / 13) / 24% (0 / 35 / 26)</td></tr>
+<tr><td>PyramidKV</td><td>By employing a propagator in the complex plane, which is a continuous ODE in the complex plane.</td><td class="n">31.6</td><td class="bad">Incorrect</td><td class="bad">19% (0 / 40 / 8) / 20% (0 / 35 / 17)</td></tr>
+<tr><td>Ada-SnapKV</td><td>By employing a propagator in the complex plane, which is a continuous-time ODE in the complex plane, to capture the reduced-order dynamics.</td><td class="n">26.1</td><td class="bad">Incorrect</td><td class="bad">21% (0 / 37 / 18) / 23% (0 / 33 / 27)</td></tr>
+<tr><td>HeadKV-R2</td><td>By using a propagator in the latent space, which is a continuous ODE in the complex plane.</td><td class="n">63.2</td><td class="ok">Correct</td><td>23% (0 / 41 / 17) / 25% (1 / 40 / 22)</td></tr></table>
+<figure><img src="../multifieldqa/figures/H2_overview.png" style="width:56%"></figure>
+<p class="cap">Figure 4.4. H2: kept positions per layer (grey = number of the layer's 8 heads that keep a token in that region; green = evidence; red dashed = competing text), and heads that keep the evidence per layer.</p>
+<p class="why"><b>Why SnapKV, PyramidKV and Ada-SnapKV fail</b></p>
+<ul class="why">
+<li>The three wrong answers are the same as FullKV's answer up to "propagator in the". Then they write "complex plane" in place of "latent space".</li>
+<li>Both phrases are in the document, about 100 tokens apart, and both have the form "in the ___".</li>
+<li>"complex plane" has a much higher score than "latent space" (rank 748 against 1,943). So every method keeps the wrong phrase at least as often as the correct one.</li>
+<li>The difference is largest in the late layers. There SnapKV keeps "latent space" in 13 heads but "complex plane" in 26. PyramidKV: 8 against 17. Ada-SnapKV: 18 against 27.</li>
+<li>This is not a missing fact. The model chooses between two phrases that it has kept, and it chooses the wrong one.</li>
+</ul>
+<p class="why"><b>Why HeadKV-R2 succeeds</b></p>
+<ul class="why">
+<li>HeadKV keeps "latent space" only a little more often (23% against 19-21%). This small lead alone is not a good explanation.</li>
+<li>HeadKV spends its budget in a different way. It puts 24% of its slots near the evidence (the others 10-16%). It keeps each question token in only 56% of heads (the others 93-96%).</li>
+<li>HeadKV's answer also says "complex plane". It keeps both phrases but writes "latent space" first.</li>
+<li><b>Hypothesis (not tested):</b> more of the evidence sentence in the cache moves HeadKV's choice to "latent". The test would put HeadKV's per-head budgets into SnapKV for this input, or put the evidence back into SnapKV's cache.</li>
+</ul>
+
+<!-- H3 -->
+<div class="exhead">H3 · Hard (1 of 4 correct; only SnapKV correct) · #70 · 6,618 tokens · ID dee63735…bc8b3e341a4a</div>
+<p><b>Question:</b> Who was Ralph Rokebye's brother? <b>Reference:</b> "Sir Richard."<br><b>Evidence</b> (tokens 61-134, at 1-2%, start of an Oxford alumni register): "Rokebye, Ralph of Herts (? Yorks), gent. … See pedigree in Foster's Yorkshire Collection." followed by "Rokeby, William (brother of Sir Richard, treasurer of Ireland …)". <b>Competing text:</b> "Rolle, (Sir) Henry of Devon" (at 10%) and "Rolle, Richard s. Richard, of Cookeburye" (at 16%). <b>Key words:</b> "brother of Sir Richard" (rank 828); competing "(Sir) Henry" (rank 1,018).</p>
+<table class="ans"><tr><th>Method</th><th>Answer (verbatim)</th><th class="n">F1</th><th>Label</th><th>"brother of Sir Richard" / "(Sir) Henry" kept</th></tr>
+<tr><td>FullKV</td><td>Sir Richard Rokebye</td><td class="n">80.0</td><td class="ok">Correct</td><td>full cache</td></tr>
+<tr><td>SnapKV</td><td>Sir Richard Rokebye</td><td class="n">80.0</td><td class="ok">Correct</td><td>25% (0 / 36 / 28) / 17% (1 / 22 / 21)</td></tr>
+<tr><td>PyramidKV</td><td>Sir Henry Rokebye</td><td class="n">40.0</td><td class="bad">Incorrect</td><td class="bad">21% (1 / 36 / 18) / 16% (1 / 22 / 17)</td></tr>
+<tr><td>Ada-SnapKV</td><td>Sir Henry Rokebye</td><td class="n">40.0</td><td class="bad">Incorrect</td><td class="bad">25% (1 / 38 / 26) / 20% (1 / 26 / 24)</td></tr>
+<tr><td>HeadKV-R2</td><td>Sir Richard Rolle</td><td class="n">80.0</td><td class="bad">Incorrect</td><td class="bad">27% (2 / 41 / 25) / 20% (0 / 29 / 21)</td></tr></table>
+<p class="small"><b>Labels.</b> HeadKV's answer names a man from the Rolle family, a different person. I label it incorrect although its F1 is 80. If I accepted it, this example would be 2 of 4 (medium). The document does not state Ralph's brother directly. The benchmark answer uses the next entry (William, "brother of Sir Richard"). I keep the benchmark answer unchanged.</p>
+<p class="why"><b>Why PyramidKV fails</b></p>
+<ul class="why">
+<li>The answer depends on two neighbouring entries at the very start of a 6,618-token register. The model must link Ralph's entry to "brother of Sir Richard" in the next entry.</li>
+<li>The register has many similar entries: "Sir" followed by a first name. "(Sir) Henry" at 10% has the same form as the correct answer.</li>
+<li>PyramidKV keeps "brother of Sir Richard" in the fewest late-layer heads: 18 of 80, against 25-28 for the others.</li>
+<li>Its lead of the correct phrase over "(Sir) Henry" is small: 21% against 16%, 5 points (SnapKV: 8 points). It answers "Henry".</li>
+</ul>
+<p class="why"><b>Why Ada-SnapKV fails</b></p>
+<ul class="why">
+<li>Ada-SnapKV keeps the correct phrase as often as SnapKV (25%).</li>
+<li>But it moves slots between the heads of a layer, and it keeps "(Sir) Henry" more often than SnapKV: 20% against 17%. Its lead of the correct phrase is smaller (5 points against SnapKV's 8).</li>
+<li>It answers "Henry", like PyramidKV.</li>
+</ul>
+<p class="why"><b>Why HeadKV-R2 fails</b></p>
+<ul class="why">
+<li>HeadKV gets "Sir Richard" correct. It keeps the correct phrase in the most heads (27%).</li>
+<li>Then it takes the family name "Rolle" from the wrong entry. HeadKV keeps the "Rolle, Richard s. Richard" entry in 12% of heads. The other methods keep it in only 4-6%.</li>
+<li>So HeadKV keeps a second look-alike entry with the same first name, and it mixes the two entries.</li>
+</ul>
+<p class="why"><b>Conclusion</b></p>
+<ul class="why">
+<li>All three failures are binding errors. The model joins a first name or a family name to the wrong entry. The wrong entry is also in the cache.</li>
+<li>SnapKV succeeds and has the largest lead of the correct phrase over "(Sir) Henry" (8 points).</li>
+<li>I did not test this example with an intervention. These are observations, not proven causes.</li>
+</ul>
+
+<!-- ============================ 5. SCREENSHOTS ============================ -->
+<h2>5. Screenshots: pipeline in use, data, outputs, code</h2>
+<p>The system is a command-line pipeline (no web API). The captures below are real console output from running it.</p>
+<h3>5.1 Running the analysis</h3>
+<pre class="term"><span class="p">$ python3 -I scripts/analyze_retention.py $TRACES .</span>
+E1 3071 [0.012] {'snapkv': (0.4453, 0.3176, 157.0), 'pyramidkv': (0.3945, 0.273, 157.0), 'adakv': (0.418, 0.3116, 157.0), 'headkv': (0.3633, 0.3141, 157.0)}
+...
+H1 4823 [0.416, 0.324] {'snapkv': (0.293, 0.0725, 675.0), 'pyramidkv': (0.2383, 0.056, 675.0), 'adakv': (0.2656, 0.0789, 675.0), 'headkv': (0.2617, 0.1083, 675.0)}
+H2 3871 [0.354] {'snapkv': (0.3086, 0.1667, 592.5), 'pyramidkv': (0.293, 0.1517, 592.5), 'adakv': (0.2969, 0.1797, 592.5), 'headkv': (0.3125, 0.2146, 592.5)}
+H3 6618 [0.009, 0.016] {'snapkv': (0.2578, 0.0423, 293.0), 'pyramidkv': (0.2344, 0.0399, 293.0), 'adakv': (0.2656, 0.0479, 293.0), 'headkv': (0.2891, 0.0845, 293.0)}
+<span class="p">$ python3 -I scripts/select_examples.py .</span>
+wrote summary.csv, selected_examples.json, selection_manifest.json; Counter({False: 51, True: 41})
+<span class="p">$ head -4 summary.csv | cut -d, -f1,2,4,5,12-16</span>
+label,evaluation_order,difficulty,compressed_correct,FullKV_correct,snapkv_correct,pyramidkv_correct,adakv_correct,headkv_correct
+E1,29,easy,4/4,correct,correct,correct,correct,correct
+E2,54,easy,4/4,correct,correct,correct,correct,correct
+E3,82,easy,4/4,correct,correct,correct,correct,correct</pre>
+<p class="cap">Per example: input length, evidence position, and per method (share of heads keeping the evidence, mean token share, median score rank). Note the identical ranks across methods.</p>
+<h3>5.2 Querying one trace (H2, HeadKV-R2)</h3>
+<pre class="term"><span class="p">$ python3 query_trace.py   # inspect one trace (H2, HeadKV-R2)</span>
+input tokens: 3871 | evidence tokens: 1370 - 1388
+layer 14: evidence tokens kept per KV head [4, 11, 0, 12, 19, 18, 0, 19] | slots [280, 192, 2, 245, 567, 426, 90, 630]
+layer 20: evidence tokens kept per KV head [18, 0, 14, 17, 0, 17, 19, 5] | slots [522, 7, 103, 438, 6, 382, 644, 62]
+layer 31: evidence tokens kept per KV head [0, 0, 0, 0, 0, 0, 0, 0] | slots [6, 16, 16, 11, 23, 88, 5, 52]
+snapkv    heads keeping 'latent space': 20%  question tokens kept: 96%
+pyramidkv heads keeping 'latent space': 19%  question tokens kept: 93%
+adakv     heads keeping 'latent space': 21%  question tokens kept: 96%
+headkv    heads keeping 'latent space': 23%  question tokens kept: 56%</pre>
+<p class="cap">HeadKV's fixed table gives some heads 2-7 slots and others more than 600; heads with large budgets hold the whole evidence sentence (19 tokens).</p>
+
+<h3>5.3 Sample data and three example outputs</h3>
+<p>The dataset record structure and five sample queries are in §3.2-3.3; the answer and trace structures in §3.4. Three example outputs, taken verbatim from <code>selected_examples.json</code>:</p>
+<table>
+<tr><th>Example</th><th>FullKV output</th><th>Compressed outputs</th></tr>
+<tr><td>H1 (#50)</td><td>Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles, Journal of Controlled Release, vol. 132 no. 3 (2008), pp. 252-259</td><td>SnapKV/PyramidKV/Ada-SnapKV: "Gene Therapy and Gene Regulation"; HeadKV-R2: "Gene transfer to hemophilia B mice using a self-inactivating retroviral vector."</td></tr>
+<tr><td>M3 (#30)</td><td>XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa</td><td>SnapKV: "…RoBERTa, XLM-RoBERTa, ELECTRA"; Ada-SnapKV: "…ELECTRA, GPT-3, GPT-4, GPT-5"; PyramidKV and HeadKV-R2 correct</td></tr>
+<tr><td>H2 (#40)</td><td>By employing a propagator in the latent space to capture the reduced-order dynamics of the system.</td><td>SnapKV/PyramidKV/Ada-SnapKV: "…propagator in the complex plane…"; HeadKV-R2: "By using a propagator in the latent space…"</td></tr>
+</table>
+
+<h3>5.4 Code fragments I am proud of</h3>
+<p class="lbl">1 · Evidence swap inside the method's own cache (extension, <code>swap_runner.py</code>)</p>
+<pre>def swap_head(seg_k, seg_v, full_k, full_v, window, layer, head):
+    history = full_k.shape[0] - window
+    kept_rows = seg_k.shape[0] - window
+    positions = kept_positions(seg_k[:kept_rows], full_k, history)   # exact row match -> input position
+    kept, evidence = set(positions), STATE["evidence"]
+    missing = sorted(p for p in evidence if p < history and p not in kept)
+    # Evict the lowest-scoring kept rows that are not evidence (rows are in descending score order).
+    # Never evict the first PROTECTED positions: models use them as attention sinks.
+    evict = [i for i in range(kept_rows - 1, -1, -1)
+             if positions[i] not in evidence and positions[i] >= PROTECTED][:len(missing)]
+    if STATE["mode"] == "evidence":
+        insert = missing[:len(evict)]
+    else:                                                            # control: random non-evidence rows
+        pool = [p for p in range(PROTECTED, history) if p not in kept and p not in evidence]
+        insert = random.Random(STATE["seed"] * 100003 + layer * 101 + head).sample(pool, min(len(evict), len(pool)))
+    seg_k[evict], seg_v[evict] = full_k[insert], full_v[insert]       # cache size unchanged</pre>
+<p class="lbl">2 · Observing the Factory selection without changing it (extension, <code>kv_trace.py</code>)</p>
+<pre>factory = importlib.import_module("pyramidkv.pyramidkv_utils")
+if self.method in ("snapkv", "pyramidkv"):
+    self.target_codes[factory._select_topk_kv.__code__] = "uniform_or_layer_budget"
+elif self.method == "adakv":
+    self.target_codes[factory.AdaKVCluster.update_kv.__code__] = "adaptive_head_budget"
+else:
+    self.target_codes[factory.HeadKVCluster.update_kv.__code__] = "fixed_head_budget"
+# A profile hook reads the actual call/return locals of these functions (kept indices, scores);
+# it never re-runs a ranking, and every saved trace is checked against the real cache layout.</pre>
+<p class="lbl">3 · Exact token positions of an evidence quote (own, <code>analyze_retention.py</code>)</p>
+<pre>def spans_for(m):
+    """Byte span of every prompt token, rebuilt from the saved byte-level BPE pieces."""
+    prompt = m["formatted_prompt"].encode("utf-8")
+    dec, spans, pos = byte_decoder(), [], 0
+    for t in m["tokens"]:
+        p = t["token_piece"]
+        b = p.encode("utf-8") if t["token_id"] >= 128000 else bytes(dec[ch] for ch in p)
+        s = pos if prompt[pos:pos + len(b)] == b else prompt.find(b, pos)
+        spans.append((s, s + len(b))); pos = s + len(b)
+    return prompt, spans
+# locate(): a quote must occur exactly once; its tokens are those whose byte spans overlap it.</pre>
+
+<!-- ============================ 6. SUMMARY ============================ -->
+<h2>6. Summary: good points, lessons learned, future improvements</h2>
+<h3>6.1 Good points</h3>
+<ul>
+<li><b>A controlled comparison.</b> All five methods see identical token IDs, prompt, decoding and output limit, and the four compressed caches store the same bytes (verified to ±0.5% on the real tensors), so differences in answers come from the cache policy alone.</li>
+<li><b>Mechanism-level visibility.</b> The trace recorder saves what every one of the 256 heads kept and why (its scores), without modifying the open-source implementations. This let me show that the four methods share one ranking and differ in allocation.</li>
+<li><b>Causal checks where possible.</b> The evidence-swap runner restores evicted evidence inside the method's own cache with a random-token control, so "the method failed because it dropped the evidence" is tested rather than assumed.</li>
+<li><b>Honest labels.</b> A correctness rule fixed before selection, with the judgement calls written down, instead of an F1 threshold that would mislabel answers.</li>
+<li><b>Reproducible.</b> Frozen hashes, audited runs, and scripts that rebuild every table and figure from the saved artifacts.</li>
+</ul>
+<h3>6.2 Lessons learned</h3>
+<ul>
+<li><b>Averages hide the mechanism.</b> Mean F1 differs by at most 3 points from FullKV, yet about half the answers change. Individual examples are what show how a method fails.</li>
+<li><b>F1 is not correctness.</b> In these examples it gave 25 to correct answers and 80 to a wrong person.</li>
+<li><b>"Kept" is not "used".</b> Counting how many heads keep the evidence did not separate successes from failures; layer placement and interventions were needed.</li>
+<li><b>Compressed models do not abstain.</b> With the evidence gone, the model writes a plausible title, a pattern-continued list or a nearby phrase instead of saying it does not know.</li>
+<li><b>Engineering on a shared cluster.</b> Pinning versions, hashing inputs and making runs resumable saved me repeatedly; one GPU type lacked FlashAttention kernels for two methods, which I caught because runs check their own outputs.</li>
+<li><b>Answer the question that was asked.</b> The first presentations of this project led with aggregate results and a new compression method; the feedback showed that a concrete, example-level explanation was what demonstrated understanding.</li>
+</ul>
+<h3>6.3 Future improvements</h3>
+<ul>
+<li>Run the evidence-swap test on H2 and H3, and a <i>budget swap</i> (one method's per-head budgets with another method's selection) to explain the three open questions in §8.</li>
+<li>Extend the same nine-example analysis to the other four LongBench datasets (HotpotQA, Qasper, MultiNews, LCC); the scripts need only three paths changed, but summarization and code need a task-specific correctness rule.</li>
+<li>Have a second reader label the answers independently and report agreement.</li>
+<li>Repeat at a smaller and a larger budget to see where each example changes difficulty.</li>
+</ul>
+
+<!-- ============================ 7. README ============================ -->
+<h2>7. Outline of the README of the code deliverable</h2>
+<p>The deliverable is <code>example_level_analysis/multifieldqa/</code> in the repository. Its README has these sections:</p>
+<ol>
+<li><b>Purpose:</b> nine MultiFieldQA questions, five methods, 16 MiB; start with <code>report.md</code>.</li>
+<li><b>Contents:</b> <code>report.md</code>, <code>summary.csv</code>, <code>selected_examples.json</code> (questions, full documents, references, verbatim answers, token IDs, intervention outputs), <code>selection_manifest.json</code> (procedure, reasons, rejected candidates, screen of all 92), <code>traces/</code> (36 compact traces + <code>retention_metrics.json</code>), <code>figures/</code>, <code>scripts/</code>.</li>
+<li><b>Configuration:</b> run ID, model and revision, prompt, decoding, Factory commit, per-method parameters (SnapKV 128; PyramidKV 117, β = 20; Ada-SnapKV 128, floor 0.2; HeadKV 120, β = 1.01, head table hash), budget definition, metric.</li>
+<li><b>Method:</b> correctness rule first → screen all 92 → label candidates → choose for diversity → retention analysis → interventions where available.</li>
+<li><b>Reproduce:</b> download the four trace archives from the private release (checksums listed), then run <code>build_candidates.py</code>, <code>analyze_retention.py</code>, <code>plot_allocation.py</code>, <code>select_examples.py</code>; built-in checks (each quote occurs exactly once; label counts match difficulty; FullKV correct).</li>
+<li><b>Extending to other datasets:</b> the three paths to change, the source runs to use, and the need for task-specific correctness rules.</li>
+<li><b>Previous work:</b> nothing outside the directory was changed; earlier runs and experiments remain in place.</li>
+</ol>
+<table>
+<tr><th>Script</th><th>Input</th><th>Output</th></tr>
+<tr><td><code>build_candidates.py</code></td><td>run answers + dataset</td><td>table of all 92 questions with five answers and F1</td></tr>
+<tr><td><code>analyze_retention.py</code></td><td>traces, input maps, <code>examples_config.json</code></td><td>compact traces, <code>retention_metrics.json</code>, per-example figures</td></tr>
+<tr><td><code>plot_allocation.py</code></td><td>compact traces</td><td><code>allocation_by_method.png</code></td></tr>
+<tr><td><code>select_examples.py</code></td><td>run answers, config, Experiment 4 results, metrics</td><td><code>summary.csv</code>, <code>selected_examples.json</code>, <code>selection_manifest.json</code></td></tr>
+</table>
+
+<!-- ============================ 8. COMPARISON ============================ -->
+<h2>8. Comparison across the nine examples and conclusions</h2>
+<p>This section compares the four compressed methods on the same nine questions. All numbers come from §4. They describe these nine selected questions only. They are not accuracy estimates.</p>
+
+<h3>8.1 Results by method</h3>
+<table>
+<tr><th>Method</th><th>E1</th><th>E2</th><th>E3</th><th>M1</th><th>M2</th><th>M3</th><th>H1</th><th>H2</th><th>H3</th><th class="n">Correct</th><th class="n">Medium + hard</th></tr>
+<tr><td>FullKV</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="n">9 / 9</td><td class="n">6 / 6</td></tr>
+<tr><td>SnapKV</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="ok">✓</td><td class="n">5 / 9</td><td class="n">2 / 6</td></tr>
+<tr><td>PyramidKV</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="n">5 / 9</td><td class="n">2 / 6</td></tr>
+<tr><td>Ada-SnapKV</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="bad">✗</td><td class="n">5 / 9</td><td class="n">2 / 6</td></tr>
+<tr><td>HeadKV-R2</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="bad">✗</td><td class="ok">✓</td><td class="bad">✗</td><td class="n">7 / 9</td><td class="n">4 / 6</td></tr>
+</table>
+
+<h3>8.2 Key-word retention in the six medium and hard examples</h3>
+<table>
+<tr><th rowspan="2">Example (key words)</th><th colspan="4" style="text-align:center">All 256 heads (%)</th><th colspan="4" style="text-align:center">Middle layers 10-21 (of 96 heads)</th><th colspan="4" style="text-align:center">Late layers 22-31 (of 80 heads)</th></tr>
+<tr><th class="n">S</th><th class="n">P</th><th class="n">A</th><th class="n">H</th><th class="n">S</th><th class="n">P</th><th class="n">A</th><th class="n">H</th><th class="n">S</th><th class="n">P</th><th class="n">A</th><th class="n">H</th></tr>
+<tr><td>M1 ("square root")</td><td class="n">9</td><td class="n bad">7</td><td class="n">11</td><td class="n"><b>13</b></td><td class="n">15</td><td class="n bad">13</td><td class="n">17</td><td class="n"><b>23</b></td><td class="n">9</td><td class="n bad">6</td><td class="n"><b>11</b></td><td class="n">10</td></tr>
+<tr><td>M2 ("V +")</td><td class="n bad">28</td><td class="n">26</td><td class="n"><b>29</b></td><td class="n"><b>29</b></td><td class="n bad">41</td><td class="n">41</td><td class="n">39</td><td class="n"><b>42</b></td><td class="n bad">27</td><td class="n">19</td><td class="n"><b>29</b></td><td class="n">25</td></tr>
+<tr><td>M3 ("GPT-2")</td><td class="n bad">18</td><td class="n">14</td><td class="n bad">21</td><td class="n"><b>26</b></td><td class="n bad">18</td><td class="n">18</td><td class="n bad">20</td><td class="n"><b>39</b></td><td class="n bad">28</td><td class="n">17</td><td class="n bad"><b>33</b></td><td class="n">28</td></tr>
+<tr><td>H1 (title)</td><td class="n bad">10</td><td class="n bad">9</td><td class="n bad">12</td><td class="n bad"><b>15</b></td><td class="n bad">10</td><td class="n bad">7</td><td class="n bad">11</td><td class="n bad"><b>22</b></td><td class="n bad">15</td><td class="n bad">15</td><td class="n bad"><b>20</b></td><td class="n bad">16</td></tr>
+<tr><td>H2 ("latent space")</td><td class="n bad">20</td><td class="n bad">19</td><td class="n bad">21</td><td class="n"><b>23</b></td><td class="n bad">38</td><td class="n bad">40</td><td class="n bad">37</td><td class="n"><b>41</b></td><td class="n bad">13</td><td class="n bad">8</td><td class="n bad"><b>18</b></td><td class="n">17</td></tr>
+<tr><td>H3 ("brother of Sir Richard")</td><td class="n">25</td><td class="n bad">21</td><td class="n bad">25</td><td class="n bad"><b>27</b></td><td class="n">36</td><td class="n bad">36</td><td class="n bad">38</td><td class="n bad"><b>41</b></td><td class="n"><b>28</b></td><td class="n bad">18</td><td class="n bad">26</td><td class="n bad">25</td></tr>
+</table>
+<p class="cap">Table 8.1. S = SnapKV, P = PyramidKV, A = Ada-SnapKV, H = HeadKV-R2. Red = that method answered incorrectly. Bold = highest in the row group.</p>
+
+<table>
+<tr><th>Where each method spends its slots (range over the nine examples)</th><th class="n">SnapKV</th><th class="n">PyramidKV</th><th class="n">Ada-SnapKV</th><th class="n">HeadKV-R2</th></tr>
+<tr><td>Heads that keep each question token (mean)</td><td class="n">91-97%</td><td class="n">84-95%</td><td class="n">91-98%</td><td class="n">49-62%</td></tr>
+<tr><td>Share of slots in the last 5% of the prompt</td><td class="n">40-57%</td><td class="n">41-60%</td><td class="n">37-53%</td><td class="n">19-28%</td></tr>
+<tr><td>Share of slots within 128 tokens of the evidence</td><td class="n">3-19%</td><td class="n">2-16%</td><td class="n">4-20%</td><td class="n"><b>7-30%</b> (highest in all 9)</td></tr>
+</table>
+
+<h3>8.3 What the comparison shows</h3>
+<ol class="concl">
+<li><b>All four methods use the same token score. They differ mainly in the budget per head.</b> The rank of every evidence token is the same in all four methods. So the differences in the answers come mainly from how many tokens each layer and head may keep. (The Factory code also runs Ada-SnapKV and HeadKV-R2 through a different cache path. For Ada-SnapKV an equal-split control reproduced SnapKV in 551 of 552 answers. For HeadKV-R2 this was not tested.)</li>
+<li><b>Easy questions survive every allocation.</b> In E1-E3 the answer is short, distinctive and stated once. Every method keeps it in 35-39% of heads, and all five answers are identical. Position (1%, 62%, 91%) and length (up to 7,489 tokens) did not matter.</li>
+<li><b>HeadKV-R2 keeps the answer words in the most heads.</b> In all six medium and hard examples, it keeps the key words in the most middle-layer heads (10-21). It has the best overall share in all six (tied with Ada-SnapKV on M2). It is correct on 4 of the 6. Its fixed table gives large budgets to a few middle-layer heads (up to 728 slots), and those heads keep whole evidence sentences.</li>
+<li><b>HeadKV-R2 pays for this elsewhere.</b> It keeps each question token in only about half of the heads, and it spends the fewest slots near the end of the prompt. On H3 it also keeps more of a look-alike entry (12% against 4-6%) and mixes two entries. More kept text also means more kept distractors.</li>
+<li><b>PyramidKV keeps the answer words in the fewest heads.</b> In all six medium and hard examples, it keeps them in the fewest late-layer heads (22-31), tied once. Its rule gives these layers only 27-81 slots per head. It fails M1 and H3, where its late-layer count is far below the others (6 against 9-11; 18 against 25-28).</li>
+<li><b>But low retention does not always mean failure.</b> PyramidKV is correct on M2 and M3 with less retention than the methods that fail. I could not explain this. A small late-layer budget is a risk, not a rule.</li>
+<li><b>SnapKV and Ada-SnapKV usually behave the same.</b> They have the same result on 7 of the 9 questions. On H1 they give the identical wrong title. Ada-SnapKV moves slots between the heads of a layer. This fixes M2 but breaks H3, where it also keeps more of the distractor "(Sir) Henry".</li>
+<li><b>The failures have four types.</b>
+ <table style="margin-top:3pt">
+ <tr><th>Failure type</th><th>Examples</th><th>What the model does</th><th>Evidence level</th></tr>
+ <tr><td>Evidence evicted, content invented</td><td>H1 (all four), M3 Ada-SnapKV</td><td>Writes a title or list items that are not in the document</td><td>Supported by the evidence-swap test</td></tr>
+ <tr><td>List corrupted</td><td>M2 SnapKV, M3 SnapKV</td><td>Repeats an item that it has in place of the lost item</td><td>Supported by the evidence-swap test</td></tr>
+ <tr><td>Look-alike text wins</td><td>H2 (three methods), H3 (three methods)</td><td>Copies a phrase or name from a similar passage that is also kept</td><td>Observed; cause not tested</td></tr>
+ <tr><td>Fragile one-word choice</td><td>M1 PyramidKV</td><td>A near-tie between two words flips</td><td>Supported, but random changes flip it too</td></tr>
+ </table></li>
+<li><b>The model does not say "I do not know".</b> In every failure, the compressed model gives a fluent answer in the correct form. A user cannot see from the answer that the evidence was evicted.</li>
+<li><b>Hard questions have low-scoring evidence among look-alikes.</b> The key words in H1-H3 have ranks of 828 to 1,943, while a head keeps about 120 tokens. The document also has similar entries that some heads keep: a list of publications, two phrases of the form "in the ___", a register of similar names.</li>
+<li><b>Counting kept heads is not enough.</b> The share of heads that keep the evidence overlaps between correct and incorrect answers (Figure 4.2). Which layers keep it, how much of the distractor is also kept, and the evidence-swap test explained more than the totals.</li>
+<li><b>F1 does not measure correctness.</b> It gives 25 to a correct answer (M2) and 80 to a wrong person (H3). I labelled every answer by hand with a fixed rule.</li>
+</ol>
+<div class="box warn"><b>Limits.</b> Nine selected questions show how the methods work. They do not estimate accuracy. I used one dataset, one model and one budget. I assigned all correctness labels alone, with the fixed rule. A kept token is not necessarily a used token. I make causal statements only where the evidence-swap test was run (M1, M2, M3, H1), and that test restores evidence in all heads at once. Not explained: PyramidKV's success on M2 and M3, HeadKV's "latent" choice in H2, and the SnapKV and Ada-SnapKV split in H3.</div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+初回10問用・決定記録（2026-10-26）
+
+状態：初回に採用する設定を固定。推論は未実行、チーム合意は未確認。
+更新：公式Llama 3の設定・tokenizerの取得に成功。利用許可の反映を確認済み。
+回答を見ずに入力長を計算し、10問のIDと最終入力token列を固定済み。
+全150問のうち適格92問、長さ超過で共通除外58問。推論・モデル重み取得は未実施。
+
+【採用する設定と理由】
+・モデル：meta-llama/Meta-Llama-3-8B-Instruct。
+  同じ重み・tokenizer・公式chat templateを全方式で使い、KV以外の差を抑える。
+・問題集：LongBench v1 multifieldqa_en。公式データ150件、ID重複なしを確認。
+  短答QAで回答と根拠を比較しやすく、V2からの変更を抑える。
+・比較：Factory FullKV / StreamingLLM / H2O / SnapKV / PyramidKV。
+  Factoryコミットは実在確認済みの94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0。
+・入力：公式LongBench promptをuserメッセージ1件として公式chat templateへ渡す。
+  systemメッセージなし。生成用assistant開始部分を含め、BOSを重複追加しない。
+・長さ：最終入力＋64≦8,192。長い問題は全方式共通で除外し、IDと件数を保存。
+・10問：適格問題を最終入力長→ID順に並べ、最短から最長まで等間隔の10順位を選ぶ。
+  回答・既存スコア・データ付属lengthを選定に使わない。長さの幅と再現性を確保する。
+・生成：greedy、do_sample=False、num_beams=1、最大64、最小1 token、seed=42。
+  最小1はFactory既定処理に合わせる。終了tokenは公式EOSと会話終了tokenを共通化。
+・精度・実行：BF16、量子化なし、mergeなし、SDPA、batch=1。
+  方式ごとに別プロセス、各問題でcacheと方式固有の状態を初期化。
+・初期容量：圧縮4方式は設定値128。FullKVは容量無制限の基準。
+  StreamingLLM：先頭4＋末尾124。
+  H2O：重要度上位120＋末尾8。
+  SnapKV：window=8、kernel=7、maxpool。
+  PyramidKV：同じ128/8/7/maxpool、beta=20。
+  上記は固定Factoryのrunnerに合わせた初期値で、最適値とは主張しない。
+・保存単位：圧縮4方式はkv_head、重要度の集約はmean。
+  FullKVのnative KV headと保存単位を合わせる。Factory標準のquery_headとは
+  選ばれるtokenが変わり得るため、「Factory kv_head版」の比較と明記する。
+・初期環境：Linux x86_64、Python 3.11.15、PyTorch 2.4.1/CUDA 12.1、
+  transformers 4.44.2、tokenizers 0.19.1。GPU実機への導入・動作は未検証。
+  transformersはFactory指定版。torchは公式CUDA 12.1配布がある版を採用。
+  その他の初期依存はpilot_config.jsonに記録。全依存lockとdriverは実機準備時に保存。
+・採点：公式QA F1（複数参照の最大値）と人手の正解／不正解／保留。
+  保留は無理に正誤へ分類せず、F1は保存する。F1だけの閾値判定はしない。
+  実行エラー、FullKV自体の誤答、書式・採点問題、圧縮に伴う差を分けて記録する。
+
+【実コードから確認した点／まだ未検証の点】
+・Factory既存runnerは入力を中央切断し、data_fileも上書きする。
+  固定ID・保存token列を使う共通runnerをrun_pilot.pyに実装済み。
+  構文・入力検証・計測／採点の単体テストは確認済みだが、モデル推論は未実施。
+・4方式とも全文prefill後のKVを圧縮して保存し、生成中のKVは追記する。
+  原著StreamingLLM/H2Oの厳密再現や、生成中ずっと128保持という扱いにはしない。
+・PyramidKVは32層・入力長242以上なら、ソース式上の層平均保持数は133.5。
+  他3方式の128とは違う。これは静的計算であり、実測値ではない。
+・H2OはSDPAでも大きなattention行列を作る。必要GPUメモリ、5方式の互換性、
+  回答品質、実KV保存量、処理時間・再実行の一致はすべて未検証。
+・10問ID／適格・除外件数／最終入力token列はprepare_inputs.pyで固定済み。
+  適格92問の長さ順の順位0,10,20,30,40,51,61,71,81,91を選定した。
+  入力長は1,345／2,118／2,815／3,186／4,166／5,003／6,212／6,968／7,489／8,079。
+  終了token IDは128001と128009。計算したのは入力長であり、回答生成は未実施。
+・GPU機種・容量・接続先・driverは未確保／未確認。チームの担当了承も未確認。
+
+【実測後に決める点】
+・本評価での共通実KV容量、各方式の設定値、残る容量差の許容範囲。
+・初期環境の採用可否。変更した場合は同じ10問で5方式を再確認する。
+・FullKVが正解する例と比較可能な失敗例の数。足りなければ実数を報告し、
+  共通の追加条件を別途決める。結果に合わせた問題の差し替えはしない。
+測定対象はprefill直後／最後のdecode処理後の全層K/V形状・head数・bytes。
+論理KV量、tensorの確保量、GPU全体のpeak memoryは区別する。
+
+【CodexとAPI】
+Codexはコードの準備と実行操作を担当できる。計算先には、自分でKV内部を
+操作できるLinux＋NVIDIA GPU環境を使う。現在のMacはApple M5でCUDA環境ではない。
+大学GPU等へ接続できれば、そこで実行する構成にできる（接続は未確認）。
+OpenAI/Anthropic等の文章生成APIは不要。通常の文章生成APIを呼ぶだけでは、
+この実験に必要な内部KVの変更・測定はできない。
+Hugging Faceの認証はモデル・tokenizer取得用で、推論API利用とは別。
+
+【保存物と参照先】
+pilot_config.json：詳細設定・理由・状態・固定revision
+prepare_inputs.py：入力長計算と10問選定のみ。モデルを実行しない。
+prepare_model_metadata.py：公式設定・tokenizerのみ取得。モデル重みを取得しない。
+data/dataset_audit.json：公式データ取得元・revision・hash・件数
+vendor/LongBench/SOURCE.json：公式prompt／採点コードの版とhash
+requirements-prepare.lock.txt：ローカルで導入済みのtokenizer専用環境（PyTorchなし）
+preparation/pilot_ids.json：固定した10問のID
+preparation/pilot_inputs.jsonl：10問の最終入力token列・mask・hash
+preparation/eligible_ids.json / excluded_ids.json：適格92問／除外58問のID
+preparation/preparation_manifest.json：tokenizer・template・出力ファイル等のhashと検証情報
+run_pilot.py / launch_pilot.py：固定したパイロットの方式別実行／一括起動
+score_pilot.py：公式QA F1、結果の欠落確認、再実行のtoken一致確認
+prepare_weights.py：公式重みのチェックサム取得と任意のダウンロード・検証
+
+公式Factory固定版：https://github.com/Zefan-Cai/KVCache-Factory/tree/94255b6fe5127117f2e7f3b6d7ca7bd155ba9ab0
+公式モデル：https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct
+公式LongBench固定版：https://github.com/THUDM/LongBench/tree/2e00731f8d0bff23dc4325161044d0ed8af94c1e
+公式PyTorch配布：https://pytorch.org/get-started/previous-versions/#v241
+OpenAI公式Codex実行機能：https://learn.chatgpt.com/docs/codex/cli
+
+【ローカルCPU確認の中止：2026-10-26（米国東部時間）】
+ユーザーの指示でローカル実験を中止。FullKVは最短1問の入力処理後、回答生成途中で停止し、完成した回答は保存されていない。圧縮4方式の実8B実行は未着手。10問パイロットは未完了。
+取得したモデル重み・専用CPU/入力準備環境・専用キャッシュを削除。コード、固定ID、データ、設定、途中ログ、依存lock、モデル/tokenizerの小さなメタデータは再開用に保存。元のGPU実験は未実行。
+中止記録・実行ログ・結果は共有リポジトリから撤去し、ローカルの検証済みアーカイブに保存。現在の英語案内はpilot/HISTORY.mdとpilot/REPRODUCE.mdを参照。
