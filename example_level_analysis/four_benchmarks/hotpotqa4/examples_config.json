@@ -1,0 +1,156 @@
+{
+ "dataset": "hotpotqa",
+ "run": "expF_hotpotqa4_20261205",
+ "budget": "4 MiB",
+ "correctness_rule": "Same rule as MultiFieldQA (see multifieldqa/scripts/examples_config.json).",
+ "selection_pool": "all 29 eligible HotpotQA inputs at 4 MiB",
+ "screen": "21 of 29 inputs have five identical answers (E1-E3 among them, same answers as at 16 MiB). 8 differ. FullKV is correct on only 2 of these: #25 (3 of 4, medium) and #17 (1 of 4, hard). On #2, #15, #16 and #28 FullKV is wrong; on #3 all five are correct ('Pope John X.' differs only by a full stop); on #13 FullKV's 'Jones Beach Island' is wrong (reference 'Long Island'), as at 16 MiB. No second medium or hard example exists.",
+ "examples": [
+  {
+   "label": "E1",
+   "evaluation_order": 18,
+   "id": "hotpotqa__4d6aafffd109cb61fd543f44bda770fda0cf1e1c3798548b",
+   "difficulty": "easy",
+   "evidence": [
+    "with games being played at the Lake Oval, home ground of South Melbourne",
+    "Albert Park is an inner suburb of Melbourne"
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Lake Oval"
+    ],
+    [
+     "evidence",
+     1,
+     "Albert Park is an inner suburb"
+    ]
+   ],
+   "notes": "Two hops: 1956 Night Series games at the Lake Oval, and the Lake Oval is in Albert Park. All five answer 'Albert Park'. Same five answers at 4 MiB."
+  },
+  {
+   "label": "E2",
+   "evaluation_order": 7,
+   "id": "hotpotqa__4670f2a542ac06d27e47a74a042cf57f743fba34722a7dc5",
+   "difficulty": "easy",
+   "evidence": [
+    "R\u00f8nnaug Alten (9 February 1910 \u2013 20 January 2001) was a Norwegian actress",
+    "Viola is the protagonist of the play Twelfth Night, written by William Shakespeare."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     1,
+     "William Shakespeare"
+    ]
+   ],
+   "notes": "Two hops: Alten debuted as Viola; Viola is in Twelfth Night by William Shakespeare. All five answer 'William'. Same five answers at 4 MiB."
+  },
+  {
+   "label": "E3",
+   "evaluation_order": 29,
+   "id": "hotpotqa__c5f1f53de09eb82eae93ae68a9581141a8cc8f3df6851926",
+   "difficulty": "easy",
+   "evidence": [
+    "Lake Wallace is a freshwater lake located in Edenhope in the Wimmera region of Victoria, Australia. The lake is named after William Wallace."
+   ],
+   "distractors": [],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "correct",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "named after William Wallace"
+    ]
+   ],
+   "notes": "One hop near the end of the prompt (72%). All five answer 'Lake Wallace'. Same five answers at 4 MiB."
+  },
+  {
+   "label": "M1",
+   "evaluation_order": 25,
+   "id": "hotpotqa__78e73e15102e688a5b5f43155b11658907db8caa30fdb16e",
+   "difficulty": "medium",
+   "evidence": [
+    "In 2002, Suining had a population of 658,798."
+   ],
+   "distractors": [
+    "In 2002, it had a population of 520,000 residing in an area of 703 km2"
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "correct",
+    "pyramidkv": "correct",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Suining had a population of 658,798"
+    ],
+    [
+     "distractor",
+     0,
+     "population of 520,000"
+    ]
+   ],
+   "notes": "Comparison question; the figure is in Passage 3 (at 54%). The 520,000 figure (at 40%) belongs to Daying County, under Suining's administration. FullKV, SnapKV, PyramidKV and HeadKV-R2 answer 'Suining'. Ada-SnapKV writes 'Suicide': the first token 'Su' is the same, the second token differs."
+  },
+  {
+   "label": "H1",
+   "evaluation_order": 17,
+   "id": "hotpotqa__3dd1ade26fd583844dd2af051d61eb20856ccc8e23abae59",
+   "difficulty": "hard",
+   "evidence": [
+    "Pleiospilos is a genus of succulent flowering plants of the family Aizoaceae"
+   ],
+   "distractors": [
+    "Pueraria is a genus of 15\u201320 species of legumes native to Asia"
+   ],
+   "labels": {
+    "FullKV": "correct",
+    "snapkv": "incorrect",
+    "pyramidkv": "incorrect",
+    "adakv": "incorrect",
+    "headkv": "correct"
+   },
+   "key_terms": [
+    [
+     "evidence",
+     0,
+     "Pleiospilos is a genus"
+    ],
+    [
+     "distractor",
+     0,
+     "Pueraria is a genus"
+    ]
+   ],
+   "notes": "FullKV and HeadKV-R2 answer 'Pleiospilos' (tokens P, le, ios, p, ilos). SnapKV, PyramidKV and Ada-SnapKV write the same first three tokens and then end the answer: 'Pleios' is not the name of either plant. The name occurs many times from 44% to 99% of the prompt. Pueraria (legumes) are also flowering plants; the reference and FullKV choose Pleiospilos."
+  }
+ ]
+}

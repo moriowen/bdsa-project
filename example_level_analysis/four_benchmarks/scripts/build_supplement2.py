@@ -149,7 +149,7 @@ def benchmark_html(bench, debug):
     return "\n".join(s)
 
 
-SHORT = {"hotpotqa": "HotpotQA", "qasper": "Qasper", "multinews": "MultiNews", "lcc": "LCC"}
+SHORT = {"hotpotqa": "HotpotQA", "hotpotqa4": "HotpotQA (4 MiB)", "qasper": "Qasper", "multinews": "MultiNews", "lcc": "LCC"}
 
 
 def label_sets():
