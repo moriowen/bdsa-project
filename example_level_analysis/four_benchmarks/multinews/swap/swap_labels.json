@@ -1,5 +1,5 @@
 {
- "rule_note": "Labels by the MultiNews checkpoint rule. A summary that repeats a paragraph or loops to the 512-token limit is incorrect. H3: correct = states that he lay down in front of the car, and does not say he died at the scene or instantly, that the driver stopped or stayed, or that the hotel was in Garden Grove. M1: 'compete under the Olympic flag' contradicts the unified-flag checkpoint. M2: 'released to critical acclaim' contradicts the mixed verdict. H2 headkv random_3 does not loop but calls the student 'him', against the checkpoint.",
+ "rule_note": "Labels by the MultiNews checkpoint rule. A summary that repeats a paragraph or loops to the 512-token limit is incorrect. H3: correct = states that he lay down in front of the car, and does not say he died at the scene or instantly, that the driver stopped or stayed, or that the hotel was in Garden Grove. M1: 'compete under the Olympic flag' contradicts the unified-flag checkpoint. M2: 'released to critical acclaim' contradicts the mixed verdict. H2 headkv random_3 does not loop but calls the student 'him', against the checkpoint. H1 headkv (run after review relabel): evidence says House Republicans stopped negotiating and let the sequester take effect (checkpoint 2) and names the renaming; its invented poll and study paragraphs are not checkpoints. random_1-5 never say Republicans welcome the sequester; random_5 says they push for a delay.",
  "conditions": [
   "evidence",
   "random_1",
@@ -121,6 +121,14 @@
    "random_3": "correct",
    "random_4": "incorrect",
    "random_5": "correct"
+  },
+  "multi_news_H1__headkv": {
+   "evidence": "correct",
+   "random_1": "incorrect",
+   "random_2": "incorrect",
+   "random_3": "incorrect",
+   "random_4": "incorrect",
+   "random_5": "incorrect"
   }
  }
 }
