@@ -94,7 +94,7 @@ ol.concl > li { margin-bottom: 4pt; }
   <li><b>Comparison across the nine examples and conclusions</b></li>
 </ol>
 <div class="box">
-<b>Main findings in one paragraph.</b> All four compressed methods score every prompt token in exactly the same way; they differ mainly in how many tokens each layer and attention head may keep. Easy questions (a unique answer that the question points to word for word) survive every allocation. Medium questions fail by list corruption or a fragile one-word choice. Hard questions put low-scoring evidence among many look-alike entries. In the question where all four compressed methods failed, every method invented a paper title that is not in the document; restoring the evicted evidence made all four answer correctly, and restoring random tokens did not. HeadKV-R2's head-specific budget kept the answer-critical words in the most heads in all six medium and hard examples, and PyramidKV's small late-layer budget kept them in the fewest.
+<b>Main findings in one paragraph.</b> All four compressed methods score every prompt token in exactly the same way; they differ mainly in how many tokens each layer and attention head may keep. Easy questions (a unique answer that the question points to word for word) survive every allocation. Medium questions fail by list corruption or a fragile one-word choice. Hard questions put low-scoring evidence among many look-alike entries. In the question where all four compressed methods failed, every method invented a paper title that is not in the document; restoring the evicted evidence made all four write the correct title, and restoring random tokens did not. Three of the four restored answers are fully correct; HeadKV-R2's also gives a wrong year (2009 instead of 2008). HeadKV-R2's head-specific budget kept the answer-critical words in the most heads in all six medium and hard examples, and PyramidKV's small late-layer budget kept them in the fewest.
 </div>
 <div class="box"><b>Supplementary documents.</b> This report answers the request for an example-level analysis on one benchmark. My other project work is in two supplements:<ul style="margin-top:3pt;margin-bottom:0"><li><b>Supplement 1, CoverKV and the supporting experiments:</b> my proposed method CoverKV (coverage-gated delete-or-demote KV cache) in detail, with its evaluation on five LongBench datasets, plus a short summary of the twelve other experiments (37,398 generated answers). <a href="https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement1.CoverKV.pdf">https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement1.CoverKV.pdf</a></li><li><b>Supplement 2, the same example-level analysis on four more benchmarks:</b> HotpotQA, Qasper, MultiNews and LCC, nine examples each, with a literature survey and a conclusion across all five benchmarks. Across the 24 medium and hard examples of the five benchmarks, HeadKV-R2 is correct in 17 and the other three methods in 5 to 7; putting the evicted evidence back fixes 38 of the 46 failing cases. <a href="https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement2.Benchmarks.pdf">https://github.com/moriowen/bdsa-project/blob/main/example_level_analysis/final_report/G7.Supplement2.Benchmarks.pdf</a></li></ul></div>
 <p class="small">How statements are marked in this report: <b>Observed</b> = read directly from the generated text or the retention traces. <b>Supported</b> = backed by an intervention that changed the cache and re-ran the model. <b>Hypothesis</b> = a plausible explanation that I did not test.</p>
@@ -421,7 +421,7 @@ ol.concl > li { margin-bottom: 4pt; }
 <tr><td>M2</td><td>SnapKV</td><td>V -, V 0, V -</td><td class="ok">V + , V 0 , V −</td><td>5 of 5 stay wrong</td></tr>
 <tr><td>M3</td><td>SnapKV</td><td>XLM-RoBERTa, BERT, RoBERTa, XLM-RoBERTa, ELECTRA</td><td class="ok">XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa.</td><td>5 of 5 wrong (repetition loops)</td></tr>
 <tr><td>M3</td><td>Ada-SnapKV</td><td>… ELECTRA, GPT-3, GPT-4, GPT-5</td><td class="ok">XLM-RoBERTa, BERT, ELECTRA, RoBERTa, GPT-2</td><td>5 of 5 wrong</td></tr>
-<tr><td>H1</td><td>all four</td><td>invented titles</td><td class="ok">correct title in all four</td><td>20 of 20 wrong</td></tr>
+<tr><td>H1</td><td>all four</td><td>invented titles</td><td class="ok">correct title in all four (HeadKV-R2 adds a wrong year, 2009)</td><td>20 of 20 wrong</td></tr>
 </table>
 <p class="cap">Table 4.3 (measurement 5). Evidence-swap intervention (same run settings): the evicted evidence, or the same number of random positions, replaces the method's lowest-scored kept rows; the cache size stays the same. The unchanged re-run reproduced every stored answer token for token.</p>
 
@@ -496,7 +496,7 @@ ol.concl > li { margin-bottom: 4pt; }
 <li>This follows from PyramidKV's rule. It gives layers 22-31 only 27 to 81 slots per head, much less than the 120 of SnapKV.</li>
 <li>The competing "linear scaling" text is also weak in every cache (3-9% of heads). So neither relation is strong, and the choice is close.</li>
 <li><b>Test (Experiment 4):</b> I put the evicted evidence back into PyramidKV's cache. The answer becomes "The square root of the amplitude." (correct). But 4 of 5 random replacements of the same size also give the correct answer.</li>
-<li><b>Conclusion:</b> PyramidKV fails on a fragile near-tie. Almost any small change in the kept tokens flips it. The failure is real, but it is not caused only by the loss of this one sentence.</li>
+<li><b>Conclusion:</b> PyramidKV's answer is fragile here. Restoring the evidence repairs it, but 4 of the 5 random replacements also repair it. So the test does not show that the loss of this one sentence is the reason for the failure.</li>
 </ul>
 
 <!-- M2 -->
@@ -514,7 +514,7 @@ ol.concl > li { margin-bottom: 4pt; }
 <li>SnapKV writes "V −" twice and loses "V +". It does not invent a new symbol. It repeats one that it has.</li>
 <li>SnapKV keeps "V +" in 28% of heads. PyramidKV keeps it in fewer heads (26%) and still answers correctly. So the number of heads does not explain this failure.</li>
 <li><b>Test (Experiment 4):</b> I put SnapKV's evicted evidence positions back. The answer becomes "V + , V 0 , V −" (correct). All 5 random replacements of the same size still give "V -, V 0, V -".</li>
-<li><b>Conclusion:</b> SnapKV fails because it evicted evidence positions. The test restored them in all heads at once, so it does not show which heads matter.</li>
+<li><b>Conclusion:</b> restoring the evicted evidence repairs SnapKV's answer, and random replacements of the same size do not. This supports eviction of the evidence as the reason for the failure. It does not prove that it is the only reason, and because the test restores all heads at once, it does not show which heads matter.</li>
 <li><b>Hypothesis (not tested):</b> which heads hold the sign tokens matters more than how many. SnapKV gives every head the same 120 slots. The other three methods change the per-head budgets, so a different set of heads holds "+".</li>
 <li>F1 gives 25 to correct answers here. F1 cannot judge this question.</li>
 </ul>
@@ -544,7 +544,7 @@ ol.concl > li { margin-bottom: 4pt; }
 <p class="why"><b>Test and conclusion</b></p>
 <ul class="why">
 <li><b>Test (Experiment 4):</b> with the evicted evidence put back, both methods list all five models. SnapKV: "XLM-RoBERTa, BERT, ELECTRA, GPT-2, and RoBERTa." Ada-SnapKV: "XLM-RoBERTa, BERT, ELECTRA, RoBERTa, GPT-2". None of the 10 random replacements gives a correct list.</li>
-<li><b>Conclusion:</b> both failures come from evicted evidence. A list answer fails one item at a time. The lost item becomes a duplicate or an invented item.</li>
+<li><b>Conclusion:</b> in both failures, restoring the evicted evidence repairs the answer and random replacements do not, so the evidence-swap test supports eviction as the reason. A list answer fails one item at a time. The lost item becomes a duplicate or an invented item.</li>
 <li><b>Not explained:</b> PyramidKV keeps "GPT-2" in the fewest heads (14%) and still answers correctly.</li>
 </ul>
 
@@ -575,8 +575,8 @@ ol.concl > li { margin-bottom: 4pt; }
 </ul>
 <p class="why"><b>Test and conclusion</b></p>
 <ul class="why">
-<li><b>Test (Experiment 4):</b> with the evicted evidence put back, all four methods give the correct title, for example "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles" (SnapKV). 20 random replacements (5 per method) give no correct title.</li>
-<li><b>Conclusion:</b> here the failure is caused by eviction. When the evidence is gone, the model does not say that it does not know. It writes a title that looks correct.</li>
+<li><b>Test (Experiment 4):</b> with the evicted evidence put back, all four methods give the correct title, for example "Gene transfer to hemophilia A mice via oral delivery of FVIII-chitosan nanoparticles" (SnapKV). 20 random replacements (5 per method) give no correct title. SnapKV, PyramidKV and Ada-SnapKV give a fully correct answer. HeadKV-R2 gives the right title, volume and pages but the year 2009; the source says 2008. By the rule, its restored answer is partial: the title is repaired, and one added detail is wrong.</li>
+<li><b>Conclusion:</b> restoring the evicted evidence repairs the title in all four methods, and random replacements never do. This is the strongest support in this report that eviction is the reason for a failure. When the evidence is gone, the model does not say that it does not know. It writes a title that looks correct.</li>
 </ul>
 
 <!-- H2 -->
@@ -728,7 +728,7 @@ else:
 <ul>
 <li><b>A controlled comparison.</b> All five methods see identical token IDs, prompt, decoding and output limit, and the four compressed caches store the same bytes (verified to ±0.5% on the real tensors), so differences in answers come from the cache policy alone.</li>
 <li><b>Mechanism-level visibility.</b> The trace recorder saves what every one of the 256 heads kept and why (its scores), without modifying the open-source implementations. This let me show that the four methods share one ranking and differ in allocation.</li>
-<li><b>Causal checks where possible.</b> The evidence-swap runner restores evicted evidence inside the method's own cache with a random-token control, so "the method failed because it dropped the evidence" is tested rather than assumed.</li>
+<li><b>Causal checks where possible.</b> The evidence-swap runner restores evicted evidence inside the method's own cache with a random-token control, so "the method failed because it dropped the evidence" is tested rather than assumed. A repair shows that the restored evidence is enough to fix the answer in that cache; it does not prove that its loss was the only reason for the failure.</li>
 <li><b>Honest labels.</b> A correctness rule fixed before selection, with the judgement calls written down, instead of an F1 threshold that would mislabel answers.</li>
 <li><b>Reproducible.</b> Frozen hashes, audited runs, and scripts that rebuild every table and figure from the saved artifacts.</li>
 </ul>
@@ -825,7 +825,7 @@ else:
 <li><b>Counting kept heads is not enough.</b> The share of heads that keep the evidence overlaps between correct and incorrect answers (Figure 4.2). Which layers keep it, how much of the distractor is also kept, and the evidence-swap test explained more than the totals.</li>
 <li><b>F1 does not measure correctness.</b> It gives 25 to a correct answer (M2) and 80 to a wrong person (H3). I labelled every answer by hand with a fixed rule.</li>
 </ol>
-<div class="box warn"><b>Limits.</b> Nine selected questions show how the methods work. They do not estimate accuracy. I used one dataset, one model and one budget. I assigned all correctness labels alone, with the fixed rule. A kept token is not necessarily a used token. I make causal statements only where the evidence-swap test was run (M1, M2, M3, H1), and that test restores evidence in all heads at once. Not explained: PyramidKV's success on M2 and M3, HeadKV's "latent" choice in H2, and the SnapKV and Ada-SnapKV split in H3.</div>
+<div class="box warn"><b>Limits.</b> Nine selected questions show how the methods work. They do not estimate accuracy. I used one dataset, one model and one budget. I assigned all correctness labels alone, with the fixed rule. A kept token is not necessarily a used token. I give eviction as the reason for a failure only where the evidence-swap test was run (M1, M2, M3, H1). A repair by restored evidence supports that reason but does not prove it is the only one, five random controls per method are few, and the test restores evidence in all heads at once. Not explained: PyramidKV's success on M2 and M3, HeadKV's "latent" choice in H2, and the SnapKV and Ada-SnapKV split in H3.</div>
 
 </body>
 </html>

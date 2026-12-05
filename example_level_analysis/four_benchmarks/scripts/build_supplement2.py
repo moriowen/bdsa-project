@@ -141,6 +141,56 @@ def benchmark_html(bench, debug):
     return "\n".join(s)
 
 
+SHORT = {"hotpotqa": "HotpotQA", "qasper": "Qasper", "multinews": "MultiNews", "lcc": "LCC"}
+
+
+def label_sets():
+    """(name, key, [(difficulty, {method: label})]) for MultiFieldQA and each benchmark, from the label files."""
+    mf = json.loads((ROOT.parent / "multifieldqa" / "selected_examples.json").read_text())["examples"]
+    out = [("MultiFieldQA (main report)", "MultiFieldQA", [(x["difficulty"], {m: v["correctness"] for m, v in x["answers"].items()}) for x in mf])]
+    for b in T.ORDER:
+        ex = json.loads((ROOT / b / "examples_config.json").read_text())["examples"]
+        out.append((SHORT[b], b, [(x["difficulty"], x["labels"]) for x in ex]))
+    return out
+
+
+def table71():
+    s = ['<table>', '<tr><th>Benchmark (correct of the examples shown)</th>' + "".join(f'<th class="n">{NAMES[m]}</th>' for m in M[1:]) + '<th>Typical failure</th></tr>']
+    tot = {m: 0 for m in M[1:]}; n_mh = 0
+    for name, key, rows in label_sets():
+        n = len(rows)
+        cells = "".join(f'<td class="n">{sum(r[m] == "correct" for _, r in rows)} of {n}</td>' for m in M[1:])
+        s.append(f'<tr><td>{name}</td>{cells}<td>{T.TYPICAL[key]}</td></tr>')
+        for d, r in rows:
+            if d != "easy":
+                n_mh += 1
+                for m in M[1:]:
+                    tot[m] += r[m] == "correct"
+    s.append(f'<tr><td><b>Medium and hard only ({n_mh} examples)</b></td>' + "".join(f'<td class="n"><b>{tot[m]}</b></td>' for m in M[1:]) + '<td></td></tr>')
+    s.append('</table>')
+    return "\n".join(s)
+
+
+def table74():
+    s = ['<table>', '<tr><th>Benchmark</th><th class="n">Failing pairs tested</th><th class="n">Repaired by the evidence swap</th>'
+         '<th class="n">Evidence rescues (repaired, at most 1 of 5 random swaps)</th><th class="n">Random runs that repair the answer</th></tr>']
+    T4 = [0, 0, 0, 0, 0]
+    for b in T.ORDER:
+        f = ROOT / b / "swap" / "swap_labels.json"
+        if not f.exists():
+            continue
+        L = json.loads(f.read_text())["labels"].values()
+        n = len(L); ev = sum(v["evidence"] == "correct" for v in L)
+        rk = [sum(v[f"random_{i}"] == "correct" for i in range(1, 6)) for v in L]
+        resc = sum(v["evidence"] == "correct" and k <= 1 for v, k in zip(L, rk))
+        row = [n, ev, resc, sum(rk), 5 * n]
+        T4 = [a + c for a, c in zip(T4, row)]
+        s.append(f'<tr><td>{SHORT[b]}</td><td class="n">{n}</td><td class="n">{ev}</td><td class="n">{resc}</td><td class="n">{row[3]} of {row[4]}</td></tr>')
+    s.append(f'<tr><td><b>All</b></td><td class="n"><b>{T4[0]}</b></td><td class="n"><b>{T4[1]}</b></td><td class="n"><b>{T4[2]}</b></td><td class="n"><b>{T4[3]} of {T4[4]}</b></td></tr>')
+    s.append('</table>')
+    return "\n".join(s)
+
+
 def main(debug=False):
     css = (ROOT.parents[0] / "final_report" / "G7.Supplement1.CoverKV.html").read_text()
     css = css[css.index("<style>"):css.index("</style>") + 8]
@@ -149,7 +199,7 @@ def main(debug=False):
     for bench in T.ORDER:
         if (ROOT / bench / "traces/retention_metrics.json").exists():
             parts.append(benchmark_html(bench, debug))
-    parts += [T.FINAL, T.LIMITS, "</body>\n</html>\n"]
+    parts += [T.FINAL.replace("{TABLE71}", table71()).replace("{TABLE74}", table74()), T.LIMITS, "</body>\n</html>\n"]
     OUT.write_text("\n".join(parts))
     print("wrote", OUT)
 
